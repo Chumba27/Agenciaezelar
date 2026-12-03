@@ -1176,7 +1176,7 @@ a {
 .wa-float {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: 4.5rem;
   z-index: 50;
   display: inline-flex;
   align-items: center;
