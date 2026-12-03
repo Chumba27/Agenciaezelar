@@ -2,17 +2,8 @@ name: Actualizar Pozos y Resultados EZE-LAR
 
 on:
   schedule:
-    # 30 minutos después de cada sorteo de Quiniela (hora Argentina UTC-3, Lun a Sáb):
-    # 10:45 hs ART (La Previa 10:15)
-    - cron: '45 13 * * 1-6'
-    # 12:30 hs ART (Primera 12:00)
-    - cron: '30 15 * * 1-6'
-    # 15:30 hs ART (Matutina 15:00)
-    - cron: '30 18 * * 1-6'
-    # 18:30 hs ART (Vespertina 18:00)
-    - cron: '30 21 * * 1-6'
-    # 21:30 hs ART (Nocturna 21:00 -> 00:30 UTC del día siguiente)
-    - cron: '30 0 * * 0,2-6'
+    # Cada 15 minutos durante la franja de sorteos (10:00 a 22:45 hs Argentina / UTC-3)
+    - cron: '*/15 13-23,0-1 * * *'
   workflow_dispatch:
 
 permissions:
