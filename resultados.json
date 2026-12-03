@@ -1,26 +1,114 @@
 {
-  "actualizado": "03/12/2026 · 16:12 hs",
+  "actualizado": "03/12/2026 · 17:00 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3431 · Miércoles 02/12/2026",
     "modalidades": [
-      { "nombre": "Tradicional", "numeros": ["07", "09", "11", "20", "21", "39"], "estado": "Vacante" },
-      { "nombre": "La Segunda", "numeros": ["09", "17", "27", "30", "43", "45"], "estado": "Vacante" },
-      { "nombre": "Revancha", "numeros": ["14", "20", "28", "35", "40", "45"], "estado": "Vacante" },
-      { "nombre": "Siempre Sale", "numeros": ["03", "22", "39", "40", "41", "44"], "estado": "Con ganadores (5 aciertos)" }
+      {
+        "nombre": "Tradicional",
+        "numeros": [
+          "07",
+          "09",
+          "11",
+          "20",
+          "21",
+          "39"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "La Segunda",
+        "numeros": [
+          "09",
+          "17",
+          "27",
+          "30",
+          "43",
+          "45"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "Revancha",
+        "numeros": [
+          "14",
+          "20",
+          "28",
+          "35",
+          "40",
+          "45"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "Siempre Sale",
+        "numeros": [
+          "03",
+          "22",
+          "39",
+          "40",
+          "41",
+          "44"
+        ],
+        "estado": "Con ganadores (5 aciertos)"
+      }
     ]
   },
   "lotoplus": {
     "sorteo": "Sorteo N° 3940 · Miércoles 02/12/2026",
     "numeroPlus": "01",
     "modalidades": [
-      { "nombre": "Tradicional", "numeros": ["06", "11", "14", "24", "31", "32"], "estado": "Vacante" },
-      { "nombre": "Match", "numeros": ["00", "15", "17", "27", "38", "43"], "estado": "Vacante" },
-      { "nombre": "Desquite", "numeros": ["08", "12", "19", "21", "25", "42"], "estado": "Vacante" },
-      { "nombre": "Sale o Sale", "numeros": ["06", "12", "14", "31", "36", "39"], "estado": "5 ganadores (5 aciertos)" }
+      {
+        "nombre": "Tradicional",
+        "numeros": [
+          "06",
+          "11",
+          "14",
+          "24",
+          "31",
+          "32"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "Match",
+        "numeros": [
+          "00",
+          "15",
+          "17",
+          "27",
+          "38",
+          "43"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "Desquite",
+        "numeros": [
+          "08",
+          "12",
+          "19",
+          "21",
+          "25",
+          "42"
+        ],
+        "estado": "Vacante"
+      },
+      {
+        "nombre": "Sale o Sale",
+        "numeros": [
+          "06",
+          "12",
+          "14",
+          "31",
+          "36",
+          "39"
+        ],
+        "estado": "5 ganadores (5 aciertos)"
+      }
     ]
   },
   "quinielaTabla": {
-    "fecha": "Jueves 03/12/2026",
+    "fecha": "03/12/2026",
     "fuente": "https://www.jugandoonline.com.ar/rHome.aspx",
     "filas": [
       {
