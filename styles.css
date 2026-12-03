@@ -862,6 +862,15 @@ a {
   gap: 0.55rem;
 }
 
+.table-hint {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gris-texto);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1211,22 +1220,176 @@ a {
 }
 
 @media (max-width: 640px) {
+  .hide-mobile {
+    display: none;
+  }
+
+  .top-bar {
+    font-size: 0.76rem;
+    padding: 0.45rem 0;
+  }
+
+  .top-bar__inner {
+    flex-wrap: nowrap;
+  }
+
   .nav {
     display: none;
   }
 
   .hero {
-    padding: 2.5rem 0 3.25rem;
+    padding: 1.75rem 0 2.25rem;
+  }
+
+  .hero__grid {
+    gap: 1.35rem;
+  }
+
+  .hero h1 {
+    font-size: 1.72rem;
+  }
+
+  .hero__lead {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero__meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
   }
 
-  .games-grid,
-  .steps-grid,
+  .logo-frame {
+    display: none;
+  }
+
+  .promo-navidad {
+    padding: 1.35rem 0 0;
+  }
+
+  .promo-navidad__card {
+    padding: 1.35rem;
+    gap: 1.25rem;
+  }
+
+  .promo-navidad__logo {
+    width: 96px;
+    height: 96px;
+  }
+
   .promo-navidad__prices {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .price-box {
+    padding: 0.9rem 0.65rem;
+  }
+
+  .price-box__value {
+    font-size: 1.35rem;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .section__header {
+    margin-bottom: 1.65rem;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .game-card {
+    padding: 0.95rem 0.85rem;
+  }
+
+  .game-card__badge {
+    font-size: 0.68rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .game-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .game-card p {
+    font-size: 0.8rem;
+    line-height: 1.38;
+    margin-bottom: 0.65rem;
+  }
+
+  .pozo-amount {
+    font-size: 0.98rem;
+  }
+
+  .pozo-detail {
+    font-size: 0.7rem;
+  }
+
+  .game-card__cta {
+    font-size: 0.8rem;
+  }
+
+  .result-card,
+  .quiniela-table-card {
+    padding: 1.1rem;
+  }
+
+  .quini-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .balls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+
+  .balls span {
+    width: 100%;
+    max-width: 34px;
+    height: 30px;
+    font-size: 0.78rem;
+    margin-inline: auto;
+  }
+
+  .table-hint {
+    display: block;
+  }
+
+  .quiniela-table-actions {
+    width: 100%;
+  }
+
+  .quiniela-table-actions .btn {
+    flex: 1 1 auto;
+    font-size: 0.82rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .steps-grid {
     grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .trust-banner {
+    padding: 1.35rem;
+  }
+
+  .map-box {
+    min-height: 250px;
+  }
+
+  .map-box iframe {
+    height: 250px;
   }
 
   .btn--lg {
@@ -1238,7 +1401,13 @@ a {
   }
 
   .wa-float {
-    padding: 0.95rem;
+    padding: 0.9rem;
+    bottom: 4.5rem;
+    right: 1rem;
+  }
+
+  .footer {
+    padding: 1.75rem 0 6.5rem;
   }
 
   .footer__legal {
