@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agencia Oficial EZE-LAR | Quiniela y Lotería en Ituzaingó</title>
+  <meta
+    name="description"
+    content="Agencia Oficial EZE-LAR (Lotería de la Provincia) en Alvear 1395, Ituzaingó. Desde 1995 junto a vos. Jugá Quiniela, Quini 6, Loto Plus, Brinco, Telekino y más por WhatsApp o en el local."
+  />
+  <meta name="theme-color" content="#06038D" />
+
+  <!-- Open Graph para compartir por WhatsApp y redes -->
+  <meta property="og:title" content="Agencia Oficial EZE-LAR | Ituzaingó" />
+  <meta
+    property="og:description"
+    content="Desde 1995 junto a vos. Mandanos tu jugada por WhatsApp o pasá por Alvear 1395, Ituzaingó. Abierto de 9 a 20 hs."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de confianza -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <span>🏛️ Agencia Oficial — Lotería de la Provincia · Entretenimiento para vos. Beneficios para todos.</span>
+      <span class="top-bar__status" id="openStatusBadge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="openStatusText">Abierto de 9 a 20 hs</span>
+      </span>
+    </div>
+  </div>
+  <div class="iplyc-stripe" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Inicio Agencia Oficial EZE-LAR">
+        <img src="assets/logo.jpg" alt="Logo Agencia Oficial EZE-LAR" class="brand__logo" />
+        <div class="brand__text">
+          <span class="brand__name">EZE-LAR</span>
+          <span class="brand__sub">Agencia Oficial · Ituzaingó</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#gordo-navidad">Gordo de Navidad</a>
+        <a href="#juegos">Juegos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <a
+        href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20jugada"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp btn--sm header__cta"
+      >
+        <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"
+          />
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="badge-official">
+            <span>✓</span> Agencia Oficial · Lotería de la Provincia
+          </div>
+          <h1>
+            Tu jugada oficial en Ituzaingó, ahora directo por
+            <span class="text-highlight">WhatsApp</span>
+          </h1>
+          <p class="hero__lead">
+            En <strong>EZE-LAR</strong> te acompañamos desde 1995. Jugá tus números favoritos
+            sin moverte de tu casa o pasá por nuestro local en <strong>Alvear 1395</strong>.
+            Atención rápida, ticket oficial y cobro garantizado.
+          </p>
+
+          <div class="hero__actions">
+            <a
+              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20jugada"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--lg"
+            >
+              <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"
+                />
+              </svg>
+              Mandar jugada por WhatsApp
+            </a>
+            <a href="#ubicacion" class="btn btn--outline-light btn--lg">
+              📍 Ver dirección en el mapa
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-item">
+              <strong>🕒 Horario</strong>
+              <span>9:00 a 20:00 hs</span>
+            </div>
+            <div class="meta-item">
+              <strong>📍 Dirección</strong>
+              <span>Alvear 1395, Ituzaingó</span>
+            </div>
+            <div class="meta-item">
+              <strong>🍀 Trayectoria</strong>
+              <span>Desde 1995 en el barrio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <div class="logo-frame">
+            <img
+              src="assets/logo.jpg"
+              alt="Agencia Oficial EZE-LAR - Desde 1995 junto a vos - Lotería de la Provincia"
+              class="hero__logo"
+            />
+          </div>
+          <div class="quick-wa-box">
+            <h3>¿Ya sabés qué jugar?</h3>
+            <p>Elegí el juego y abrí el chat directo con tu mensaje listo:</p>
+            <div class="quick-wa-form">
+              <label for="quickGameSelect" class="sr-only">Seleccionar juego</label>
+              <select id="quickGameSelect">
+                <option value="Gordo de Navidad">Gordo de Navidad</option>
+                <option value="Quiniela">Quiniela</option>
+                <option value="Quini 6">Quini 6</option>
+                <option value="Loto Plus">Loto Plus</option>
+                <option value="Brinco">Brinco</option>
+                <option value="Loto 5">Loto 5</option>
+                <option value="Quiniela Plus">Quiniela Plus</option>
+                <option value="Quiniela Instantánea">Quiniela Instantánea</option>
+                <option value="Telekino">Telekino</option>
+              </select>
+              <a
+                id="quickGameBtn"
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20a%20Quiniela"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--full"
+              >
+                Consultar / Jugar ahora →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Gordo de Navidad -->
+    <section id="gordo-navidad" class="promo-navidad">
+      <div class="container">
+        <div class="promo-navidad__card">
+          <div class="promo-navidad__content">
+            <div class="promo-navidad__badges">
+              <span class="promo-badge">🎄 Especial Fiestas · Lotería de la Provincia</span>
+              <span class="promo-countdown" id="navidadCountdown">Sorteo: 23 de diciembre</span>
+            </div>
+            <h2>¡Reservá tu billete del Gordo de Navidad!</h2>
+            <p>
+              No te quedes sin tu terminación favorita para el gran sorteo del
+              <strong>23 de diciembre</strong>. Elegí tu número y reservalo hoy mismo por WhatsApp
+              o pasá por <strong>Alvear 1395, Ituzaingó</strong>.
+            </p>
+            <div class="promo-navidad__actions">
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20reservar%20un%20d%C3%A9cimo%20del%20Gordo%20de%20Navidad%20(%248.000)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--lg"
+              >
+                Reservar Décimo ($8.000) →
+              </a>
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20reservar%20un%20entero%20del%20Gordo%20de%20Navidad%20(%2480.000)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-light btn--lg"
+              >
+                Reservar Entero ($80.000)
+              </a>
+            </div>
+          </div>
+
+          <div class="promo-navidad__side">
+            <img
+              src="assets/gordo-navidad.webp"
+              alt="Logo oficial Gordo de Navidad - Lotería de la Provincia"
+              class="promo-navidad__logo"
+            />
+            <div class="promo-navidad__prices">
+              <div class="price-box">
+                <span class="price-box__label">Décimo (1 fracción)</span>
+                <strong class="price-box__value">$8.000</strong>
+                <span class="price-box__sub">Ideal para regalar o compartir</span>
+              </div>
+              <div class="price-box price-box--highlight">
+                <span class="price-box__label">Billete Entero</span>
+                <strong class="price-box__value">$80.000</strong>
+                <span class="price-box__sub">10 décimos · Premio completo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Juegos disponibles -->
+    <section id="juegos" class="section section--light">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Juegos Oficiales · Pozos Estimados</span>
+          <h2>Todos tus juegos en un solo lugar</h2>
+          <p>
+            Tocá cualquier juego para consultarnos pozos actualizados, horarios de cierre o enviar tu
+            jugada directo por WhatsApp.
+          </p>
+          <p class="pozos-updated" id="pozosUpdated">
+            Pozos estimados vigentes al 03/12/2026 (sujetos a confirmación oficial).
+          </p>
+        </div>
+
+        <div class="games-grid">
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20jugada%20de%20Quiniela"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge">Clásico</div>
+            <h3>Quiniela</h3>
+            <p>La Previa, Primera, Matutina, Vespertina y Nocturna. Todas las loterías.</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20al%20Quini%206"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card game-card--featured"
+          >
+            <div class="game-card__badge game-card__badge--yellow">Pozo millonario</div>
+            <h3>Quini 6</h3>
+            <div class="game-card__pozo" data-pozo-key="quini6">
+              <strong class="pozo-amount">$10.200 millones</strong>
+              <span class="pozo-detail">Próx. sorteo: Dom 06/12 · 21:15 hs</span>
+            </div>
+            <p>Tradicional, Segunda, Revancha y Siempre Sale. ¡No te quedes afuera del pozo!</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20al%20Loto%20Plus"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card game-card--featured"
+          >
+            <div class="game-card__badge game-card__badge--yellow">Súper Pozo</div>
+            <h3>Loto Plus</h3>
+            <div class="game-card__pozo" data-pozo-key="lotoplus">
+              <strong class="pozo-amount">$23.752 millones</strong>
+              <span class="pozo-detail">Tradicional, Match, Desquite y Sale o Sale</span>
+            </div>
+            <p>Elegí tus números y participá en las 4 modalidades con número Plus.</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20al%20Brinco"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge">Semanal</div>
+            <h3>Brinco</h3>
+            <div class="game-card__pozo" data-pozo-key="brinco">
+              <strong class="pozo-amount">$900 millones</strong>
+              <span class="pozo-detail">Próx. sorteo: Domingo</span>
+            </div>
+            <p>Elegí 6 números del 00 al 39 y participá también por el Brinco Junior.</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20al%20Loto%205"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge">Rápido</div>
+            <h3>Loto 5</h3>
+            <div class="game-card__pozo" data-pozo-key="loto5">
+              <strong class="pozo-amount">$35 millones</strong>
+              <span class="pozo-detail">Próx. sorteo: Sáb 05/12</span>
+            </div>
+            <p>5 números del 0 al 36. Más chances de ganar todas las semanas.</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20a%20Quiniela%20Plus"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge">Extra</div>
+            <h3>Quiniela Plus</h3>
+            <div class="game-card__pozo" data-pozo-key="quinielaplus">
+              <strong class="pozo-amount">$85 millones</strong>
+              <span class="pozo-detail">Lun a Sáb · 21:00 hs</span>
+            </div>
+            <p>Elegí 8 números de 2 cifras y participá por premios acumulados.</p>
+            <span class="game-card__cta">Jugar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20por%20Quiniela%20Instant%C3%A1nea"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge game-card__badge--green">Al instante</div>
+            <h3>Quiniela Instantánea</h3>
+            <p>Jugás y sabés en el momento si ganaste. ¡Resultado inmediato!</p>
+            <span class="game-card__cta">Consultar por WhatsApp →</span>
+          </a>
+
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20pedir%20un%20cart%C3%B3n%20de%20Telekino"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="game-card"
+          >
+            <div class="game-card__badge">Domingos</div>
+            <h3>Telekino</h3>
+            <div class="game-card__pozo" data-pozo-key="telekino">
+              <strong class="pozo-amount">$350 millones</strong>
+              <span class="pozo-detail">+ casa, viajes y crucero (Sorteo N° 2457)</span>
+            </div>
+            <p>Cartones oficiales con premios millonarios, viajes, autos y casas.</p>
+            <span class="game-card__cta">Pedir por WhatsApp →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Últimos Resultados -->
+    <section id="resultados" class="section section--gray">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Últimos Sorteos</span>
+          <h2>Resultados actualizados</h2>
+          <p id="resultadosUpdated">
+            Última actualización: 03/12/2026 · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card">
+            <div class="result-card__head">
+              <h3>Quini 6</h3>
+              <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · Mié 02/12</span>
+            </div>
+            <div class="quini-list" id="quini6Modalidades">
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Tradicional</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>07</span><span>09</span><span>11</span><span>20</span><span>21</span><span>39</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>La Segunda</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>09</span><span>17</span><span>27</span><span>30</span><span>43</span><span>45</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Revancha</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>14</span><span>20</span><span>28</span><span>35</span><span>40</span><span>45</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Siempre Sale</strong>
+                  <span>Con ganadores (5 aciertos)</span>
+                </div>
+                <div class="balls">
+                  <span>03</span><span>22</span><span>39</span><span>40</span><span>41</span><span>44</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card">
+            <div class="result-card__head">
+              <h3>Loto Plus</h3>
+              <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · Mié 02/12</span>
+            </div>
+            <div class="quini-list" id="lotoPlusModalidades">
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Tradicional</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>06</span><span>11</span><span>14</span><span>24</span><span>31</span><span>32</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Match</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>00</span><span>15</span><span>17</span><span>27</span><span>38</span><span>43</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Desquite</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>08</span><span>12</span><span>19</span><span>21</span><span>25</span><span>42</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Sale o Sale</strong>
+                  <span>5 ganadores (5 aciertos)</span>
+                </div>
+                <div class="balls">
+                  <span>06</span><span>12</span><span>14</span><span>31</span><span>36</span><span>39</span>
+                </div>
+              </div>
+            </div>
+            <div class="loto-plus-extra" id="lotoPlusExtra">
+              Número Plus: <strong class="plus-ball">01</strong>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tabla de Quinielas del día -->
+        <div class="quiniela-table-card">
+          <div class="quiniela-table-card__head">
+            <div>
+              <h3>Quinielas de Hoy (A la Cabeza)</h3>
+              <span class="quiniela-table-date" id="quinielaTablaFecha">Jueves 03/12/2026</span>
+            </div>
+            <div class="quiniela-table-actions">
+              <a
+                href="https://www.loteria.gba.gov.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                Lotería Provincia ↗
+              </a>
+              <a
+                href="https://www.loteriadelaciudad.gob.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                Lotería Ciudad ↗
+              </a>
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+              >
+                Controlar boleta
+              </a>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="quiniela-table">
+              <thead>
+                <tr>
+                  <th>Lotería</th>
+                  <th>La Previa<small>10:15 hs</small></th>
+                  <th>Primera<small>12:00 hs</small></th>
+                  <th>Matutina<small>15:00 hs</small></th>
+                  <th>Vespertina<small>18:00 hs</small></th>
+                  <th>Nocturna<small>21:00 hs</small></th>
+                </tr>
+              </thead>
+              <tbody id="quinielaTablaBody">
+                <tr>
+                  <td><strong>Ciudad</strong></td>
+                  <td><span class="num-pill">3584</span></td>
+                  <td><span class="num-pill">1636</span></td>
+                  <td><span class="num-pill">4832</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Provincia</strong></td>
+                  <td><span class="num-pill">9678</span></td>
+                  <td><span class="num-pill">6660</span></td>
+                  <td><span class="num-pill">5948</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Santa Fe</strong></td>
+                  <td><span class="num-pill">8167</span></td>
+                  <td><span class="num-pill">0131</span></td>
+                  <td><span class="num-pill">1797</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Córdoba</strong></td>
+                  <td><span class="num-pill">7531</span></td>
+                  <td><span class="num-pill">9844</span></td>
+                  <td><span class="num-pill">0844</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Entre Ríos</strong></td>
+                  <td><span class="num-pill">1688</span></td>
+                  <td><span class="num-pill">8367</span></td>
+                  <td><span class="num-pill">4257</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Montevideo</strong></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-pill">4539</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo jugar por WhatsApp -->
+    <section id="como-jugar" class="section section--light">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Simple y seguro</span>
+          <h2>¿Cómo jugás por WhatsApp?</h2>
+          <p>En 3 pasos simples, con el respaldo de una Agencia Oficial de Ituzaingó.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card__num">1</div>
+            <h3>Escribinos</h3>
+            <p>
+              Tocá el botón de WhatsApp y contanos qué querés jugar (números, sorteo y monto).
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__num">2</div>
+            <h3>Confirmamos tu jugada</h3>
+            <p>
+              Te respondemos al instante, coordinamos el pago y procesamos tu ticket oficial.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__num">3</div>
+            <h3>Recibís tu comprobante</h3>
+            <p>
+              Te enviamos la foto de tu boleta oficial por WhatsApp. ¡Y si ganás, cobrás seguro!
+            </p>
+          </article>
+        </div>
+
+        <div class="trust-banner">
+          <div>
+            <h3>🏛️ Jugá siempre en Agencia Oficial</h3>
+            <p>
+              Respaldo de <strong>Lotería de la Provincia de Buenos Aires</strong>. Más de 30 años
+              atendiendo a los vecinos de Ituzaingó con seriedad y confianza.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20consulta"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--lg"
+          >
+            Chatear ahora
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Horarios -->
+    <section id="ubicacion" class="section section--light">
+      <div class="container location-grid">
+        <div class="location-info">
+          <span class="eyebrow">Nuestro Local</span>
+          <h2>Pasá a visitarnos por Ituzaingó</h2>
+          <p class="location-lead">
+            Te esperamos en nuestro local de siempre para hacer tu jugada, consultar resultados o
+            cobrar tus premios.
+          </p>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-icon">📍</span>
+              <div>
+                <strong>Dirección</strong>
+                <p>Alvear 1395, Ituzaingó, Provincia de Buenos Aires</p>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon">🕒</span>
+              <div>
+                <strong>Horario de atención</strong>
+                <p>Lunes a Sábados de 9:00 a 20:00 hs</p>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon">📱</span>
+              <div>
+                <strong>WhatsApp oficial</strong>
+                <p>
+                  <a
+                    href="https://wa.me/541139551160"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-inline"
+                  >
+                    +54 11 3955-1160
+                  </a>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon">📣</span>
+              <div>
+                <strong>Redes sociales (@ezelaragencia)</strong>
+                <div class="social-pills">
+                  <a
+                    href="https://www.instagram.com/ezelaragencia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-pill social-pill--ig"
+                  >
+                    <svg class="icon-social" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"
+                      />
+                    </svg>
+                    Instagram
+                  </a>
+                  <a
+                    href="https://www.facebook.com/ezelaragencia/?locale=es_LA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-pill social-pill--fb"
+                  >
+                    <svg class="icon-social" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"
+                      />
+                    </svg>
+                    Facebook
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="location-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Alvear+1395,+Ituzaingo,+Buenos+Aires"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              Abrir en Google Maps
+            </a>
+            <button type="button" id="copyAddressBtn" class="btn btn--secondary">
+              Copiar dirección
+            </button>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Mapa ubicación Agencia Oficial EZE-LAR - Alvear 1395, Ituzaingó"
+            src="https://maps.google.com/maps?q=Alvear%201395,%20Ituzaingo,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <div class="iplyc-stripe" aria-hidden="true"></div>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>Agencia Oficial EZE-LAR</strong>
+        <span>Desde 1995 junto a vos · Lotería de la Provincia</span>
+        <span>Entretenimiento para vos. Beneficios para todos.</span>
+        <span>Alvear 1395, Ituzaingó · Tel/WhatsApp: 11 3955-1160</span>
+      </div>
+      <div class="footer__legal">
+        <div class="footer__social">
+          <a
+            href="https://www.instagram.com/ezelaragencia"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Agencia Oficial EZE-LAR"
+          >
+            Instagram
+          </a>
+          <span>·</span>
+          <a
+            href="https://www.facebook.com/ezelaragencia/?locale=es_LA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de Agencia Oficial EZE-LAR"
+          >
+            Facebook
+          </a>
+          <span>·</span>
+          <a
+            href="https://wa.me/541139551160"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp de Agencia Oficial EZE-LAR"
+          >
+            WhatsApp
+          </a>
+        </div>
+        <p>Juego responsable · Solo para mayores de 18 años.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20jugada"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Contactar por WhatsApp a Agencia EZE-LAR"
+  >
+    <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"
+      />
+    </svg>
+    <span class="wa-float__text">Jugá por WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

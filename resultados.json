@@ -1,0 +1,76 @@
+{
+  "actualizado": "03/12/2026 · 16:12 hs",
+  "quini6": {
+    "sorteo": "Sorteo N° 3431 · Miércoles 02/12/2026",
+    "modalidades": [
+      { "nombre": "Tradicional", "numeros": ["07", "09", "11", "20", "21", "39"], "estado": "Vacante" },
+      { "nombre": "La Segunda", "numeros": ["09", "17", "27", "30", "43", "45"], "estado": "Vacante" },
+      { "nombre": "Revancha", "numeros": ["14", "20", "28", "35", "40", "45"], "estado": "Vacante" },
+      { "nombre": "Siempre Sale", "numeros": ["03", "22", "39", "40", "41", "44"], "estado": "Con ganadores (5 aciertos)" }
+    ]
+  },
+  "lotoplus": {
+    "sorteo": "Sorteo N° 3940 · Miércoles 02/12/2026",
+    "numeroPlus": "01",
+    "modalidades": [
+      { "nombre": "Tradicional", "numeros": ["06", "11", "14", "24", "31", "32"], "estado": "Vacante" },
+      { "nombre": "Match", "numeros": ["00", "15", "17", "27", "38", "43"], "estado": "Vacante" },
+      { "nombre": "Desquite", "numeros": ["08", "12", "19", "21", "25", "42"], "estado": "Vacante" },
+      { "nombre": "Sale o Sale", "numeros": ["06", "12", "14", "31", "36", "39"], "estado": "5 ganadores (5 aciertos)" }
+    ]
+  },
+  "quinielaTabla": {
+    "fecha": "Jueves 03/12/2026",
+    "fuente": "https://www.jugandoonline.com.ar/rHome.aspx",
+    "filas": [
+      {
+        "loteria": "Ciudad",
+        "previa": "3584",
+        "primera": "1636",
+        "matutina": "4832",
+        "vespertina": "—",
+        "nocturna": "—"
+      },
+      {
+        "loteria": "Provincia",
+        "previa": "9678",
+        "primera": "6660",
+        "matutina": "5948",
+        "vespertina": "—",
+        "nocturna": "—"
+      },
+      {
+        "loteria": "Santa Fe",
+        "previa": "8167",
+        "primera": "0131",
+        "matutina": "1797",
+        "vespertina": "—",
+        "nocturna": "—"
+      },
+      {
+        "loteria": "Córdoba",
+        "previa": "7531",
+        "primera": "9844",
+        "matutina": "0844",
+        "vespertina": "—",
+        "nocturna": "—"
+      },
+      {
+        "loteria": "Entre Ríos",
+        "previa": "1688",
+        "primera": "8367",
+        "matutina": "4257",
+        "vespertina": "—",
+        "nocturna": "—"
+      },
+      {
+        "loteria": "Montevideo",
+        "previa": "—",
+        "primera": "—",
+        "matutina": "4539",
+        "vespertina": "—",
+        "nocturna": "—"
+      }
+    ]
+  }
+}

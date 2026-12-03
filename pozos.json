@@ -1,0 +1,29 @@
+{
+  "actualizado": "03/12/2026",
+  "pozos": {
+    "quini6": {
+      "monto": "$10.200 millones",
+      "detalle": "Próx. sorteo: Dom 06/12 · 21:15 hs"
+    },
+    "lotoplus": {
+      "monto": "$23.752 millones",
+      "detalle": "Tradicional, Match, Desquite y Sale o Sale"
+    },
+    "brinco": {
+      "monto": "$900 millones",
+      "detalle": "Próx. sorteo: Domingo"
+    },
+    "telekino": {
+      "monto": "$350 millones",
+      "detalle": "+ casa, viajes y crucero (Sorteo N° 2457)"
+    },
+    "quinielaplus": {
+      "monto": "$85 millones",
+      "detalle": "Lun a Sáb · 21:00 hs"
+    },
+    "loto5": {
+      "monto": "$35 millones",
+      "detalle": "Próx. sorteo: Sáb 05/12"
+    }
+  }
+}
