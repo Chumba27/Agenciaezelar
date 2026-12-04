@@ -46,20 +46,74 @@ function stripTags(html) {
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function formatMillones(rawAmount) {
+  const digits = rawAmount.replace(/[^\d]/g, '');
+  const num = Number(digits);
+  if (!Number.isFinite(num) || num <= 0) return rawAmount.trim();
+  if (num >= 1_000_000) {
+    const millones = Math.round(num / 1_000_000);
+    return `$${millones.toLocaleString('es-AR')} millones`;
+  }
+  return `$${num.toLocaleString('es-AR')}`;
+}
+
 async function actualizarPozos() {
   const raw = await readFile(POZOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha } = fechaArgentina();
   let updated = false;
 
-  // Ejemplo extensible: consulta de páginas públicas de pozos estimados.
-  // Si alguna fuente cambia o no responde, conserva el último valor válido.
-  const htmlQuini = await fetchHtml('https://www.loteriasantafe.gov.ar/');
+  // 1. Quini 6 (QuinielasYa)
+  const htmlQuini = await fetchHtml('https://www.quinielasya.com.ar/quini6.asp');
   if (htmlQuini) {
-    const text = stripTags(htmlQuini);
-    const match = text.match(/Quini\s*6[^$]{0,80}(\$\s?[\d.,]+\s*(?:millones|M)?)/i);
+    const text = stripTags(
+      htmlQuini
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    );
+    const match = text.match(/PROX\.\s*POZO\s*QUINI\s*6\s*\$\s*([\d.,]+)/i);
     if (match?.[1]) {
-      data.pozos.quini6.monto = match[1].replace(/\s+/g, ' ').trim();
+      data.pozos.quini6.monto = formatMillones(match[1]);
+      updated = true;
+    }
+  }
+
+  // 2. Telekino (Jugando Online)
+  const htmlTele = await fetchHtml('https://www.jugandoonline.com.ar/TeleKino/');
+  if (htmlTele) {
+    const text = stripTags(
+      htmlTele
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    );
+    const matchPozo = text.match(/Pozo\s+estimado\s+15\s+Aciertos[^$]{0,40}\$\s*([\d.,]+)/i);
+    if (matchPozo?.[1]) {
+      data.pozos.telekino.monto = formatMillones(matchPozo[1]);
+      updated = true;
+    }
+    const matchProx = text.match(/Pr[oó]ximo\s+Sorteo\s+N[ÚU]MERO\s+FECHA[^0-9]{0,25}(\d+)\s+(\d{2}-\d{2}-\d{4})/i);
+    if (matchProx) {
+      data.pozos.telekino.detalle = `+ premios especiales (Sorteo N° ${matchProx[1]} · ${matchProx[2]})`;
+      updated = true;
+    }
+  }
+
+  // 3. Loto Plus (Lotería de la Ciudad oficial)
+  const htmlLoto = await fetchHtml('https://loto.loteriadelaciudad.gob.ar/');
+  if (htmlLoto) {
+    const matchPozo = htmlLoto.match(/og-image\.php\?pozo=(\d+)/i);
+    if (matchPozo?.[1]) {
+      data.pozos.lotoplus.monto = formatMillones(matchPozo[1]);
+      updated = true;
+    }
+  }
+
+  // 4. Loto 5 (Lotería de la Ciudad oficial)
+  const htmlLoto5 = await fetchHtml('https://loto5.loteriadelaciudad.gob.ar/');
+  if (htmlLoto5) {
+    const matchPozo5 = htmlLoto5.match(/og-image\.php\?pozo=(\d+)/i);
+    if (matchPozo5?.[1]) {
+      data.pozos.loto5.monto = formatMillones(matchPozo5[1]);
       updated = true;
     }
   }
@@ -121,6 +175,35 @@ async function actualizarResultados() {
         fila.nocturna = isMontevideo && horaNum < 21 ? '—' : normalizeVal(match[5]);
         updated = true;
       }
+    }
+  }
+
+  // 2. Último sorteo de Quini 6 (QuinielasYa)
+  const htmlQuiniRes = await fetchHtml('https://www.quinielasya.com.ar/quini6.asp');
+  if (htmlQuiniRes && data.quini6) {
+    const cleanQ = stripTags(
+      htmlQuiniRes
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    );
+    const headerQ = cleanQ.match(/Quini\s*6\s*Nro:\s*(\d+)\s*Fecha:\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
+    if (headerQ) {
+      data.quini6.sorteo = `Sorteo N° ${headerQ[1]} · ${headerQ[2]}`;
+      updated = true;
+    }
+
+    const pad6 = (m) => m.slice(1, 7).map((n) => n.padStart(2, '0'));
+    const trad = cleanQ.match(/MODALIDAD\s+TRADICIONAL\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/i);
+    const seg = cleanQ.match(/MODALIDAD\s+SEGUNDA\s+VUELTA\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/i);
+    const rev = cleanQ.match(/MODALIDAD\s+REVANCHA\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/i);
+    const ss = cleanQ.match(/MODALIDAD\s+SIEMPRE\s+SALE\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/i);
+
+    if (trad && seg && rev && ss && Array.isArray(data.quini6.modalidades) && data.quini6.modalidades.length >= 4) {
+      data.quini6.modalidades[0].numeros = pad6(trad);
+      data.quini6.modalidades[1].numeros = pad6(seg);
+      data.quini6.modalidades[2].numeros = pad6(rev);
+      data.quini6.modalidades[3].numeros = pad6(ss);
+      updated = true;
     }
   }
 
