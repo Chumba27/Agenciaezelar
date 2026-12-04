@@ -26,6 +26,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -35,6 +36,17 @@ body {
   background-color: var(--blanco);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.hero__grid > *,
+.results-grid > *,
+.favoritos-grid > *,
+.location-grid > *,
+.promo-navidad__card > *,
+.quiniela-table-card {
+  min-width: 0;
 }
 
 h1, h2, h3, .brand__name {
@@ -137,6 +149,7 @@ a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .brand__logo {
@@ -145,6 +158,7 @@ a {
   border-radius: 12px;
   object-fit: cover;
   border: 2px solid var(--azul-loteria);
+  flex-shrink: 0;
 }
 
 .brand__text {
@@ -163,6 +177,7 @@ a {
   font-size: 0.78rem;
   color: var(--gris-texto);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav {
@@ -1010,6 +1025,8 @@ a {
 }
 
 .table-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -1323,7 +1340,7 @@ a {
 .wa-float {
   position: fixed;
   right: 1.25rem;
-  bottom: 4.5rem;
+  bottom: 1.25rem;
   z-index: 50;
   display: inline-flex;
   align-items: center;
@@ -1345,12 +1362,27 @@ a {
 
 /* Responsive */
 @media (max-width: 980px) {
+  .nav {
+    display: none;
+  }
+
   .hero__grid,
   .location-grid,
   .results-grid,
   .promo-navidad__card,
   .favoritos-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero__card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .logo-frame {
+    margin-bottom: 0;
   }
 
   .games-grid {
@@ -1364,16 +1396,23 @@ a {
   }
 
   .top-bar {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     padding: 0.45rem 0;
   }
 
   .top-bar__inner {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
   }
 
-  .nav {
-    display: none;
+  .hero__card {
+    display: block;
+  }
+
+  .wa-float {
+    padding: 0.9rem;
+    bottom: 1.25rem;
+    right: 1rem;
   }
 
   .hero {
@@ -1541,7 +1580,7 @@ a {
 
   .wa-float {
     padding: 0.9rem;
-    bottom: 4.5rem;
+    bottom: 1.25rem;
     right: 1rem;
   }
 
