@@ -191,6 +191,7 @@ async function actualizarResultados() {
   }
 
   // 1. Consulta Jugando Online (rHome.aspx) para las cabezas del día.
+  let quinielaOk = false;
   const html = await fetchHtml('https://www.jugandoonline.com.ar/rHome.aspx');
   if (html && data.quinielaTabla?.filas) {
     const clean = stripTags(
@@ -216,6 +217,49 @@ async function actualizarResultados() {
         fila.vespertina = normalizeVal(match[4]);
         fila.nocturna = isMontevideo && horaNum < 21 ? '—' : normalizeVal(match[5]);
         updated = true;
+        quinielaOk = true;
+      }
+    }
+  }
+
+  // 1-respaldo. Si Jugando Online no respondió, lee cabezas desde QuinielasYa.
+  if (!quinielaOk && data.quinielaTabla?.filas) {
+    const htmlBackup = await fetchHtml('https://www.quinielasya.com.ar/quiniela-hoy.asp');
+    if (htmlBackup) {
+      const cleanB = stripTags(
+        htmlBackup
+          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      );
+      const aliasMap = {
+        Ciudad: 'Ciudad',
+        Provincia: 'Quiniela\\s+de\\s+Buenos\\s+Aires',
+        'Santa Fe': 'Quiniela\\s+de\\s+Santa\\s+Fe',
+        'Córdoba': 'Quiniela\\s+de\\s+C[oó]rdoba',
+        'Entre Ríos': 'Quiniela\\s+de\\s+Entre\\s+R[ií]os',
+        Montevideo: 'Quiniela\\s+de\\s+Uruguay|Montevideo',
+      };
+      const pick4 = (txt) => {
+        const m = txt?.match(/(\d{4})\s*$/);
+        return m ? m[1] : '—';
+      };
+      for (const fila of data.quinielaTabla.filas) {
+        const pat = aliasMap[fila.loteria];
+        if (!pat) continue;
+        const blockMatch = cleanB.match(
+          new RegExp(
+            `(?:${pat})\\s+PREVIA\\s+(.*?)\\s+PRIMERA\\s+(.*?)\\s+MATUTINA\\s+(.*?)\\s+VESPERTINA\\s+(.*?)\\s+NOCTURNA\\s+(\\S+(?:\\s+-\\s+[^\\d]+\\d{4})?)`,
+            'i'
+          )
+        );
+        if (blockMatch) {
+          fila.previa = pick4(blockMatch[1]);
+          fila.primera = pick4(blockMatch[2]);
+          fila.matutina = pick4(blockMatch[3]);
+          fila.vespertina = pick4(blockMatch[4]);
+          fila.nocturna = pick4(blockMatch[5]);
+          updated = true;
+        }
       }
     }
   }
