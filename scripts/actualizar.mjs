@@ -77,7 +77,21 @@ async function actualizarResultados() {
   const raw = await readFile(RESULTADOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha, hora } = fechaArgentina();
+  const horaNum = Number(hora.split(':')[0]);
   let updated = false;
+
+  // Si cambió el día, blanquea toda la tabla antes de cargar los nuevos sorteos.
+  if (data.quinielaTabla?.filas && data.quinielaTabla.fecha !== fecha) {
+    for (const fila of data.quinielaTabla.filas) {
+      fila.previa = '—';
+      fila.primera = '—';
+      fila.matutina = '—';
+      fila.vespertina = '—';
+      fila.nocturna = '—';
+    }
+    data.quinielaTabla.fecha = fecha;
+    updated = true;
+  }
 
   // Consulta Jugando Online (rHome.aspx) para completar todas las loterías del día.
   const html = await fetchHtml('https://www.jugandoonline.com.ar/rHome.aspx');
@@ -98,11 +112,13 @@ async function actualizarResultados() {
       );
       const match = clean.match(regex);
       if (match) {
+        const isMontevideo = fila.loteria.toLowerCase().includes('montevideo');
         fila.previa = normalizeVal(match[1]);
         fila.primera = normalizeVal(match[2]);
-        fila.matutina = normalizeVal(match[3]);
+        // Jugando Online suele dejar los números del día anterior en Montevideo hasta su horario de sorteo
+        fila.matutina = isMontevideo && horaNum < 15 ? '—' : normalizeVal(match[3]);
         fila.vespertina = normalizeVal(match[4]);
-        fila.nocturna = normalizeVal(match[5]);
+        fila.nocturna = isMontevideo && horaNum < 21 ? '—' : normalizeVal(match[5]);
         updated = true;
       }
     }
