@@ -296,7 +296,8 @@ function initNavidadCountdown() {
 }
 
 // Si conectás un Google Apps Script que devuelva { url: "..." } de tu carpeta de Drive, pegalo acá:
-const FAVORITOS_API_URL = '';
+const FAVORITOS_API_URL =
+  'https://script.google.com/macros/s/AKfycbxNaT-w_nnm3eOw6Jre8aiTpGcNooxMeR2x1Y4gOwphLUlwLhY6zCztqC2qqBmU85E4/exec';
 
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
