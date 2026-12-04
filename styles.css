@@ -1389,6 +1389,36 @@ a {
   gap: 0.75rem;
 }
 
+.location-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.local-photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--gris-borde);
+  box-shadow: var(--shadow-sm);
+  background: var(--azul-oscuro);
+}
+
+.local-photo img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.local-photo span {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--blanco);
+  text-align: center;
+}
+
 .map-box {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1441,14 +1471,31 @@ a {
 .footer__social {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  font-weight: 600;
-  color: var(--blanco);
+  gap: 0.65rem;
 }
 
-.footer__social a:hover {
-  color: var(--verde-loteria);
-  text-decoration: underline;
+.footer__icon-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--blanco);
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.footer__icon-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer__icon-link:hover {
+  transform: translateY(-2px);
+  background: var(--verde-loteria);
+  color: #0b2400;
+  border-color: var(--verde-loteria);
 }
 
 .footer__legal p {
@@ -1689,7 +1736,37 @@ a {
     padding: 1.35rem;
   }
 
-  .map-box {
+  .location-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.local-photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--gris-borde);
+  box-shadow: var(--shadow-sm);
+  background: var(--azul-oscuro);
+}
+
+.local-photo img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.local-photo span {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--blanco);
+  text-align: center;
+}
+
+.map-box {
     min-height: 250px;
   }
 

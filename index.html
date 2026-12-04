@@ -28,7 +28,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Barra superior de confianza -->
@@ -85,7 +85,7 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <div class="badge-official">
-            <span>✓</span> Agencia Oficial · Lotería de la Provincia
+            <span>✓</span> Agencia Oficial · Leg. 743653 · Lotería de la Provincia
           </div>
           <h1>
             Tu jugada oficial en Ituzaingó, ahora directo por
@@ -808,13 +808,23 @@
           </div>
         </div>
 
-        <div class="map-box">
-          <iframe
-            title="Mapa ubicación Agencia Oficial EZE-LAR - Alvear 1395, Ituzaingó"
-            src="https://maps.google.com/maps?q=Alvear%201395,%20Ituzaingo,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <div class="location-visual">
+          <div class="local-photo">
+            <img
+              src="assets/local-frente.jpg"
+              alt="Frente de Agencia Oficial EZE-LAR Leg. 743653 en Alvear 1395, Ituzaingó"
+              loading="lazy"
+            />
+            <span>🏛️ Nuestro local en Alvear 1395, Ituzaingó · Leg. 743653</span>
+          </div>
+          <div class="map-box">
+            <iframe
+              title="Mapa ubicación Agencia Oficial EZE-LAR - Alvear 1395, Ituzaingó"
+              src="https://maps.google.com/maps?q=Alvear%201395,%20Ituzaingo,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -825,7 +835,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <strong>Agencia Oficial EZE-LAR</strong>
+        <strong>Agencia Oficial EZE-LAR · Leg. 743653</strong>
         <span>Desde 1995 junto a vos · Lotería de la Provincia</span>
         <span>Entretenimiento para vos. Beneficios para todos.</span>
         <span>Alvear 1395, Ituzaingó · Tel/WhatsApp: 11 3955-1160</span>
@@ -836,27 +846,46 @@
             href="https://www.instagram.com/ezelaragencia"
             target="_blank"
             rel="noopener noreferrer"
+            class="footer__icon-link"
             aria-label="Instagram de Agencia Oficial EZE-LAR"
+            title="Instagram @ezelaragencia"
           >
-            Instagram
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"
+              />
+            </svg>
           </a>
-          <span>·</span>
           <a
             href="https://www.facebook.com/ezelaragencia/?locale=es_LA"
             target="_blank"
             rel="noopener noreferrer"
+            class="footer__icon-link"
             aria-label="Facebook de Agencia Oficial EZE-LAR"
+            title="Facebook Agencia EZE-LAR"
           >
-            Facebook
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"
+              />
+            </svg>
           </a>
-          <span>·</span>
           <a
             href="https://wa.me/541139551160"
             target="_blank"
             rel="noopener noreferrer"
+            class="footer__icon-link"
             aria-label="WhatsApp de Agencia Oficial EZE-LAR"
+            title="WhatsApp 11 3955-1160"
           >
-            WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"
+              />
+            </svg>
           </a>
         </div>
         <p>Juego responsable · Solo para mayores de 18 años.</p>
