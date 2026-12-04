@@ -112,14 +112,110 @@ function renderModalidades(containerId, modalidades) {
     .join('');
 }
 
-function renderCell(val) {
+const TURNO_LABELS = {
+  previa: 'La Previa (10:15 hs)',
+  primera: 'Primera (12:00 hs)',
+  matutina: 'Matutina (15:00 hs)',
+  vespertina: 'Vespertina (18:00 hs)',
+  nocturna: 'Nocturna (21:00 hs)',
+};
+
+let currentExtractos = {};
+
+function renderCell(val, loteria, turnoKey) {
   if (!val || val === '—' || val === '-') {
     return '<span class="num-empty">—</span>';
   }
-  return `<span class="num-pill">${val}</span>`;
+  const key = `${loteria}_${turnoKey}`;
+  return `<button type="button" class="num-pill num-pill--btn" data-loteria="${loteria}" data-turno="${turnoKey}" data-key="${key}" title="Ver los 20 premios">${val}</button>`;
+}
+
+function openExtractoPanel(loteria, turnoKey, key, cabezaVal) {
+  const panel = document.getElementById('extractoPanel');
+  const titulo = document.getElementById('extractoTitulo');
+  const sub = document.getElementById('extractoSubtitulo');
+  const grid = document.getElementById('extractoGrid');
+  if (!panel || !titulo || !sub || !grid) return;
+
+  document.querySelectorAll('.num-pill--btn.is-active').forEach((b) => b.classList.remove('is-active'));
+  const activeBtn = document.querySelector(`.num-pill--btn[data-key="${key}"]`);
+  if (activeBtn) activeBtn.classList.add('is-active');
+
+  titulo.textContent = `${loteria} — ${TURNO_LABELS[turnoKey] || turnoKey}`;
+  const lista = currentExtractos[key];
+
+  if (Array.isArray(lista) && lista.length === 20) {
+    sub.textContent = `Cabeza: ${lista[0]} · Los 20 premios del sorteo`;
+    grid.innerHTML = lista
+      .map(
+        (num, idx) => `
+          <div class="extracto-cell ${idx === 0 ? 'extracto-cell--head' : ''}">
+            <span class="extracto-pos">${String(idx + 1).padStart(2, '0')}</span>
+            <strong class="extracto-val">${num}</strong>
+          </div>
+        `
+      )
+      .join('');
+  } else {
+    sub.textContent = `Cabeza: ${cabezaVal} · Consultá los 20 números por WhatsApp`;
+    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 0.5rem;">
+      <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hola EZE-LAR, quiero ver los 20 números de ${loteria} (${TURNO_LABELS[turnoKey] || turnoKey})`)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Pedir extracto completo por WhatsApp →</a>
+    </div>`;
+  }
+
+  panel.hidden = false;
+}
+
+function renderQuinielaTabla(fechaStr, filas, extractos) {
+  const fechaEl = document.getElementById('quinielaTablaFecha');
+  const tbody = document.getElementById('quinielaTablaBody');
+  const panel = document.getElementById('extractoPanel');
+  if (panel) panel.hidden = true;
+  currentExtractos = extractos || {};
+
+  if (fechaEl && fechaStr) {
+    fechaEl.textContent = fechaStr;
+  }
+
+  if (tbody && Array.isArray(filas) && filas.length > 0) {
+    tbody.innerHTML = filas
+      .map(
+        (f) => `
+          <tr>
+            <td><strong>${f.loteria}</strong></td>
+            <td>${renderCell(f.previa, f.loteria, 'previa')}</td>
+            <td>${renderCell(f.primera, f.loteria, 'primera')}</td>
+            <td>${renderCell(f.matutina, f.loteria, 'matutina')}</td>
+            <td>${renderCell(f.vespertina, f.loteria, 'vespertina')}</td>
+            <td>${renderCell(f.nocturna, f.loteria, 'nocturna')}</td>
+          </tr>
+        `
+      )
+      .join('');
+
+    tbody.querySelectorAll('.num-pill--btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openExtractoPanel(
+          btn.getAttribute('data-loteria'),
+          btn.getAttribute('data-turno'),
+          btn.getAttribute('data-key'),
+          btn.textContent.trim()
+        );
+      });
+    });
+  }
 }
 
 async function initResultados() {
+  const closeBtn = document.getElementById('extractoClose');
+  const panel = document.getElementById('extractoPanel');
+  if (closeBtn && panel) {
+    closeBtn.addEventListener('click', () => {
+      panel.hidden = true;
+      document.querySelectorAll('.num-pill--btn.is-active').forEach((b) => b.classList.remove('is-active'));
+    });
+  }
+
   try {
     const res = await fetch('resultados.json', { cache: 'no-store' });
     if (!res.ok) return;
@@ -152,27 +248,31 @@ async function initResultados() {
     }
 
     if (data.quinielaTabla) {
-      const fechaEl = document.getElementById('quinielaTablaFecha');
-      if (fechaEl && data.quinielaTabla.fecha) {
-        fechaEl.textContent = data.quinielaTabla.fecha;
-      }
+      renderQuinielaTabla(
+        data.quinielaTabla.fecha,
+        data.quinielaTabla.filas,
+        data.quinielaTabla.extractos
+      );
+    }
 
-      const tbody = document.getElementById('quinielaTablaBody');
-      if (tbody && Array.isArray(data.quinielaTabla.filas) && data.quinielaTabla.filas.length > 0) {
-        tbody.innerHTML = data.quinielaTabla.filas
-          .map(
-            (f) => `
-              <tr>
-                <td><strong>${f.loteria}</strong></td>
-                <td>${renderCell(f.previa)}</td>
-                <td>${renderCell(f.primera)}</td>
-                <td>${renderCell(f.matutina)}</td>
-                <td>${renderCell(f.vespertina)}</td>
-                <td>${renderCell(f.nocturna)}</td>
-              </tr>
-            `
-          )
+    const fechaSelect = document.getElementById('fechaSelect');
+    if (fechaSelect && data.historial) {
+      const fechas = Object.keys(data.historial).sort((a, b) => {
+        const [da, ma, ya] = a.split('/').map(Number);
+        const [db, mb, yb] = b.split('/').map(Number);
+        return new Date(yb, mb - 1, db) - new Date(ya, ma - 1, da);
+      });
+      if (fechas.length > 0) {
+        fechaSelect.innerHTML = fechas
+          .map((f, idx) => `<option value="${f}">📅 ${idx === 0 ? `Hoy (${f})` : f}</option>`)
           .join('');
+
+        fechaSelect.addEventListener('change', () => {
+          const sel = data.historial[fechaSelect.value];
+          if (sel) {
+            renderQuinielaTabla(fechaSelect.value, sel.filas, sel.extractos);
+          }
+        });
       }
     }
   } catch {

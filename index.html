@@ -188,7 +188,12 @@
           <div class="quiniela-table-card__head">
             <div>
               <h3>Quinielas de Hoy (A la Cabeza)</h3>
-              <span class="quiniela-table-date" id="quinielaTablaFecha">Hoy</span>
+              <div class="fecha-picker-row">
+                <span class="quiniela-table-date" id="quinielaTablaFecha">04/12/2026</span>
+                <select id="fechaSelect" class="fecha-select" aria-label="Seleccionar fecha de sorteo">
+                  <option value="04/12/2026">📅 Hoy (04/12/2026)</option>
+                </select>
+              </div>
             </div>
             <div class="quiniela-table-actions">
               <a
@@ -218,6 +223,7 @@
             </div>
           </div>
 
+          <p class="table-click-hint">👆 Tocá cualquier número a la cabeza para ver los <strong>20 premios</strong> del sorteo</p>
           <p class="table-hint">← Deslizá la tabla para ver todos los turnos →</p>
           <div class="table-scroll">
             <table class="quiniela-table">
@@ -282,6 +288,20 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- Mini grilla desplegable de 20 números -->
+          <div class="extracto-panel" id="extractoPanel" hidden>
+            <div class="extracto-panel__head">
+              <div>
+                <strong id="extractoTitulo">Extracto completo</strong>
+                <span id="extractoSubtitulo">Los 20 premios oficiales</span>
+              </div>
+              <button type="button" class="extracto-close" id="extractoClose" aria-label="Cerrar extracto">
+                ✕ Cerrar
+              </button>
+            </div>
+            <div class="extracto-grid" id="extractoGrid"></div>
           </div>
 
           <div class="table-wa-hook">

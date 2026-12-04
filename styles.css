@@ -1009,6 +1009,125 @@ a {
   color: var(--gris-texto);
 }
 
+.fecha-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.3rem;
+}
+
+.fecha-select {
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--gris-borde);
+  background: var(--gris-fondo);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--azul-loteria);
+  cursor: pointer;
+}
+
+.table-click-hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  color: var(--gris-texto);
+}
+
+.num-pill--btn {
+  border: 1.5px solid rgba(0, 0, 150, 0.22);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.num-pill--btn:hover,
+.num-pill--btn.is-active {
+  background: var(--azul-loteria);
+  color: var(--blanco);
+  transform: scale(1.06);
+}
+
+.extracto-panel {
+  margin-top: 1rem;
+  background: var(--gris-fondo);
+  border: 1.5px solid rgba(0, 0, 150, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.extracto-panel[hidden] {
+  display: none;
+}
+
+.extracto-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.extracto-panel__head strong {
+  display: block;
+  color: var(--azul-loteria);
+  font-size: 1rem;
+}
+
+.extracto-panel__head span {
+  font-size: 0.82rem;
+  color: var(--gris-texto);
+}
+
+.extracto-close {
+  border: 1px solid var(--gris-borde);
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.extracto-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.extracto-cell {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 0.42rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.extracto-cell--head {
+  border-color: var(--verde-loteria);
+  background: #f0fdf4;
+}
+
+.extracto-pos {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+}
+
+.extracto-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--azul-loteria);
+}
+
 .quiniela-table-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1541,6 +1660,10 @@ a {
 
   .table-hint {
     display: block;
+  }
+
+  .extracto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .quiniela-table-actions {
