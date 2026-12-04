@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
@@ -55,9 +55,10 @@
       </a>
 
       <nav class="nav" aria-label="Navegación principal">
-        <a href="#gordo-navidad">Gordo de Navidad</a>
-        <a href="#juegos">Juegos</a>
         <a href="#resultados">Resultados</a>
+        <a href="#favoritos">Favoritos</a>
+        <a href="#juegos">Juegos</a>
+        <a href="#gordo-navidad">Gordo de Navidad</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
 
@@ -111,8 +112,8 @@
               </svg>
               Mandar jugada por WhatsApp
             </a>
-            <a href="#ubicacion" class="btn btn--outline-light btn--lg">
-              📍 Ver dirección en el mapa
+            <a href="#resultados" class="btn btn--outline-light btn--lg">
+              📊 Ver resultados de hoy
             </a>
           </div>
 
@@ -166,6 +167,276 @@
                 Consultar / Jugar ahora →
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pizarra en vivo: Resultados del Día (Prioridad #1) -->
+    <section id="resultados" class="section section--light">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Pizarra en Vivo · Todos los Turnos</span>
+          <h2>Resultados actualizados de hoy</h2>
+          <p id="resultadosUpdated">
+            Actualización automática después de cada sorteo · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Tabla de Quinielas del día arriba de todo -->
+        <div class="quiniela-table-card quiniela-table-card--top">
+          <div class="quiniela-table-card__head">
+            <div>
+              <h3>Quinielas de Hoy (A la Cabeza)</h3>
+              <span class="quiniela-table-date" id="quinielaTablaFecha">Hoy</span>
+            </div>
+            <div class="quiniela-table-actions">
+              <a
+                href="https://www.loteria.gba.gov.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                Lotería Provincia ↗
+              </a>
+              <a
+                href="https://www.loteriadelaciudad.gob.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                Lotería Ciudad ↗
+              </a>
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+              >
+                Controlar boleta
+              </a>
+            </div>
+          </div>
+
+          <p class="table-hint">← Deslizá la tabla para ver todos los turnos →</p>
+          <div class="table-scroll">
+            <table class="quiniela-table">
+              <thead>
+                <tr>
+                  <th>Lotería</th>
+                  <th>La Previa<small>10:15 hs</small></th>
+                  <th>Primera<small>12:00 hs</small></th>
+                  <th>Matutina<small>15:00 hs</small></th>
+                  <th>Vespertina<small>18:00 hs</small></th>
+                  <th>Nocturna<small>21:00 hs</small></th>
+                </tr>
+              </thead>
+              <tbody id="quinielaTablaBody">
+                <tr>
+                  <td><strong>Ciudad</strong></td>
+                  <td><span class="num-pill">9596</span></td>
+                  <td><span class="num-pill">1222</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Provincia</strong></td>
+                  <td><span class="num-pill">4034</span></td>
+                  <td><span class="num-pill">8418</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Santa Fe</strong></td>
+                  <td><span class="num-pill">5479</span></td>
+                  <td><span class="num-pill">1250</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Córdoba</strong></td>
+                  <td><span class="num-pill">9890</span></td>
+                  <td><span class="num-pill">6338</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Entre Ríos</strong></td>
+                  <td><span class="num-pill">1235</span></td>
+                  <td><span class="num-pill">9650</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Montevideo</strong></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                  <td><span class="num-empty">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wa-hook">
+            <span>🎯 ¿Querés jugar al próximo turno o controlar tu ticket?</span>
+            <a
+              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20vi%20los%20resultados%20y%20quiero%20hacer%20una%20jugada"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--sm"
+            >
+              Mandar jugada por WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Quini 6 y Loto Plus -->
+        <div class="results-grid results-grid--spaced">
+          <article class="result-card">
+            <div class="result-card__head">
+              <h3>Quini 6</h3>
+              <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · Mié 02/12</span>
+            </div>
+            <div class="quini-list" id="quini6Modalidades">
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Tradicional</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>07</span><span>09</span><span>11</span><span>20</span><span>21</span><span>39</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>La Segunda</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>09</span><span>17</span><span>27</span><span>30</span><span>43</span><span>45</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Revancha</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>14</span><span>20</span><span>28</span><span>35</span><span>40</span><span>45</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Siempre Sale</strong>
+                  <span>Con ganadores (5 aciertos)</span>
+                </div>
+                <div class="balls">
+                  <span>03</span><span>22</span><span>39</span><span>40</span><span>41</span><span>44</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card">
+            <div class="result-card__head">
+              <h3>Loto Plus</h3>
+              <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · Mié 02/12</span>
+            </div>
+            <div class="quini-list" id="lotoPlusModalidades">
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Tradicional</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>06</span><span>11</span><span>14</span><span>24</span><span>31</span><span>32</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Match</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>00</span><span>15</span><span>17</span><span>27</span><span>38</span><span>43</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Desquite</strong>
+                  <span>Vacante</span>
+                </div>
+                <div class="balls">
+                  <span>08</span><span>12</span><span>19</span><span>21</span><span>25</span><span>42</span>
+                </div>
+              </div>
+              <div class="quini-row">
+                <div class="quini-row__info">
+                  <strong>Sale o Sale</strong>
+                  <span>5 ganadores (5 aciertos)</span>
+                </div>
+                <div class="balls">
+                  <span>06</span><span>12</span><span>14</span><span>31</span><span>36</span><span>39</span>
+                </div>
+              </div>
+            </div>
+            <div class="loto-plus-extra" id="lotoPlusExtra">
+              Número Plus: <strong class="plus-ball">01</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favoritos y Chances de Hoy -->
+    <section id="favoritos" class="section section--gray">
+      <div class="container">
+        <div class="favoritos-grid">
+          <div class="favoritos-info">
+            <span class="eyebrow">🍀 Recomendados del Día</span>
+            <h2>Las Chances y Favoritos de Hoy</h2>
+            <p>
+              Todos los días a la mañana preparamos los números recomendados de
+              <strong>Agencia Oficial EZE-LAR</strong>: chances invertidas, el salvador, el numerazo
+              y los consejitos de la suerte.
+            </p>
+            <p class="favoritos-tip">
+              Tocá la imagen para ampliarla y elegí tu favorito para jugarlo directo por WhatsApp.
+            </p>
+            <div class="favoritos-actions">
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20alguno%20de%20los%20favoritos%20de%20hoy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--lg"
+              >
+                Jugar mis favoritos por WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <div class="favoritos-poster">
+            <button
+              type="button"
+              class="favoritos-zoom-btn"
+              id="favoritosZoomBtn"
+              aria-label="Ampliar placa de Favoritos de Hoy"
+            >
+              <img
+                id="favoritosImg"
+                src="assets/favoritos-hoy.jpg"
+                alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
+                loading="lazy"
+              />
+              <span class="zoom-badge">🔍 Tocar para ampliar</span>
+            </button>
           </div>
         </div>
       </div>
@@ -364,216 +635,6 @@
             <p>Cartones oficiales con premios millonarios, viajes, autos y casas.</p>
             <span class="game-card__cta">Pedir por WhatsApp →</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Últimos Resultados -->
-    <section id="resultados" class="section section--gray">
-      <div class="container">
-        <div class="section__header">
-          <span class="eyebrow">Últimos Sorteos</span>
-          <h2>Resultados actualizados</h2>
-          <p id="resultadosUpdated">
-            Última actualización: 03/12/2026 · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.
-          </p>
-        </div>
-
-        <div class="results-grid">
-          <article class="result-card">
-            <div class="result-card__head">
-              <h3>Quini 6</h3>
-              <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · Mié 02/12</span>
-            </div>
-            <div class="quini-list" id="quini6Modalidades">
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Tradicional</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>07</span><span>09</span><span>11</span><span>20</span><span>21</span><span>39</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>La Segunda</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>09</span><span>17</span><span>27</span><span>30</span><span>43</span><span>45</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Revancha</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>14</span><span>20</span><span>28</span><span>35</span><span>40</span><span>45</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Siempre Sale</strong>
-                  <span>Con ganadores (5 aciertos)</span>
-                </div>
-                <div class="balls">
-                  <span>03</span><span>22</span><span>39</span><span>40</span><span>41</span><span>44</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="result-card">
-            <div class="result-card__head">
-              <h3>Loto Plus</h3>
-              <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · Mié 02/12</span>
-            </div>
-            <div class="quini-list" id="lotoPlusModalidades">
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Tradicional</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>06</span><span>11</span><span>14</span><span>24</span><span>31</span><span>32</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Match</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>00</span><span>15</span><span>17</span><span>27</span><span>38</span><span>43</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Desquite</strong>
-                  <span>Vacante</span>
-                </div>
-                <div class="balls">
-                  <span>08</span><span>12</span><span>19</span><span>21</span><span>25</span><span>42</span>
-                </div>
-              </div>
-              <div class="quini-row">
-                <div class="quini-row__info">
-                  <strong>Sale o Sale</strong>
-                  <span>5 ganadores (5 aciertos)</span>
-                </div>
-                <div class="balls">
-                  <span>06</span><span>12</span><span>14</span><span>31</span><span>36</span><span>39</span>
-                </div>
-              </div>
-            </div>
-            <div class="loto-plus-extra" id="lotoPlusExtra">
-              Número Plus: <strong class="plus-ball">01</strong>
-            </div>
-          </article>
-        </div>
-
-        <!-- Tabla de Quinielas del día -->
-        <div class="quiniela-table-card">
-          <div class="quiniela-table-card__head">
-            <div>
-              <h3>Quinielas de Hoy (A la Cabeza)</h3>
-              <span class="quiniela-table-date" id="quinielaTablaFecha">Jueves 03/12/2026</span>
-            </div>
-            <div class="quiniela-table-actions">
-              <a
-                href="https://www.loteria.gba.gov.ar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary btn--sm"
-              >
-                Lotería Provincia ↗
-              </a>
-              <a
-                href="https://www.loteriadelaciudad.gob.ar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary btn--sm"
-              >
-                Lotería Ciudad ↗
-              </a>
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--sm"
-              >
-                Controlar boleta
-              </a>
-            </div>
-          </div>
-
-          <p class="table-hint">← Deslizá la tabla para ver todos los turnos →</p>
-          <div class="table-scroll">
-            <table class="quiniela-table">
-              <thead>
-                <tr>
-                  <th>Lotería</th>
-                  <th>La Previa<small>10:15 hs</small></th>
-                  <th>Primera<small>12:00 hs</small></th>
-                  <th>Matutina<small>15:00 hs</small></th>
-                  <th>Vespertina<small>18:00 hs</small></th>
-                  <th>Nocturna<small>21:00 hs</small></th>
-                </tr>
-              </thead>
-              <tbody id="quinielaTablaBody">
-                <tr>
-                  <td><strong>Ciudad</strong></td>
-                  <td><span class="num-pill">3584</span></td>
-                  <td><span class="num-pill">1636</span></td>
-                  <td><span class="num-pill">4832</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Provincia</strong></td>
-                  <td><span class="num-pill">9678</span></td>
-                  <td><span class="num-pill">6660</span></td>
-                  <td><span class="num-pill">5948</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Santa Fe</strong></td>
-                  <td><span class="num-pill">8167</span></td>
-                  <td><span class="num-pill">0131</span></td>
-                  <td><span class="num-pill">1797</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Córdoba</strong></td>
-                  <td><span class="num-pill">7531</span></td>
-                  <td><span class="num-pill">9844</span></td>
-                  <td><span class="num-pill">0844</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Entre Ríos</strong></td>
-                  <td><span class="num-pill">1688</span></td>
-                  <td><span class="num-pill">8367</span></td>
-                  <td><span class="num-pill">4257</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Montevideo</strong></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-pill">4539</span></td>
-                  <td><span class="num-empty">—</span></td>
-                  <td><span class="num-empty">—</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </section>
@@ -800,6 +861,18 @@
     </svg>
     <span class="wa-float__text">Jugá por WhatsApp</span>
   </a>
+
+  <!-- Modal Lightbox para ampliar Favoritos -->
+  <div class="lightbox" id="favoritosLightbox" hidden>
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar imagen">
+      ✕ Cerrar
+    </button>
+    <img
+      id="lightboxImg"
+      src="assets/favoritos-hoy.jpg"
+      alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
+    />
+  </div>
 
   <script src="script.js"></script>
 </body>

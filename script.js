@@ -195,6 +195,49 @@ function initNavidadCountdown() {
   el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
 }
 
+// Si conectás un Google Apps Script que devuelva { url: "..." } de tu carpeta de Drive, pegalo acá:
+const FAVORITOS_API_URL = '';
+
+function initFavoritos() {
+  const btn = document.getElementById('favoritosZoomBtn');
+  const lightbox = document.getElementById('favoritosLightbox');
+  const closeBtn = document.getElementById('lightboxClose');
+  const mainImg = document.getElementById('favoritosImg');
+  const modalImg = document.getElementById('lightboxImg');
+
+  if (FAVORITOS_API_URL && mainImg && modalImg) {
+    fetch(FAVORITOS_API_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.url) {
+          mainImg.src = d.url;
+          modalImg.src = d.url;
+        }
+      })
+      .catch(() => {});
+  }
+
+  if (!btn || !lightbox || !closeBtn) return;
+
+  btn.addEventListener('click', () => {
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  });
+
+  const close = () => {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  closeBtn.addEventListener('click', close);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lightbox.hidden) close();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initQuickGameSelector();
   initOpenStatus();
@@ -202,4 +245,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initPozos();
   initResultados();
   initNavidadCountdown();
+  initFavoritos();
 });
