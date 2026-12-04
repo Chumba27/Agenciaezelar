@@ -1,5 +1,5 @@
 {
-  "actualizado": "04/12/2026 · 11:15 hs",
+  "actualizado": "04/12/2026 · 15:36 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3431 · Miércoles 02/12/2026",
     "modalidades": [
@@ -114,40 +114,40 @@
       {
         "loteria": "Ciudad",
         "previa": "9596",
-        "primera": "—",
-        "matutina": "—",
+        "primera": "1222",
+        "matutina": "6652",
         "vespertina": "—",
         "nocturna": "—"
       },
       {
         "loteria": "Provincia",
         "previa": "4034",
-        "primera": "—",
-        "matutina": "—",
+        "primera": "8418",
+        "matutina": "2941",
         "vespertina": "—",
         "nocturna": "—"
       },
       {
         "loteria": "Santa Fe",
         "previa": "5479",
-        "primera": "—",
-        "matutina": "—",
+        "primera": "1250",
+        "matutina": "6044",
         "vespertina": "—",
         "nocturna": "—"
       },
       {
         "loteria": "Córdoba",
         "previa": "9890",
-        "primera": "—",
-        "matutina": "—",
+        "primera": "6338",
+        "matutina": "5095",
         "vespertina": "—",
         "nocturna": "—"
       },
       {
         "loteria": "Entre Ríos",
         "previa": "1235",
-        "primera": "—",
-        "matutina": "—",
+        "primera": "9650",
+        "matutina": "2439",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -155,9 +155,9 @@
         "loteria": "Montevideo",
         "previa": "—",
         "primera": "—",
-        "matutina": "4539",
+        "matutina": "6618",
         "vespertina": "—",
-        "nocturna": "3603"
+        "nocturna": "—"
       }
     ]
   }
