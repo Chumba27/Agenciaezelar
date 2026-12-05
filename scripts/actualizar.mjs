@@ -5,14 +5,24 @@ const ROOT = process.cwd();
 const POZOS_PATH = resolve(ROOT, 'pozos.json');
 const RESULTADOS_PATH = resolve(ROOT, 'resultados.json');
 
-function fechaArgentina() {
-  const now = new Date();
-  const fecha = new Intl.DateTimeFormat('es-AR', {
+const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
+
+function formatearFechaAR(date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Argentina/Buenos_Aires',
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
-  }).format(now);
+  }).formatToParts(date);
+  const d = parts.find((p) => p.type === 'day')?.value.padStart(2, '0');
+  const m = parts.find((p) => p.type === 'month')?.value.padStart(2, '0');
+  const y = parts.find((p) => p.type === 'year')?.value;
+  return `${d}/${m}/${y}`;
+}
+
+function fechaArgentina() {
+  const now = new Date();
+  const fecha = formatearFechaAR(now);
   const hora = new Intl.DateTimeFormat('es-AR', {
     timeZone: 'America/Argentina/Buenos_Aires',
     hour: '2-digit',
@@ -21,7 +31,11 @@ function fechaArgentina() {
   })
     .format(now)
     .replace(/^24:/, '00:');
-  return { fecha, hora };
+  const [horaNum, minNum] = hora.split(':').map(Number);
+  const fechaPizarra = formatearFechaAR(
+    new Date(now.getTime() - CORTE_DIA_HORA * 60 * 60 * 1000)
+  );
+  return { fecha, hora, horaNum, minNum, fechaPizarra };
 }
 
 async function fetchHtml(url) {
@@ -168,30 +182,48 @@ async function parseExtractosTurno(turnoKey, url, horaNum) {
 async function actualizarResultados() {
   const raw = await readFile(RESULTADOS_PATH, 'utf8');
   const data = JSON.parse(raw);
-  const { fecha, hora } = fechaArgentina();
-  const horaNum = Number(hora.split(':')[0]);
+  const { fecha, hora, horaNum, minNum, fechaPizarra } = fechaArgentina();
   let updated = false;
 
   if (!data.historial) data.historial = {};
 
-  // Si cambió el día, guarda el día anterior en historial y blanquea la tabla actual.
-  if (data.quinielaTabla?.filas && data.quinielaTabla.fecha && data.quinielaTabla.fecha !== fecha) {
-    data.historial[data.quinielaTabla.fecha] = {
-      filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
-      extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
-    };
-    for (const fila of data.quinielaTabla.filas) {
-      fila.previa = '—';
-      fila.primera = '—';
-      fila.matutina = '—';
-      fila.vespertina = '—';
-      fila.nocturna = '—';
+  // Mantiene la jornada anterior hasta las 07:00 hs del día siguiente.
+  // Recién a partir de las 07:00 hs cambia al nuevo día y deja la placa limpia.
+  if (
+    data.quinielaTabla?.filas &&
+    data.quinielaTabla.fecha &&
+    data.quinielaTabla.fecha !== fechaPizarra
+  ) {
+    if (horaNum < CORTE_DIA_HORA && data.historial[fechaPizarra]) {
+      data.quinielaTabla.filas = JSON.parse(JSON.stringify(data.historial[fechaPizarra].filas));
+      data.quinielaTabla.extractos = JSON.parse(
+        JSON.stringify(data.historial[fechaPizarra].extractos || {})
+      );
+      data.quinielaTabla.fecha = fechaPizarra;
+      updated = true;
+    } else if (horaNum >= CORTE_DIA_HORA) {
+      data.historial[data.quinielaTabla.fecha] = {
+        filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
+        extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
+      };
+      for (const fila of data.quinielaTabla.filas) {
+        fila.previa = '—';
+        fila.primera = '—';
+        fila.matutina = '—';
+        fila.vespertina = '—';
+        fila.nocturna = '—';
+      }
+      data.quinielaTabla.extractos = {};
+      data.quinielaTabla.fecha = fechaPizarra;
+      updated = true;
     }
-    data.quinielaTabla.extractos = {};
-    data.quinielaTabla.fecha = fecha;
-    updated = true;
   }
 
+  // Solo consulta resultados de Quiniela a partir de las 10:15 hs (inicio de La Previa),
+  // así entre las 07:00 y las 10:15 hs la placa nueva queda limpia y de madrugada no pisa el día anterior.
+  const enFranjaQuiniela = horaNum > 10 || (horaNum === 10 && minNum >= 15);
+
+  if (enFranjaQuiniela) {
   // 1. Consulta Jugando Online (rHome.aspx) para las cabezas del día.
   let quinielaOk = false;
   const html = await fetchHtml('https://www.jugandoonline.com.ar/rHome.aspx');
@@ -282,14 +314,19 @@ async function actualizarResultados() {
       updated = true;
     }
   }
+  }
 
-  // Sincroniza el día actual dentro del historial y conserva los últimos 14 días.
+  // Sincroniza el día de pizarra dentro del historial y conserva los últimos 14 días.
   if (data.quinielaTabla?.fecha) {
     data.historial[data.quinielaTabla.fecha] = {
       filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
       extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
     };
-    const keys = Object.keys(data.historial);
+    const keys = Object.keys(data.historial).sort((a, b) => {
+      const [da, ma, ya] = a.split('/').map(Number);
+      const [db, mb, yb] = b.split('/').map(Number);
+      return new Date(ya, ma - 1, da) - new Date(yb, mb - 1, db);
+    });
     if (keys.length > 14) {
       for (const oldKey of keys.slice(0, keys.length - 14)) {
         delete data.historial[oldKey];
@@ -328,9 +365,9 @@ async function actualizarResultados() {
 
   if (updated) {
     data.actualizado = `${fecha} · ${hora} hs`;
-    data.quinielaTabla.fecha = fecha;
+    data.quinielaTabla.fecha = fechaPizarra;
     await writeFile(RESULTADOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
-    console.log('resultados.json actualizado desde Jugando Online:', data.actualizado);
+    console.log('resultados.json actualizado:', data.actualizado, '| pizarra:', fechaPizarra);
   } else {
     console.log('resultados.json sin cambios automáticos en esta ejecución.');
   }
