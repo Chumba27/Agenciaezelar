@@ -261,6 +261,105 @@ async function parseExtractosTurno(turnoKey, url, horaNum) {
   return extractos;
 }
 
+async function fetchLotbaOficial(fechaPizarra) {
+  const raw = await fetchHtml('https://quiniela.loteriadelaciudad.gob.ar/includes/resultados-data.php');
+  if (!raw) return null;
+  const match = raw.match(/window\.RESULTADOS_DATA\s*=\s*(\[[\s\S]*?\]);/);
+  if (!match?.[1]) return null;
+
+  let arr;
+  try {
+    arr = JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(arr)) return null;
+
+  const modalidadToTurno = {
+    PREV: 'previa',
+    PRIM: 'primera',
+    MATU: 'matutina',
+    VESP: 'vespertina',
+    NOCT: 'nocturna',
+  };
+  const jurisToLoteria = {
+    '51': 'Ciudad',
+    '53': 'Provincia',
+    '72': 'Santa Fe',
+    '55': 'Córdoba',
+    '59': 'Entre Ríos',
+  };
+
+  const filasMap = {};
+  const extractos = {};
+  let count = 0;
+
+  for (const s of arr) {
+    if (s?.fecha !== fechaPizarra) continue;
+    const turnoKey = modalidadToTurno[String(s.modalidad || '').toUpperCase()];
+    if (!turnoKey || !s.jurisdicciones || typeof s.jurisdicciones !== 'object') continue;
+
+    for (const [jId, lotNombre] of Object.entries(jurisToLoteria)) {
+      const j = s.jurisdicciones[jId];
+      if (!j || !Array.isArray(j.numeros) || j.numeros.length === 0) continue;
+      const lista = j.numeros
+        .slice()
+        .sort((a, b) => Number(a.pos) - Number(b.pos))
+        .map((n) => String(n.val || '').trim())
+        .filter((v) => /^\d{4}$/.test(v));
+      if (lista.length === 0) continue;
+
+      if (!filasMap[lotNombre]) filasMap[lotNombre] = {};
+      filasMap[lotNombre][turnoKey] = lista[0];
+      if (lista.length === 20) {
+        extractos[`${lotNombre}_${turnoKey}`] = lista;
+      }
+      count += 1;
+    }
+  }
+
+  return count > 0 ? { filasMap, extractos } : null;
+}
+
+async function fetchIplycProvinciaOficial(fechaPizarra) {
+  const html = await fetchHtml('https://www.loteria.gba.gov.ar/resultados');
+  if (!html) return null;
+  const clean = stripTags(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  );
+
+  const fechaEsc = fechaPizarra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const turnosMap = [
+    { key: 'previa', label: 'Quiniela\\s+La\\s+Previa' },
+    { key: 'primera', label: 'Quiniela\\s+El\\s+Primero' },
+    { key: 'matutina', label: 'Quiniela\\s+Matutina' },
+    { key: 'vespertina', label: 'Quiniela\\s+Vespertina' },
+    { key: 'nocturna', label: 'Quiniela\\s+Nocturna' },
+  ];
+
+  const turnos = {};
+  const extractos = {};
+  let count = 0;
+
+  for (const t of turnosMap) {
+    const regex = new RegExp(
+      `${t.label}\\s+${fechaEsc}\\s+Sorteo\\s+N[°º]?\\s*\\d+\\s+01\\s+(\\d{4})\\s+02\\s+(\\d{4})\\s+03\\s+(\\d{4})\\s+04\\s+(\\d{4})\\s+05\\s+(\\d{4})\\s+06\\s+(\\d{4})\\s+07\\s+(\\d{4})\\s+08\\s+(\\d{4})\\s+09\\s+(\\d{4})\\s+10\\s+(\\d{4})\\s+11\\s+(\\d{4})\\s+12\\s+(\\d{4})\\s+13\\s+(\\d{4})\\s+14\\s+(\\d{4})\\s+15\\s+(\\d{4})\\s+16\\s+(\\d{4})\\s+17\\s+(\\d{4})\\s+18\\s+(\\d{4})\\s+19\\s+(\\d{4})\\s+20\\s+(\\d{4})`,
+      'i'
+    );
+    const m = clean.match(regex);
+    if (m) {
+      const lista = m.slice(1, 21);
+      turnos[t.key] = lista[0];
+      extractos[`Provincia_${t.key}`] = lista;
+      count += 1;
+    }
+  }
+
+  return count > 0 ? { turnos, extractos } : null;
+}
+
 async function fetchQuinielasYaMap(filasBase, horaNum, minNum) {
   const htmlBackup = await fetchHtml('https://www.quinielasya.com.ar/quiniela-hoy.asp');
   if (!htmlBackup) return null;
@@ -397,7 +496,55 @@ async function actualizarResultados() {
   }
 
   if (enFranjaQuiniela) {
-    // 1. Consulta Jugando Online (rHome.aspx) verificando que la fecha publicada coincida con hoy.
+    if (!data.quinielaTabla.extractos) data.quinielaTabla.extractos = {};
+    const turnosLista = ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'];
+    let oficialOk = false;
+
+    // 0-oficial-A. FUENTE PRINCIPAL: Lotería de la Ciudad (LOTBA) — JSON oficial con fecha exacta y 20 premios
+    // para Ciudad, Provincia, Santa Fe, Córdoba y Entre Ríos.
+    const lotba = await fetchLotbaOficial(fechaPizarra);
+    if (lotba && data.quinielaTabla?.filas) {
+      for (const fila of data.quinielaTabla.filas) {
+        const lotVals = lotba.filasMap[fila.loteria];
+        if (!lotVals) continue;
+        for (const t of turnosLista) {
+          if (lotVals[t] && turnoHabilitado(t, horaNum, minNum)) {
+            fila[t] = lotVals[t];
+            updated = true;
+            oficialOk = true;
+          }
+        }
+      }
+      for (const [extKey, lista] of Object.entries(lotba.extractos)) {
+        data.quinielaTabla.extractos[extKey] = lista;
+        updated = true;
+      }
+      if (oficialOk) {
+        data.quinielaTabla.fuente = 'Lotería de la Ciudad / Lotería de la Provincia (oficial)';
+      }
+    }
+
+    // 0-oficial-B. FUENTE OFICIAL PROVINCIA: Lotería de la Provincia (IPLyC) — directa y con fecha exacta.
+    const iplyc = await fetchIplycProvinciaOficial(fechaPizarra);
+    if (iplyc && data.quinielaTabla?.filas) {
+      const filaProv = data.quinielaTabla.filas.find((f) => f.loteria === 'Provincia');
+      if (filaProv) {
+        for (const t of turnosLista) {
+          if (iplyc.turnos[t] && turnoHabilitado(t, horaNum, minNum)) {
+            filaProv[t] = iplyc.turnos[t];
+            updated = true;
+            oficialOk = true;
+          }
+        }
+      }
+      for (const [extKey, lista] of Object.entries(iplyc.extractos)) {
+        data.quinielaTabla.extractos[extKey] = lista;
+        updated = true;
+      }
+    }
+
+    // 1. Respaldo y Montevideo: Jugando Online (solo completa huecos que las fuentes oficiales aún no publicaron
+    // y trae Montevideo, siempre verificando fecha exacta + validación celda por celda).
     let quinielaOk = false;
     let jugOnlineEsDeHoy = false;
     const html = await fetchHtml('https://www.jugandoonline.com.ar/rHome.aspx');
@@ -424,35 +571,43 @@ async function actualizarResultados() {
           const match = clean.match(regex);
           if (match) {
             const isMontevideo = fila.loteria.toLowerCase().includes('montevideo');
-            fila.previa = turnoHabilitado('previa', horaNum, minNum) ? normalizeVal(match[1]) : '—';
-            fila.primera = turnoHabilitado('primera', horaNum, minNum) ? normalizeVal(match[2]) : '—';
-            fila.matutina =
-              !turnoHabilitado('matutina', horaNum, minNum) || (isMontevideo && horaNum < 15)
-                ? '—'
-                : normalizeVal(match[3]);
-            fila.vespertina = turnoHabilitado('vespertina', horaNum, minNum)
-              ? normalizeVal(match[4])
-              : '—';
-            fila.nocturna =
-              !turnoHabilitado('nocturna', horaNum, minNum) || (isMontevideo && horaNum < 21)
-                ? '—'
-                : normalizeVal(match[5]);
-            matchedAny = true;
+            const parsed = {
+              previa: turnoHabilitado('previa', horaNum, minNum) ? normalizeVal(match[1]) : '—',
+              primera: turnoHabilitado('primera', horaNum, minNum) ? normalizeVal(match[2]) : '—',
+              matutina:
+                !turnoHabilitado('matutina', horaNum, minNum) || (isMontevideo && horaNum < 15)
+                  ? '—'
+                  : normalizeVal(match[3]),
+              vespertina: turnoHabilitado('vespertina', horaNum, minNum)
+                ? normalizeVal(match[4])
+                : '—',
+              nocturna:
+                !turnoHabilitado('nocturna', horaNum, minNum) || (isMontevideo && horaNum < 21)
+                  ? '—'
+                  : normalizeVal(match[5]),
+            };
+            // Prioridad absoluta a los datos oficiales: solo llena turnos que todavía estén vacíos ('—')
+            for (const t of turnosLista) {
+              if ((!fila[t] || fila[t] === '—') && parsed[t] !== '—') {
+                fila[t] = parsed[t];
+                matchedAny = true;
+              }
+            }
           }
         }
 
         if (matchedAny && !esDuplicadoDeDiaAnterior(candidatas, prevFilas)) {
-          // Validación celda por celda: si alguna lotería puntual quedó con el mismo número de ayer
-          // (por ejemplo, cuando Jugando Online actualiza primero 4 loterías y deja 1 con el valor viejo),
+          // Validación celda por celda: si alguna lotería puntual quedó con el mismo número de ayer,
           // se cruza contra QuinielasYa antes de aceptarlo.
-          const turnosLista = ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'];
           const celdasSospechosas = [];
           if (Array.isArray(prevFilas)) {
             for (const fila of candidatas) {
               const prevFila = prevFilas.find((p) => p.loteria === fila.loteria);
               if (!prevFila) continue;
               for (const t of turnosLista) {
-                if (fila[t] && fila[t] !== '—' && prevFila[t] === fila[t]) {
+                const origFila = data.quinielaTabla.filas.find((f) => f.loteria === fila.loteria);
+                const vinoDeOficial = origFila && origFila[t] && origFila[t] !== '—';
+                if (!vinoDeOficial && fila[t] && fila[t] !== '—' && prevFila[t] === fila[t]) {
                   celdasSospechosas.push({ fila, turno: t, valor: fila[t] });
                 }
               }
@@ -464,13 +619,10 @@ async function actualizarResultados() {
             for (const item of celdasSospechosas) {
               const altVal = qyaMap?.[item.fila.loteria]?.[item.turno] || '—';
               if (altVal === item.valor) {
-                // Confirmado por ambas fuentes (repetición real 1 en 10.000)
                 item.fila[item.turno] = altVal;
               } else if (altVal !== '—') {
-                // QuinielasYa ya tiene el número nuevo de hoy
                 item.fila[item.turno] = altVal;
               } else {
-                // Todavía no sorteó/publicó esa lotería: mantener limpia
                 item.fila[item.turno] = '—';
               }
             }
@@ -480,14 +632,13 @@ async function actualizarResultados() {
           updated = true;
           quinielaOk = true;
         }
-      } else {
+      } else if (!oficialOk) {
         console.log('Jugando Online todavía muestra fecha anterior; se mantiene la placa limpia.');
       }
     }
 
-    // 1-respaldo. Si Jugando Online no respondió o todavía estaba atrasado de fecha,
-    // consulta QuinielasYa validando horario por turno y que no sea copia de ayer.
-    if (!quinielaOk && data.quinielaTabla?.filas) {
+    // 1-respaldo. Si ni las fuentes oficiales ni Jugando Online trajeron resultados, consulta QuinielasYa.
+    if (!oficialOk && !quinielaOk && data.quinielaTabla?.filas) {
       const qyaMap = await fetchQuinielasYaMap(data.quinielaTabla.filas, horaNum, minNum);
       if (qyaMap) {
         const candidatasB = JSON.parse(JSON.stringify(data.quinielaTabla.filas));
@@ -495,7 +646,7 @@ async function actualizarResultados() {
         for (const fila of candidatasB) {
           const vals = qyaMap[fila.loteria];
           if (!vals) continue;
-          for (const t of ['previa', 'primera', 'matutina', 'vespertina', 'nocturna']) {
+          for (const t of turnosLista) {
             fila[t] = vals[t] || '—';
             if (fila[t] !== '—') nuevosCount += 1;
           }
@@ -507,8 +658,8 @@ async function actualizarResultados() {
       }
     }
 
-    // 1b. Consulta los 20 números solo si Jugando Online ya cambió al día de hoy y la cabeza coincide.
-    if (jugOnlineEsDeHoy && quinielaOk) {
+    // 1b. Completa los 20 números faltantes desde Jugando Online (ej. Montevideo) solo si la cabeza coincide.
+    if (jugOnlineEsDeHoy) {
       const turnoUrls = [
         { key: 'previa', url: 'https://www.jugandoonline.com.ar/Quiniela-Previa.aspx' },
         { key: 'primera', url: 'https://www.jugandoonline.com.ar/Quiniela-Primera.aspx' },
@@ -516,14 +667,23 @@ async function actualizarResultados() {
         { key: 'vespertina', url: 'https://www.jugandoonline.com.ar/Quiniela-Vespertina.aspx' },
         { key: 'nocturna', url: 'https://www.jugandoonline.com.ar/Quiniela-Nocturna.aspx' },
       ];
-      if (!data.quinielaTabla.extractos) data.quinielaTabla.extractos = {};
       for (const t of turnoUrls) {
         if (!turnoHabilitado(t.key, horaNum, minNum)) continue;
+        const faltaAlguno = data.quinielaTabla.filas.some(
+          (f) => f[t.key] && f[t.key] !== '—' && !data.quinielaTabla.extractos[`${f.loteria}_${t.key}`]
+        );
+        if (!faltaAlguno) continue;
         const ext = await parseExtractosTurno(t.key, t.url, horaNum);
         for (const [extKey, lista] of Object.entries(ext)) {
           const [lotName] = extKey.split('_');
           const fila = data.quinielaTabla.filas.find((f) => f.loteria === lotName);
-          if (fila && fila[t.key] && fila[t.key] !== '—' && lista[0] === fila[t.key]) {
+          if (
+            fila &&
+            fila[t.key] &&
+            fila[t.key] !== '—' &&
+            lista[0] === fila[t.key] &&
+            !data.quinielaTabla.extractos[extKey]
+          ) {
             data.quinielaTabla.extractos[extKey] = lista;
             updated = true;
           }
