@@ -284,6 +284,24 @@ function hasAnyQuinielaResult(filas) {
   );
 }
 
+function isDuplicateOfPreviousDay(filasHoy, filasPrev) {
+  if (!Array.isArray(filasHoy) || !Array.isArray(filasPrev)) return false;
+  const turnos = ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'];
+  let matches = 0;
+  let total = 0;
+  for (const fh of filasHoy) {
+    const fp = filasPrev.find((x) => x.loteria === fh.loteria);
+    for (const t of turnos) {
+      const val = fh[t];
+      if (val && val !== '—' && val !== '-') {
+        total += 1;
+        if (fp && fp[t] === val) matches += 1;
+      }
+    }
+  }
+  return total >= 3 && matches >= 3 && matches / total >= 0.7;
+}
+
 async function initResultados() {
   const closeBtn = document.getElementById('extractoClose');
   const panel = document.getElementById('extractoPanel');
@@ -354,8 +372,20 @@ async function initResultados() {
       }
     });
 
-    // Entre las 07:00 y las 10:14 hs todavía no sorteó La Previa: la placa del nuevo día siempre arranca limpia
-    if (!historialMap[fechaPizarra] || antesDePrevia) {
+    // Busca la jornada anterior más reciente para detectar si la fuente duplicó resultados viejos
+    const prevKey = Object.keys(historialMap)
+      .filter((f) => parseFechaAR(f) < pizarraTs)
+      .sort((a, b) => parseFechaAR(b) - parseFechaAR(a))[0];
+    const prevFilas = prevKey ? historialMap[prevKey]?.filas : null;
+
+    // Entre las 07:00 y las 10:14 hs todavía no sorteó La Previa: la placa del nuevo día siempre arranca limpia.
+    // También limpia la vista si los datos del día actual son un duplicado exacto del día anterior.
+    const esDuplicado =
+      historialMap[fechaPizarra] &&
+      prevFilas &&
+      isDuplicateOfPreviousDay(historialMap[fechaPizarra].filas, prevFilas);
+
+    if (!historialMap[fechaPizarra] || antesDePrevia || esDuplicado) {
       historialMap[fechaPizarra] = {
         filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
         extractos: {},
