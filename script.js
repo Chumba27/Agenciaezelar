@@ -228,6 +228,19 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
 
+function getArgentinaNowParts() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const horaNum = Number(parts.find((p) => p.type === 'hour')?.value) % 24;
+  const minNum = Number(parts.find((p) => p.type === 'minute')?.value) || 0;
+  return { horaNum, minNum };
+}
+
 function getFechaPizarraAR() {
   const shifted = new Date(Date.now() - CORTE_DIA_HORA * 60 * 60 * 1000);
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -330,16 +343,19 @@ async function initResultados() {
 
     const fechaPizarra = getFechaPizarraAR();
     const pizarraTs = parseFechaAR(fechaPizarra);
+    const { horaNum, minNum } = getArgentinaNowParts();
+    const antesDePrevia =
+      horaNum >= CORTE_DIA_HORA && (horaNum < 10 || (horaNum === 10 && minNum < 15));
 
-    // Antes de las 07:00 hs oculta fechas del nuevo día que todavía estén vacías
+    // Antes de las 07:00 hs oculta cualquier fecha futura (del día siguiente que aún no abrió pizarra)
     Object.keys(historialMap).forEach((f) => {
-      if (parseFechaAR(f) > pizarraTs && !hasAnyQuinielaResult(historialMap[f]?.filas)) {
+      if (parseFechaAR(f) > pizarraTs) {
         delete historialMap[f];
       }
     });
 
-    // Desde las 07:00 hs muestra el nuevo día con placa limpia aunque el bot aún no haya corrido
-    if (!historialMap[fechaPizarra]) {
+    // Entre las 07:00 y las 10:14 hs todavía no sorteó La Previa: la placa del nuevo día siempre arranca limpia
+    if (!historialMap[fechaPizarra] || antesDePrevia) {
       historialMap[fechaPizarra] = {
         filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
         extractos: {},
