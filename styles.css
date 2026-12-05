@@ -914,6 +914,205 @@ a {
   color: var(--azul-loteria);
 }
 
+/* Calculadora de Premios */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.calc-card,
+.calc-ref-card {
+  background: var(--blanco);
+  border: 1.5px solid var(--gris-borde);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  background: var(--gris-fondo);
+  padding: 0.35rem;
+  border-radius: 12px;
+}
+
+.calc-tab {
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.75rem;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calc-tab.is-active {
+  background: var(--azul-loteria);
+  color: var(--blanco);
+}
+
+.calc-panel[hidden] {
+  display: none;
+}
+
+.calc-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.calc-field--monto {
+  margin-top: 0.9rem;
+}
+
+.calc-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--azul-loteria);
+}
+
+.calc-field input,
+.calc-field select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--gris-borde);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  background: var(--blanco);
+}
+
+.calc-field input:focus,
+.calc-field select:focus {
+  outline: none;
+  border-color: var(--azul-loteria);
+}
+
+.calc-field small {
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+  font-weight: 600;
+}
+
+.calc-result {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--azul-loteria) 0%, var(--azul-oscuro) 100%);
+  color: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.calc-result__label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 700;
+}
+
+.calc-result__value {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 800;
+  color: var(--amarillo);
+  line-height: 1.15;
+  margin: 0.2rem 0;
+}
+
+.calc-result__detail {
+  display: block;
+  font-size: 0.88rem;
+  color: #d9f99d;
+  font-weight: 600;
+}
+
+.calc-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+}
+
+.calc-ref-card h3 {
+  font-size: 1.12rem;
+  color: var(--azul-loteria);
+  margin-bottom: 0.9rem;
+}
+
+.calc-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.calc-ref-table th {
+  background: var(--azul-loteria);
+  color: var(--blanco);
+  padding: 0.6rem 0.45rem;
+  font-size: 0.8rem;
+}
+
+.calc-ref-table th:first-child {
+  text-align: left;
+  border-top-left-radius: 8px;
+}
+
+.calc-ref-table th:last-child {
+  border-top-right-radius: 8px;
+}
+
+.calc-ref-table td {
+  padding: 0.6rem 0.45rem;
+  border-bottom: 1px solid var(--gris-borde);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-ref-table td:first-child {
+  text-align: left;
+  color: var(--azul-loteria);
+}
+
+.calc-redo-info {
+  margin-top: 1.1rem;
+  padding: 0.9rem;
+  background: var(--gris-fondo);
+  border-left: 3px solid var(--verde-loteria);
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.calc-redo-info strong {
+  display: block;
+  color: var(--azul-loteria);
+  margin-bottom: 0.25rem;
+}
+
+.calc-redo-info p {
+  margin: 0;
+  color: var(--gris-texto);
+}
+
 /* Favoritos y Chances */
 .favoritos-grid {
   display: grid;
@@ -1755,7 +1954,8 @@ a {
   .location-grid,
   .results-grid,
   .promo-navidad__card,
-  .favoritos-grid {
+  .favoritos-grid,
+  .calc-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1944,7 +2144,8 @@ a {
     padding: 0.5rem 0.7rem;
   }
 
-  .steps-grid {
+  .steps-grid,
+  .calc-fields {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }

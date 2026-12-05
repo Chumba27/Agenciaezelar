@@ -504,6 +504,213 @@
       </div>
     </section>
 
+    <!-- Calculadora de Premios -->
+    <section id="calculadora" class="section section--gray">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">🧮 Calculá tu Premio</span>
+          <h2>Calculadora de Quiniela y Redoblonas</h2>
+          <p>
+            Ingresá tu número, en qué ubicación jugás y el monto de tu apuesta para ver al instante
+            cuánto cobrás en efectivo.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <div class="calc-tabs" role="tablist" aria-label="Modalidad de cálculo">
+              <button
+                type="button"
+                class="calc-tab is-active"
+                id="tabDirecta"
+                data-calc-mode="directa"
+                role="tab"
+                aria-selected="true"
+              >
+                🎯 Jugada Directa
+              </button>
+              <button
+                type="button"
+                class="calc-tab"
+                id="tabRedoblona"
+                data-calc-mode="redoblona"
+                role="tab"
+                aria-selected="false"
+              >
+                🔁 Redoblona
+              </button>
+            </div>
+
+            <!-- Modo Jugada Directa -->
+            <div class="calc-panel" id="panelDirecta">
+              <div class="calc-fields">
+                <div class="calc-field">
+                  <label for="calcNumero">Número jugado (1 a 4 cifras)</label>
+                  <input
+                    type="text"
+                    id="calcNumero"
+                    inputmode="numeric"
+                    maxlength="4"
+                    value="48"
+                    placeholder="Ej: 7, 48, 511, 4511"
+                    autocomplete="off"
+                  />
+                  <small id="calcCifrasHint">Detectado: 2 cifras (Ambo)</small>
+                </div>
+
+                <div class="calc-field">
+                  <label for="calcUbicacion">Ubicación en el extracto</label>
+                  <select id="calcUbicacion">
+                    <option value="1">A la Cabeza (1° premio)</option>
+                    <option value="5">A los 5 premios</option>
+                    <option value="10">A los 10 premios</option>
+                    <option value="20">A los 20 premios</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modo Redoblona -->
+            <div class="calc-panel" id="panelRedoblona" hidden>
+              <div class="calc-fields">
+                <div class="calc-field">
+                  <label for="calcRedoNum1">1° Número (2 cifras)</label>
+                  <input
+                    type="text"
+                    id="calcRedoNum1"
+                    inputmode="numeric"
+                    maxlength="2"
+                    value="14"
+                    placeholder="00 a 99"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="calc-field">
+                  <label for="calcRedoAlc1">Ubicación 1° Número</label>
+                  <select id="calcRedoAlc1">
+                    <option value="1">A la Cabeza (1°)</option>
+                    <option value="5">A los 5</option>
+                    <option value="10">A los 10</option>
+                    <option value="20">A los 20</option>
+                  </select>
+                </div>
+                <div class="calc-field">
+                  <label for="calcRedoNum2">2° Número (2 cifras)</label>
+                  <input
+                    type="text"
+                    id="calcRedoNum2"
+                    inputmode="numeric"
+                    maxlength="2"
+                    value="48"
+                    placeholder="00 a 99"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="calc-field">
+                  <label for="calcRedoAlc2">Ubicación 2° Número</label>
+                  <select id="calcRedoAlc2">
+                    <option value="5">A los 5</option>
+                    <option value="10" selected>A los 10</option>
+                    <option value="20">A los 20</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monto común -->
+            <div class="calc-field calc-field--monto">
+              <label for="calcMonto">Monto de tu apuesta ($)</label>
+              <input
+                type="number"
+                id="calcMonto"
+                min="1"
+                step="any"
+                value="1000"
+                placeholder="Ej: 1000"
+              />
+            </div>
+
+            <!-- Resultado -->
+            <div class="calc-result">
+              <div>
+                <span class="calc-result__label">Premio total estimado en efectivo</span>
+                <strong class="calc-result__value" id="calcPremioTotal">$70.000</strong>
+                <span class="calc-result__detail" id="calcPremioDetalle">2 cifras a la cabeza · Paga 70x</span>
+              </div>
+              <a
+                id="calcWaBtn"
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20jugar%20al%2048%20a%20la%20cabeza%20por%20%241.000"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp"
+              >
+                Mandar esta jugada por WhatsApp →
+              </a>
+            </div>
+            <p class="calc-note">
+              * Valores según tabla oficial de pagos de Quiniela. En redoblonas el tope de banca y
+              coincidencias se confirman al emitir el ticket oficial.
+            </p>
+          </div>
+
+          <!-- Tabla rápida de multiplicadores -->
+          <div class="calc-ref-card">
+            <h3>Tabla oficial de pagos (por cada $1)</h3>
+            <div class="table-scroll">
+              <table class="calc-ref-table">
+                <thead>
+                  <tr>
+                    <th>Cifras</th>
+                    <th>Cabeza (1°)</th>
+                    <th>A los 5</th>
+                    <th>A los 10</th>
+                    <th>A los 20</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>4 cifras</strong></td>
+                    <td>3.500x</td>
+                    <td>700x</td>
+                    <td>350x</td>
+                    <td>175x</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3 cifras</strong></td>
+                    <td>600x</td>
+                    <td>120x</td>
+                    <td>60x</td>
+                    <td>30x</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2 cifras</strong></td>
+                    <td>70x</td>
+                    <td>14x</td>
+                    <td>7x</td>
+                    <td>3,5x</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1 cifra</strong></td>
+                    <td>7x</td>
+                    <td>1,4x</td>
+                    <td>0,7x</td>
+                    <td>0,35x</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="calc-redo-info">
+              <strong>🔁 ¿Cómo paga la Redoblona?</strong>
+              <p>
+                Jugás 2 números de 2 cifras: lo que ganás con el 1° número se vuelve a apostar
+                automáticamente al 2° número (base 70x dividida por las posiciones elegidas).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Favoritos y Chances de Hoy -->
     <section id="favoritos" class="section section--gray">
       <div class="container">

@@ -1165,6 +1165,107 @@ function initBadgeFitCheck() {
   }
 }
 
+function initCalculadora() {
+  const tabDirecta = document.getElementById('tabDirecta');
+  const tabRedoblona = document.getElementById('tabRedoblona');
+  const panelDirecta = document.getElementById('panelDirecta');
+  const panelRedoblona = document.getElementById('panelRedoblona');
+  const numInput = document.getElementById('calcNumero');
+  const cifrasHint = document.getElementById('calcCifrasHint');
+  const ubicSelect = document.getElementById('calcUbicacion');
+  const redoNum1 = document.getElementById('calcRedoNum1');
+  const redoAlc1 = document.getElementById('calcRedoAlc1');
+  const redoNum2 = document.getElementById('calcRedoNum2');
+  const redoAlc2 = document.getElementById('calcRedoAlc2');
+  const montoInput = document.getElementById('calcMonto');
+  const premioTotalEl = document.getElementById('calcPremioTotal');
+  const premioDetalleEl = document.getElementById('calcPremioDetalle');
+  const waBtn = document.getElementById('calcWaBtn');
+
+  if (!tabDirecta || !tabRedoblona || !premioTotalEl) return;
+
+  let mode = 'directa';
+  const BASE_DIRECTA = { 1: 7, 2: 70, 3: 600, 4: 3500 };
+  const NOMBRE_CIFRAS = { 1: '1 cifra (Unidad)', 2: '2 cifras (Ambo)', 3: '3 cifras (Terno)', 4: '4 cifras (Cuaterno)' };
+  const UBIC_LABEL = { '1': 'a la cabeza', '5': 'a los 5', '10': 'a los 10', '20': 'a los 20' };
+
+  const formatMoney = (val) => {
+    const rounded = Math.round(val);
+    return `$${rounded.toLocaleString('es-AR')}`;
+  };
+
+  const formatMult = (m) => Number(m.toFixed(2)).toLocaleString('es-AR');
+
+  const updateCalc = () => {
+    const monto = Math.max(0, Number(montoInput?.value) || 0);
+
+    if (mode === 'directa') {
+      const cleanNum = (numInput?.value || '').replace(/\D/g, '').slice(0, 4);
+      if (numInput && numInput.value !== cleanNum) numInput.value = cleanNum;
+      const cifras = Math.min(4, Math.max(1, cleanNum.length || 2));
+      if (cifrasHint) {
+        cifrasHint.textContent = cleanNum.length
+          ? `Detectado: ${NOMBRE_CIFRAS[cifras]}`
+          : 'Ingresá 1 a 4 dígitos para calcular';
+      }
+      const alcance = Number(ubicSelect?.value) || 1;
+      const mult = BASE_DIRECTA[cifras] / alcance;
+      const premio = monto * mult;
+
+      premioTotalEl.textContent = formatMoney(premio);
+      if (premioDetalleEl) {
+        premioDetalleEl.textContent = `${cifras} ${cifras === 1 ? 'cifra' : 'cifras'} ${UBIC_LABEL[String(alcance)]} · Paga ${formatMult(mult)}x`;
+      }
+      if (waBtn) {
+        const numTxt = cleanNum || 'mi número';
+        const msg = `Hola EZE-LAR, quiero jugar al ${numTxt} ${UBIC_LABEL[String(alcance)]} por ${formatMoney(monto)}`;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+    } else {
+      const n1 = (redoNum1?.value || '').replace(/\D/g, '').slice(0, 2);
+      const n2 = (redoNum2?.value || '').replace(/\D/g, '').slice(0, 2);
+      if (redoNum1 && redoNum1.value !== n1) redoNum1.value = n1;
+      if (redoNum2 && redoNum2.value !== n2) redoNum2.value = n2;
+
+      const a1 = Number(redoAlc1?.value) || 1;
+      const a2 = Number(redoAlc2?.value) || 10;
+      const mult = (70 / a1) * (70 / a2);
+      const premio = monto * mult;
+
+      premioTotalEl.textContent = formatMoney(premio);
+      if (premioDetalleEl) {
+        premioDetalleEl.textContent = `Redoblona (${UBIC_LABEL[String(a1)]} y ${UBIC_LABEL[String(a2)]}) · Paga ${formatMult(mult)}x`;
+      }
+      if (waBtn) {
+        const msg = `Hola EZE-LAR, quiero jugar una redoblona al ${n1 || 'XX'} (${UBIC_LABEL[String(a1)]}) y al ${n2 || 'YY'} (${UBIC_LABEL[String(a2)]}) por ${formatMoney(monto)}`;
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+  };
+
+  const setMode = (nextMode) => {
+    mode = nextMode;
+    const isDir = mode === 'directa';
+    tabDirecta.classList.toggle('is-active', isDir);
+    tabDirecta.setAttribute('aria-selected', String(isDir));
+    tabRedoblona.classList.toggle('is-active', !isDir);
+    tabRedoblona.setAttribute('aria-selected', String(!isDir));
+    if (panelDirecta) panelDirecta.hidden = !isDir;
+    if (panelRedoblona) panelRedoblona.hidden = isDir;
+    updateCalc();
+  };
+
+  tabDirecta.addEventListener('click', () => setMode('directa'));
+  tabRedoblona.addEventListener('click', () => setMode('redoblona'));
+  [numInput, ubicSelect, redoNum1, redoAlc1, redoNum2, redoAlc2, montoInput].forEach((el) => {
+    if (el) {
+      el.addEventListener('input', updateCalc);
+      el.addEventListener('change', updateCalc);
+    }
+  });
+  updateCalc();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAppSplash();
   initBadgeFitCheck();
@@ -1173,6 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyAddress();
   initPozos();
   initResultados();
+  initCalculadora();
   initNavidadCountdown();
   initFavoritos();
   initModalDismissHandlers();
