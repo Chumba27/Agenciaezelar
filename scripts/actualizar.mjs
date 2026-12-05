@@ -739,6 +739,49 @@ async function actualizarResultados() {
     }
   }
 
+  // 3. Último sorteo de Loto Plus (JSON oficial de Lotería de la Ciudad)
+  const rawLotoRes = await fetchHtml('https://loto.loteriadelaciudad.gob.ar/includes/resultados-data.php');
+  if (rawLotoRes && data.lotoplus) {
+    const mLoto = rawLotoRes.match(/window\.RESULTADOS_DATA\s*=\s*(\[[\s\S]*?\]);/);
+    if (mLoto?.[1]) {
+      try {
+        const lotoArr = JSON.parse(mLoto[1]);
+        if (Array.isArray(lotoArr) && lotoArr.length > 0) {
+          const latest = lotoArr
+            .slice()
+            .sort((a, b) => Number(b.sorteo || 0) - Number(a.sorteo || 0))[0];
+          const juegos = latest?.numeros_juegos;
+          if (latest?.sorteo && latest?.fecha && juegos) {
+            const newSorteoStr = `Sorteo N° ${latest.sorteo} · ${latest.fecha}`;
+            const sorteoCambio = data.lotoplus.sorteo !== newSorteoStr;
+            const modOrder = ['Tradicional', 'Match', 'Desquite', 'Sale o Sale'];
+            if (Array.isArray(data.lotoplus.modalidades) && data.lotoplus.modalidades.length >= 4) {
+              modOrder.forEach((modName, idx) => {
+                const nums = juegos[modName];
+                if (Array.isArray(nums) && nums.length === 6) {
+                  data.lotoplus.modalidades[idx].numeros = nums.map((n) =>
+                    String(n).trim().padStart(2, '0')
+                  );
+                  if (sorteoCambio) {
+                    data.lotoplus.modalidades[idx].estado = 'Resultados oficiales';
+                  }
+                }
+              });
+            }
+            const plusArr = juegos['Número Plus'] || juegos['Numero Plus'];
+            if (Array.isArray(plusArr) && plusArr[0] !== undefined) {
+              data.lotoplus.numeroPlus = String(plusArr[0]).trim().padStart(2, '0');
+            }
+            data.lotoplus.sorteo = newSorteoStr;
+            updated = true;
+          }
+        }
+      } catch {
+        // Ignorar error de parseo puntual
+      }
+    }
+  }
+
   if (updated) {
     data.actualizado = `${fecha} · ${hora} hs`;
     data.quinielaTabla.fecha = fechaPizarra;
