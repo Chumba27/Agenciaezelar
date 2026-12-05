@@ -1,6 +1,6 @@
 {
-  "name": "Agencia Oficial EZE-LAR",
-  "short_name": "EZE-LAR",
+  "name": "AGENCIA EZELAR",
+  "short_name": "AGENCIA EZELAR",
   "description": "Agencia Oficial EZE-LAR (Lotería de la Provincia) en Alvear 1395, Ituzaingó. Resultados de hoy, pozos estimados y atención oficial.",
   "lang": "es-AR",
   "start_url": "./",
@@ -10,16 +10,22 @@
   "background_color": "#06215C",
   "icons": [
     {
-      "src": "assets/icon-192.png",
+      "src": "assets/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-512.png",
+      "src": "assets/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
