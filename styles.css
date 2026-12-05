@@ -415,18 +415,28 @@ a {
   background: radial-gradient(circle at top left, #9e1b1e 0%, #780d10 52%, #4a0608 100%);
   color: var(--blanco);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
+  padding: 2.35rem 2rem;
   border: 2px solid #e5ce6b;
   box-shadow: 0 16px 38px rgba(120, 13, 16, 0.28);
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  gap: 1.75rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.promo-navidad__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
 }
 
 .promo-navidad__badges {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem;
   margin-bottom: 0.9rem;
 }
@@ -462,18 +472,21 @@ a {
 }
 
 .promo-navidad__content p {
-  margin: 0 0 1.4rem;
+  margin: 0 auto 1.4rem;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 54ch;
+  max-width: 56ch;
 }
 
 .promo-navidad__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
 }
 
 .promo-navidad__side {
+  width: 100%;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1525,6 +1538,36 @@ a {
   text-decoration: underline;
 }
 
+.footer__institutional {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0.15rem 0;
+}
+
+.footer__institutional-label {
+  font-weight: 600;
+}
+
+.footer__inst-link {
+  color: var(--blanco);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer__inst-link:hover {
+  color: var(--amarillo);
+}
+
+.footer__inst-sep {
+  opacity: 0.5;
+}
+
 /* Floating WhatsApp button */
 .wa-float {
   position: fixed;
@@ -1820,6 +1863,10 @@ a {
   .footer__responsible {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .footer__institutional {
+    justify-content: flex-start;
   }
 }
 

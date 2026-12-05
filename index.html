@@ -6,7 +6,7 @@
   <title>Agencia Oficial EZE-LAR | Quiniela y Lotería en Ituzaingó</title>
   <meta
     name="description"
-    content="Agencia Oficial EZE-LAR (Lotería de la Provincia) en Alvear 1395, Ituzaingó. Desde 1995 junto a vos. Resultados de hoy, pozos estimados de Quiniela, Quini 6, Loto Plus, Brinco, Telekino y atención por WhatsApp o en el local."
+    content="Agencia Oficial EZE-LAR (Lotería de la Provincia) en Alvear 1395, Ituzaingó. Consultá resultados de Quiniela al instante, pozos estimados de Quini 6, Loto Plus, Brinco, Telekino y controlá tus boletas."
   />
   <meta name="theme-color" content="#000096" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -19,7 +19,7 @@
   <meta property="og:title" content="Agencia Oficial EZE-LAR | Ituzaingó" />
   <meta
     property="og:description"
-    content="Desde 1995 junto a vos. Consultá resultados de hoy, pozos estimados o escribinos por WhatsApp. Te esperamos en Alvear 1395, Ituzaingó, de 9 a 20 hs."
+    content="Consultá resultados de Quiniela al instante, pozos estimados y controlá tus boletas. Te esperamos en Alvear 1395, Ituzaingó, de 9 a 20 hs."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo.jpg" />
@@ -35,7 +35,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script>
     (function () {
       try {
@@ -171,32 +171,21 @@
             <span>✓</span> Agencia Oficial · Leg. 743653 · Lotería de la Provincia
           </div>
           <h1>
-            Tu agencia oficial en Ituzaingó, ahora también por
-            <span class="text-highlight">WhatsApp</span>
+            Tu agencia oficial en Ituzaingó, ahora también
+            <span class="text-highlight">en tu teléfono</span>
           </h1>
           <p class="hero__lead">
-            En <strong>EZE-LAR</strong> te acompañamos desde 1995. Consultá resultados al instante,
-            pozos estimados y horarios de sorteo, o pasá por nuestro local en
-            <strong>Alvear 1395</strong>. Atención rápida, respaldo oficial y cobro garantizado.
+            Consultá los resultados de Quiniela al instante, los pozos estimados y controlá tus
+            boletas, o pasá por nuestro local en <strong>Alvear 1395</strong>. Atención rápida,
+            respaldo oficial y cobro garantizado.
           </p>
 
           <div class="hero__actions">
-            <a
-              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20consulta"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--whatsapp btn--lg"
-            >
-              <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"
-                />
-              </svg>
-              Consultar por WhatsApp
-            </a>
-            <a href="#resultados" class="btn btn--outline-light btn--lg">
+            <a href="#resultados" class="btn btn--whatsapp btn--lg">
               📊 Ver resultados de hoy
+            </a>
+            <a href="#juegos" class="btn btn--outline-light btn--lg">
+              💰 Ver pozos estimados
             </a>
             <button
               type="button"
@@ -233,13 +222,13 @@
             />
           </div>
           <div class="quick-wa-box">
-            <h3>¿Tenés alguna consulta?</h3>
-            <p>Elegí el juego y abrí el chat directo con tu consulta lista:</p>
+            <h3>¿Querés consultar un juego?</h3>
+            <p>Elegí el juego para consultar pozos, horarios o controlar tu boleta:</p>
             <div class="quick-wa-form">
               <label for="quickGameSelect" class="sr-only">Seleccionar juego</label>
               <select id="quickGameSelect">
-                <option value="Gordo de Navidad">Gordo de Navidad</option>
                 <option value="Quiniela">Quiniela</option>
+                <option value="Gordo de Navidad">Gordo de Navidad</option>
                 <option value="Quini 6">Quini 6</option>
                 <option value="Loto Plus">Loto Plus</option>
                 <option value="Brinco">Brinco</option>
@@ -253,9 +242,9 @@
                 href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20por%20Quiniela"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--full"
+                class="btn btn--primary btn--full"
               >
-                Consultar por WhatsApp →
+                Consultar información →
               </a>
             </div>
           </div>
@@ -286,22 +275,6 @@
               </div>
             </div>
             <div class="quiniela-table-actions">
-              <a
-                href="https://www.loteria.gba.gov.ar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary btn--sm"
-              >
-                Lotería Provincia ↗
-              </a>
-              <a
-                href="https://www.loteriadelaciudad.gob.ar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary btn--sm"
-              >
-                Lotería Ciudad ↗
-              </a>
               <a
                 href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
                 target="_blank"
@@ -395,14 +368,14 @@
           </div>
 
           <div class="table-wa-hook">
-            <span>🎯 ¿Querés consultar horarios de cierre o controlar tu ticket?</span>
+            <span>🎯 ¿Tenés dudas con tu ticket? Te ayudamos a controlar tu boleta.</span>
             <a
-              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20vi%20los%20resultados%20y%20quiero%20hacer%20una%20consulta"
+              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--whatsapp btn--sm"
             >
-              Consultar por WhatsApp →
+              Controlar mi boleta →
             </a>
           </div>
         </div>
@@ -412,7 +385,7 @@
           <article class="result-card">
             <div class="result-card__head">
               <h3>Quini 6</h3>
-              <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · Mié 02/12</span>
+              <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · 02/12/2026</span>
             </div>
             <div class="quini-list" id="quini6Modalidades">
               <div class="quini-row">
@@ -457,7 +430,7 @@
           <article class="result-card">
             <div class="result-card__head">
               <h3>Loto Plus</h3>
-              <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · Mié 02/12</span>
+              <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · 02/12/2026</span>
             </div>
             <div class="quini-list" id="lotoPlusModalidades">
               <div class="quini-row">
@@ -518,17 +491,16 @@
               y los consejitos de la suerte.
             </p>
             <p class="favoritos-tip">
-              Tocá la imagen para ampliarla y consultanos cualquier duda por WhatsApp o en nuestro local.
+              Tocá la imagen para ampliarla y ver los recomendados del día bien grandes.
             </p>
             <div class="favoritos-actions">
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20vi%20los%20favoritos%20de%20hoy%20y%20quiero%20hacer%20una%20consulta"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--lg"
+              <button
+                type="button"
+                id="favoritosOpenBtn"
+                class="btn btn--primary btn--lg"
               >
-                Consultar por WhatsApp →
-              </a>
+                🔍 Ampliar favoritos de hoy
+              </button>
             </div>
           </div>
 
@@ -617,8 +589,8 @@
           <span class="eyebrow">Juegos Oficiales · Pozos Estimados</span>
           <h2>Todos tus juegos en un solo lugar</h2>
           <p>
-            Tocá cualquier juego para consultarnos pozos actualizados, horarios de cierre o
-            información sobre el próximo sorteo.
+            Mirá los pozos estimados vigentes y tocá cualquier juego para consultar horarios de
+            cierre o información del próximo sorteo.
           </p>
           <p class="pozos-updated" id="pozosUpdated">
             Pozos estimados vigentes al 03/12/2026 (sujetos a confirmación oficial).
@@ -635,7 +607,7 @@
             <div class="game-card__badge">Clásico</div>
             <h3>Quiniela</h3>
             <p>La Previa, Primera, Matutina, Vespertina y Nocturna. Todas las loterías.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -651,7 +623,7 @@
               <span class="pozo-detail">Próx. sorteo: Dom 06/12 · 21:15 hs</span>
             </div>
             <p>Tradicional, Segunda, Revancha y Siempre Sale. ¡No te quedes afuera del pozo!</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -667,7 +639,7 @@
               <span class="pozo-detail">Tradicional, Match, Desquite y Sale o Sale</span>
             </div>
             <p>Elegí tus números y participá en las 4 modalidades con número Plus.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -683,7 +655,7 @@
               <span class="pozo-detail">Próx. sorteo: Domingo</span>
             </div>
             <p>Elegí 6 números del 00 al 39 y participá también por el Brinco Junior.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -699,7 +671,7 @@
               <span class="pozo-detail">Próx. sorteo: Sáb 05/12</span>
             </div>
             <p>5 números del 0 al 36. Más chances de ganar todas las semanas.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -715,7 +687,7 @@
               <span class="pozo-detail">Lun a Sáb · 21:00 hs</span>
             </div>
             <p>Elegí 8 números de 2 cifras y participá por premios acumulados.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -726,8 +698,8 @@
           >
             <div class="game-card__badge game-card__badge--green">Al instante</div>
             <h3>Quiniela Instantánea</h3>
-            <p>Jugás en el local y sabés en el momento si ganaste. ¡Resultado inmediato!</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <p>En el local sabés en el momento si ganaste. ¡Resultado inmediato!</p>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
 
           <a
@@ -743,41 +715,41 @@
               <span class="pozo-detail">+ casa, viajes y crucero (Sorteo N° 2457)</span>
             </div>
             <p>Cartones oficiales con premios millonarios, viajes, autos y casas.</p>
-            <span class="game-card__cta">Consultar por WhatsApp →</span>
+            <span class="game-card__cta">Consultar info →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Atención y consultas por WhatsApp -->
+    <!-- Atención y consultas -->
     <section id="como-jugar" class="section section--light">
       <div class="container">
         <div class="section__header">
           <span class="eyebrow">Atención cercana y oficial</span>
-          <h2>¿En qué te podemos ayudar por WhatsApp?</h2>
-          <p>En 3 pasos simples, con el respaldo de una Agencia Oficial de Ituzaingó.</p>
+          <h2>Resultados, pozos y control de boletas</h2>
+          <p>Todo lo que necesitás saber, con el respaldo de una Agencia Oficial de Ituzaingó.</p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-card__num">1</div>
-            <h3>Escribinos</h3>
+            <h3>Consultá resultados y pozos</h3>
             <p>
-              Tocá el botón de WhatsApp y consultanos por pozos, horarios de cierre o disponibilidad de billetes.
+              Mirá la pizarra de Quiniela actualizada en cada turno, Quini 6, Loto Plus y todos los pozos estimados.
             </p>
           </article>
 
           <article class="step-card">
             <div class="step-card__num">2</div>
-            <h3>Te respondemos rápido</h3>
+            <h3>Te atendemos rápido</h3>
             <p>
-              Nuestro equipo te atiende de lunes a sábados de 9 a 20 hs con información oficial y actualizada.
+              Te atendemos de lunes a sábados de 9 a 20 hs con información oficial y actualizada.
             </p>
           </article>
 
           <article class="step-card">
             <div class="step-card__num">3</div>
-            <h3>Controlá tus premios</h3>
+            <h3>Controlá tus boletas</h3>
             <p>
               ¿Tenés dudas con una boleta? Te ayudamos a controlarla y te esperamos en Alvear 1395 para cobrar seguro.
             </p>
@@ -786,19 +758,19 @@
 
         <div class="trust-banner">
           <div>
-            <h3>🏛️ Jugá siempre en Agencia Oficial</h3>
+            <h3>🏛️ Respaldo de Agencia Oficial</h3>
             <p>
               Respaldo de <strong>Lotería de la Provincia de Buenos Aires</strong>. Más de 30 años
               atendiendo a los vecinos de Ituzaingó con seriedad y confianza.
             </p>
           </div>
           <a
-            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20hacer%20una%20consulta"
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20una%20boleta"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--whatsapp btn--lg"
           >
-            Chatear ahora
+            Controlar boleta
           </a>
         </div>
       </div>
@@ -989,6 +961,26 @@
           <button type="button" class="footer__utility-btn" data-open-alerts>
             🔔 Mis Alertas
           </button>
+        </div>
+        <div class="footer__institutional" aria-label="Links institucionales">
+          <span class="footer__institutional-label">Links institucionales:</span>
+          <a
+            href="https://www.loteria.gba.gov.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__inst-link"
+          >
+            Lotería de la Provincia ↗
+          </a>
+          <span class="footer__inst-sep" aria-hidden="true">·</span>
+          <a
+            href="https://www.loteriadelaciudad.gob.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__inst-link"
+          >
+            Lotería de la Ciudad ↗
+          </a>
         </div>
         <div class="footer__responsible">
           <p>🔞 Solo para mayores de 18 años · Juego responsable.</p>
@@ -1308,7 +1300,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -92,6 +92,26 @@ async function initPozos() {
   }
 }
 
+function formatSorteoLabel(rawText) {
+  if (!rawText || typeof rawText !== 'string') return '';
+  const clean = rawText.trim();
+  const dateMatch = clean.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if (!dateMatch) return clean;
+
+  const day = dateMatch[1].padStart(2, '0');
+  const month = dateMatch[2].padStart(2, '0');
+  const year = dateMatch[3].length === 2 ? `20${dateMatch[3]}` : dateMatch[3];
+  const formattedDate = `${day}/${month}/${year}`;
+
+  const sorteoMatch = clean.match(/Sorteo\s*N[°º]?\s*\d+/i);
+  if (sorteoMatch) {
+    const numOnly = sorteoMatch[0].replace(/Sorteo\s*N[°º]?\s*/i, '');
+    return `Sorteo N° ${numOnly} · ${formattedDate}`;
+  }
+
+  return formattedDate;
+}
+
 function renderModalidades(containerId, modalidades) {
   const listEl = document.getElementById(containerId);
   if (!listEl || !Array.isArray(modalidades) || modalidades.length === 0) return;
@@ -229,7 +249,7 @@ async function initResultados() {
     if (data.quini6) {
       const sorteoEl = document.getElementById('quini6Sorteo');
       if (sorteoEl && data.quini6.sorteo) {
-        sorteoEl.textContent = data.quini6.sorteo;
+        sorteoEl.textContent = formatSorteoLabel(data.quini6.sorteo);
       }
       renderModalidades('quini6Modalidades', data.quini6.modalidades);
     }
@@ -237,7 +257,7 @@ async function initResultados() {
     if (data.lotoplus) {
       const sorteoEl = document.getElementById('lotoPlusSorteo');
       if (sorteoEl && data.lotoplus.sorteo) {
-        sorteoEl.textContent = data.lotoplus.sorteo;
+        sorteoEl.textContent = formatSorteoLabel(data.lotoplus.sorteo);
       }
       renderModalidades('lotoPlusModalidades', data.lotoplus.modalidades);
 
@@ -301,6 +321,7 @@ const FAVORITOS_API_URL =
 
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
+  const openBtn = document.getElementById('favoritosOpenBtn');
   const lightbox = document.getElementById('favoritosLightbox');
   const closeBtn = document.getElementById('lightboxClose');
   const mainImg = document.getElementById('favoritosImg');
@@ -320,10 +341,13 @@ function initFavoritos() {
 
   if (!btn || !lightbox || !closeBtn) return;
 
-  btn.addEventListener('click', () => {
+  const openLightbox = () => {
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
-  });
+  };
+
+  btn.addEventListener('click', openLightbox);
+  if (openBtn) openBtn.addEventListener('click', openLightbox);
 
   const close = () => {
     lightbox.hidden = true;
