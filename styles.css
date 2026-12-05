@@ -1504,6 +1504,27 @@ a {
   font-weight: 600;
 }
 
+.footer__responsible {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.footer__responsible .footer__responsible-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-width: 48ch;
+}
+
+.footer__responsible .footer__responsible-sub a {
+  color: var(--amarillo);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Floating WhatsApp button */
 .wa-float {
   position: fixed;
@@ -1794,6 +1815,11 @@ a {
 
   .footer__legal {
     align-items: flex-start;
+  }
+
+  .footer__responsible {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 

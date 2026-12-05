@@ -7,7 +7,7 @@ function initQuickGameSelector() {
 
   const updateLink = () => {
     const game = select.value;
-    const msg = encodeURIComponent(`Hola EZE-LAR, quiero jugar a ${game}`);
+    const msg = encodeURIComponent(`Hola EZE-LAR, quiero consultar por ${game}`);
     btn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
   };
 
@@ -553,7 +553,7 @@ function initPwaInstall() {
     footerShareBtn.addEventListener('click', async () => {
       const shareData = {
         title: 'Agencia Oficial EZE-LAR',
-        text: 'Mirá los resultados de hoy y jugá por WhatsApp en Agencia Oficial EZE-LAR (Ituzaingó).',
+        text: 'Mirá los resultados de hoy y los pozos estimados en Agencia Oficial EZE-LAR (Ituzaingó).',
         url: window.location.href,
       };
       if (navigator.share) {
