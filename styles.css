@@ -1944,6 +1944,36 @@ a {
   color: var(--blanco);
 }
 
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.15rem;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--amarillo);
+  background: var(--azul-loteria);
+  color: var(--blanco);
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 150, 0.28);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  background: var(--azul-oscuro);
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .nav {
@@ -2134,8 +2164,24 @@ a {
     grid-auto-flow: column;
   }
 
+  .quiniela-table-card__head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fecha-picker-row {
+    justify-content: center;
+  }
+
   .quiniela-table-actions {
     width: 100%;
+    justify-content: center;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: 4.85rem;
   }
 
   .quiniela-table-actions .btn {

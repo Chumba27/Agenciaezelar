@@ -1266,6 +1266,21 @@ function initCalculadora() {
   updateCalc();
 }
 
+function initBackToTop() {
+  const btn = document.getElementById('backToTopBtn');
+  if (!btn) return;
+
+  const toggle = () => {
+    btn.hidden = window.scrollY < 320;
+  };
+
+  window.addEventListener('scroll', toggle, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  toggle();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAppSplash();
   initBadgeFitCheck();
@@ -1281,4 +1296,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initServiceWorker();
   initPwaInstall();
   initAlertsModal();
+  initBackToTop();
 });

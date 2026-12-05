@@ -127,6 +127,7 @@
 
       <nav class="nav" aria-label="Navegación principal">
         <a href="#resultados">Resultados</a>
+        <a href="#calculadora">Calculadora</a>
         <a href="#favoritos">Favoritos</a>
         <a href="#juegos">Juegos</a>
         <a href="#gordo-navidad">Gordo de Navidad</a>
@@ -257,7 +258,7 @@
       <div class="container">
         <div class="section__header">
           <span class="eyebrow">Pizarra en Vivo · Todos los Turnos</span>
-          <h2>Resultados actualizados de hoy</h2>
+          <h2>Resultados actualizados</h2>
           <p id="resultadosUpdated">
             Actualización automática después de cada sorteo · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.
           </p>
@@ -267,7 +268,7 @@
         <div class="quiniela-table-card quiniela-table-card--top">
           <div class="quiniela-table-card__head">
             <div>
-              <h3>Quinielas de Hoy (A la Cabeza)</h3>
+              <h3>Resultados de la Quiniela</h3>
               <div class="fecha-picker-row">
                 <select id="fechaSelect" class="fecha-select" aria-label="Seleccionar fecha de sorteo">
                   <option value="04/12/2026">📅 Hoy (04/12/2026)</option>
@@ -1245,6 +1246,18 @@
     </svg>
     <span class="wa-float__text">Consultá por WhatsApp</span>
   </a>
+
+  <!-- Botón flotante para volver arriba -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTopBtn"
+    aria-label="Volver arriba"
+    title="Volver arriba"
+    hidden
+  >
+    ↑
+  </button>
 
   <!-- Modal Lightbox para ampliar Favoritos -->
   <div class="lightbox" id="favoritosLightbox" hidden>
