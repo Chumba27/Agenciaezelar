@@ -2174,6 +2174,23 @@ a {
     justify-content: center;
   }
 
+  .control-jugada {
+    align-items: center;
+    text-align: center;
+  }
+
+  .control-jugada__row {
+    justify-content: center;
+  }
+
+  .control-jugada input {
+    text-align: center;
+  }
+
+  .table-click-hint {
+    text-align: center;
+  }
+
   .quiniela-table-actions {
     width: 100%;
     justify-content: center;
