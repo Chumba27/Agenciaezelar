@@ -26,11 +26,11 @@ function initOpenStatus() {
       timeZone: 'America/Argentina/Buenos_Aires',
       weekday: 'short',
       hour: 'numeric',
-      hour12: false,
+      hourCycle: 'h23',
     }).formatToParts(now);
 
     const weekday = baParts.find((p) => p.type === 'weekday')?.value;
-    const hour = Number(baParts.find((p) => p.type === 'hour')?.value);
+    const hour = Number(baParts.find((p) => p.type === 'hour')?.value) % 24;
     const isSunday = weekday === 'Sun';
     const isOpen = !isSunday && hour >= 9 && hour < 20;
 
@@ -243,7 +243,8 @@ async function initResultados() {
 
     const updatedEl = document.getElementById('resultadosUpdated');
     if (updatedEl && data.actualizado) {
-      updatedEl.textContent = `Última actualización: ${data.actualizado} · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.`;
+      const cleanActualizado = String(data.actualizado).replace(/\b24:(\d{2})/g, '00:$1');
+      updatedEl.textContent = `Última actualización: ${cleanActualizado} · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.`;
     }
 
     if (data.quini6) {
