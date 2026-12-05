@@ -449,6 +449,7 @@ function initPwaInstall() {
   const footerInstallBtn = document.getElementById('footerInstallBtn');
   const footerShareBtn = document.getElementById('footerShareBtn');
   const alreadyBanner = document.getElementById('installAlreadyBanner');
+  const alertsIphoneNote = document.getElementById('alertsIphoneNote');
   const alertsOpenInstallBtn = document.getElementById('alertsOpenInstallBtn');
   const tabIosBtn = document.getElementById('tabIosBtn');
   const tabAndroidBtn = document.getElementById('tabAndroidBtn');
@@ -477,6 +478,7 @@ function initPwaInstall() {
       btn.hidden = standalone;
     });
     if (alreadyBanner) alreadyBanner.hidden = !standalone;
+    if (alertsIphoneNote) alertsIphoneNote.hidden = standalone;
     if (alertsOpenInstallBtn) alertsOpenInstallBtn.hidden = standalone;
   };
 
@@ -502,6 +504,7 @@ function initPwaInstall() {
       btn.hidden = true;
     });
     if (alreadyBanner) alreadyBanner.hidden = false;
+    if (alertsIphoneNote) alertsIphoneNote.hidden = true;
     if (alertsOpenInstallBtn) alertsOpenInstallBtn.hidden = true;
     closePwaModal('installModal');
     showPwaToast('✓ ¡App EZE-LAR instalada en tu pantalla de inicio!');
@@ -863,7 +866,42 @@ function initAlertsModal() {
   };
 }
 
+function initAppSplash() {
+  const splash = document.getElementById('appSplash');
+  const state = window.__EZELAR_SPLASH_STATE;
+  if (!splash) return;
+
+  if (!state || !state.active) {
+    document.documentElement.classList.remove('splash-active');
+    splash.hidden = true;
+    return;
+  }
+
+  let dismissed = false;
+  const dismissSplash = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (window.__EZELAR_SPLASH_FAILSAFE) {
+      clearTimeout(window.__EZELAR_SPLASH_FAILSAFE);
+      window.__EZELAR_SPLASH_FAILSAFE = null;
+    }
+    splash.classList.add('is-leaving');
+    setTimeout(() => {
+      document.documentElement.classList.remove('splash-active');
+      splash.hidden = true;
+    }, 380);
+  };
+
+  const elapsed = Date.now() - (state.startedAt || Date.now());
+  const targetDuration = 1200;
+  const maxBeforeFade = 1420;
+  const remaining = Math.max(120, Math.min(targetDuration - elapsed, maxBeforeFade - elapsed));
+
+  setTimeout(dismissSplash, remaining);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initAppSplash();
   initQuickGameSelector();
   initOpenStatus();
   initCopyAddress();

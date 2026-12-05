@@ -28,15 +28,80 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
   <link rel="shortcut icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-startup-image" href="assets/splash-ezelar.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var force = params.get('splash') === '1';
+        var standalone =
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true ||
+          document.referrer.indexOf('android-app://') !== -1;
+        var seen = false;
+        try {
+          seen = window.sessionStorage.getItem('ezelar_splash_shown') === '1';
+        } catch (e) {}
+        if (force || (standalone && !seen)) {
+          document.documentElement.classList.add('splash-active');
+          window.__EZELAR_SPLASH_STATE = {
+            active: true,
+            force: force,
+            startedAt: Date.now(),
+          };
+          if (!force) {
+            try {
+              window.sessionStorage.setItem('ezelar_splash_shown', '1');
+            } catch (e) {}
+          }
+          window.__EZELAR_SPLASH_FAILSAFE = setTimeout(function () {
+            var el = document.getElementById('appSplash');
+            if (el) el.classList.add('is-leaving');
+            setTimeout(function () {
+              document.documentElement.classList.remove('splash-active');
+              if (el) el.hidden = true;
+            }, 380);
+          }, 1420);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <!-- Pantalla de carga profesional (App instalada o ?splash=1) -->
+  <div
+    class="app-splash"
+    id="appSplash"
+    role="status"
+    aria-label="Cargando Agencia Oficial EZE-LAR"
+  >
+    <div class="app-splash__stripe app-splash__stripe--top" aria-hidden="true"></div>
+    <div class="app-splash__center">
+      <div class="app-splash__logo-wrap">
+        <img
+          src="assets/icon-512.png"
+          alt="Logo Agencia Oficial EZE-LAR"
+          class="app-splash__logo"
+          width="160"
+          height="160"
+        />
+      </div>
+      <p class="app-splash__title">Agencia Oficial EZE-LAR</p>
+      <p class="app-splash__subtitle">Lotería de la Provincia · Desde 1995</p>
+      <div class="app-splash__loader" aria-hidden="true">
+        <span class="app-splash__loader-bar"></span>
+      </div>
+    </div>
+    <p class="app-splash__foot">Alvear 1395, Ituzaingó · Leg. 743653</p>
+    <div class="app-splash__stripe app-splash__stripe--bottom" aria-hidden="true"></div>
+  </div>
   <!-- Barra superior de confianza -->
   <div class="top-bar">
     <div class="container top-bar__inner">
@@ -1118,48 +1183,10 @@
           </button>
         </div>
 
-        <div class="alerts-section">
-          <h3 class="alerts-section__title">Avisos principales</h3>
-          <div class="alerts-switches">
-            <label class="alert-switch-card" for="alertPozos">
-              <div class="alert-switch-card__info">
-                <strong>💰 Pozos millonarios y sorteos especiales</strong>
-                <span>Te avisamos cuando hay pozos grandes o sorteos especiales.</span>
-              </div>
-              <span class="big-switch">
-                <input type="checkbox" id="alertPozos" data-alert-toggle="pozosEspeciales" />
-                <span class="big-switch__slider" aria-hidden="true"></span>
-              </span>
-            </label>
-
-            <label class="alert-switch-card" for="alertQuini6">
-              <div class="alert-switch-card__info">
-                <strong>🎱 Resultados de Quini 6</strong>
-                <span>Todos los números ganadores apenas termina cada sorteo.</span>
-              </div>
-              <span class="big-switch">
-                <input type="checkbox" id="alertQuini6" data-alert-toggle="quini6" />
-                <span class="big-switch__slider" aria-hidden="true"></span>
-              </span>
-            </label>
-
-            <label class="alert-switch-card" for="alertLotoPlus">
-              <div class="alert-switch-card__info">
-                <strong>🍀 Resultados de Loto Plus</strong>
-                <span>Resultados completos de las 4 modalidades y el Número Plus.</span>
-              </div>
-              <span class="big-switch">
-                <input type="checkbox" id="alertLotoPlus" data-alert-toggle="lotoPlus" />
-                <span class="big-switch__slider" aria-hidden="true"></span>
-              </span>
-            </label>
-          </div>
-        </div>
-
-        <div class="alerts-section alerts-quiniela-box">
-          <h3 class="alerts-section__title">📋 Resultados de Quiniela</h3>
+        <div class="alerts-section alerts-quiniela-box alerts-quiniela-box--primary">
+          <h3 class="alerts-section__title">📋 Quiniela</h3>
           <p class="alerts-section__desc">
-            Tocá las loterías y los turnos que querés seguir:
+            Tocá las loterías y los turnos que querés recibir:
           </p>
 
           <div class="alerts-chip-group">
@@ -1220,6 +1247,44 @@
 
           <p class="alerts-quiniela-hint" id="alertsQuinielaHint" hidden></p>
         </div>
+
+        <div class="alerts-section">
+          <h3 class="alerts-section__title">💰 Pozos y Resultados</h3>
+          <div class="alerts-switches">
+            <label class="alert-switch-card" for="alertQuini6">
+              <div class="alert-switch-card__info">
+                <strong>🎱 Quini 6</strong>
+                <span>Pozos millonarios y resultados de cada sorteo.</span>
+              </div>
+              <span class="big-switch">
+                <input type="checkbox" id="alertQuini6" data-alert-toggle="quini6" />
+                <span class="big-switch__slider" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="alert-switch-card" for="alertLotoPlus">
+              <div class="alert-switch-card__info">
+                <strong>🍀 Loto Plus</strong>
+                <span>Pozos millonarios y resultados completos.</span>
+              </div>
+              <span class="big-switch">
+                <input type="checkbox" id="alertLotoPlus" data-alert-toggle="lotoPlus" />
+                <span class="big-switch__slider" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="alert-switch-card" for="alertPozos">
+              <div class="alert-switch-card__info">
+                <strong>✨ Otros pozos y sorteos especiales</strong>
+                <span>Brinco, Telekino y sorteos extraordinarios.</span>
+              </div>
+              <span class="big-switch">
+                <input type="checkbox" id="alertPozos" data-alert-toggle="pozosEspeciales" />
+                <span class="big-switch__slider" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+        </div>
       </div>
 
       <div class="pwa-modal__foot pwa-modal__foot--alerts">
@@ -1237,7 +1302,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

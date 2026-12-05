@@ -1802,12 +1802,14 @@ a {
    ========================================================= */
 
 @media (display-mode: standalone) {
-  [data-install-primary] {
+  [data-install-primary],
+  #alertsIphoneNote {
     display: none !important;
   }
 }
 
-body.is-standalone [data-install-primary] {
+body.is-standalone [data-install-primary],
+body.is-standalone #alertsIphoneNote {
   display: none !important;
 }
 
@@ -2292,6 +2294,11 @@ body.is-standalone [data-install-primary] {
   padding: 1rem;
 }
 
+.alerts-quiniela-box--primary {
+  border: 2px solid rgba(0, 0, 150, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 150, 0.06);
+}
+
 .alerts-chip-group {
   display: flex;
   flex-direction: column;
@@ -2486,5 +2493,158 @@ body.is-standalone [data-install-primary] {
 
   .chip-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   Pantalla de carga profesional (Splash Screen App)
+   ========================================================= */
+
+.app-splash {
+  display: none;
+}
+
+html.splash-active,
+html.splash-active body {
+  overflow: hidden;
+}
+
+html.splash-active .app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--blanco);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(26, 72, 196, 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, #000096 0%, #06215C 52%, #030F2D 100%);
+  padding: env(safe-area-inset-top, 0px) 1.5rem env(safe-area-inset-bottom, 0px);
+  opacity: 1;
+  transition: opacity 0.38s ease, transform 0.38s ease, visibility 0.38s ease;
+}
+
+html.splash-active .app-splash.is-leaving {
+  opacity: 0;
+  transform: scale(1.015);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app-splash__stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--verde-degrade);
+}
+
+.app-splash__stripe--top {
+  top: 0;
+}
+
+.app-splash__stripe--bottom {
+  bottom: 0;
+}
+
+.app-splash__center {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  animation: splashFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-splash__logo-wrap {
+  width: 156px;
+  height: 156px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid var(--amarillo);
+  background: var(--azul-oscuro);
+  box-shadow:
+    0 0 0 8px rgba(255, 205, 0, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.48);
+  margin-bottom: 0.75rem;
+}
+
+.app-splash__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.app-splash__title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blanco);
+}
+
+.app-splash__subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+  font-weight: 700;
+  color: var(--amarillo);
+}
+
+.app-splash__loader {
+  width: 150px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+.app-splash__loader-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amarillo) 0%, var(--verde-loteria) 100%);
+  transform-origin: left center;
+  animation: splashProgress 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.app-splash__foot {
+  margin: 0 0 1.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.01em;
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-splash__center,
+  .app-splash__loader-bar {
+    animation: none;
   }
 }

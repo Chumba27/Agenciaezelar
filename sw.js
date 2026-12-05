@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v1';
+const CACHE_NAME = 'ezelar-pwa-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   './resultados.json',
   './assets/icon-192.png',
   './assets/icon-512.png',
+  './assets/splash-ezelar.png',
   './assets/logo.jpg',
 ];
 
