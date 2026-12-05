@@ -2,9 +2,27 @@ name: Actualizar Pozos y Resultados EZE-LAR
 
 on:
   schedule:
-    # Cada 15 minutos durante la franja de sorteos (10:00 a 22:45 hs Argentina / UTC-3)
-    - cron: '*/15 13-23,0-1 * * *'
+    # 07:05 hs AR (10:05 UTC): limpia pizarra del nuevo día y actualiza pozos
+    - cron: '5 10 * * *'
+    # La Previa (10:15 a 11:00 hs AR · Lun a Sáb) — cada 5 min durante 45 min
+    - cron: '15,20,25,30,35,40,45,50,55 13 * * 1-6'
+    - cron: '0 14 * * 1-6'
+    # La Primera (12:00 a 12:45 hs AR · Lun a Sáb) — cada 5 min durante 45 min
+    - cron: '0,5,10,15,20,25,30,35,40,45 15 * * 1-6'
+    # Matutina (15:00 a 15:45 hs AR · Lun a Sáb) — cada 5 min durante 45 min
+    - cron: '0,5,10,15,20,25,30,35,40,45 18 * * 1-6'
+    # Vespertina (18:00 a 18:45 hs AR · Lun a Sáb) — cada 5 min durante 45 min
+    - cron: '0,5,10,15,20,25,30,35,40,45 21 * * 1-6'
+    # Nocturna (21:00) + Quini 6 (21:15 Mié/Dom) + Loto Plus (22:00 Mié/Sáb) — cada 5 min de 21:00 a 22:45 hs AR (todos los días)
+    - cron: '*/5 0 * * *'
+    - cron: '0,5,10,15,20,25,30,35,40,45 1 * * *'
+    # Respaldo fuera de pico (13:30, 16:30, 19:30 y 23:30 hs AR) por demoras o pozos dominicales
+    - cron: '30 16,19,22,2 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
 
 permissions:
   contents: write
