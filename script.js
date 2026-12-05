@@ -226,6 +226,51 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
   }
 }
 
+const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
+
+function getFechaPizarraAR() {
+  const shifted = new Date(Date.now() - CORTE_DIA_HORA * 60 * 60 * 1000);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).formatToParts(shifted);
+  const d = parts.find((p) => p.type === 'day')?.value.padStart(2, '0');
+  const m = parts.find((p) => p.type === 'month')?.value.padStart(2, '0');
+  const y = parts.find((p) => p.type === 'year')?.value;
+  return `${d}/${m}/${y}`;
+}
+
+function parseFechaAR(fechaStr) {
+  const [d, m, y] = String(fechaStr).split('/').map(Number);
+  return new Date(y, m - 1, d).getTime();
+}
+
+function createEmptyQuinielaFilas(baseFilas) {
+  const loterias =
+    Array.isArray(baseFilas) && baseFilas.length > 0
+      ? baseFilas.map((f) => f.loteria)
+      : ['Ciudad', 'Provincia', 'Santa Fe', 'Córdoba', 'Entre Ríos', 'Montevideo'];
+  return loterias.map((loteria) => ({
+    loteria,
+    previa: '—',
+    primera: '—',
+    matutina: '—',
+    vespertina: '—',
+    nocturna: '—',
+  }));
+}
+
+function hasAnyQuinielaResult(filas) {
+  if (!Array.isArray(filas)) return false;
+  return filas.some((f) =>
+    ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'].some(
+      (k) => f[k] && f[k] !== '—' && f[k] !== '-'
+    )
+  );
+}
+
 async function initResultados() {
   const closeBtn = document.getElementById('extractoClose');
   const panel = document.getElementById('extractoPanel');
@@ -268,28 +313,58 @@ async function initResultados() {
       }
     }
 
-    if (data.quinielaTabla) {
-      renderQuinielaTabla(
-        data.quinielaTabla.fecha,
-        data.quinielaTabla.filas,
-        data.quinielaTabla.extractos
-      );
+    const historialMap = {};
+    if (data.historial && typeof data.historial === 'object') {
+      Object.keys(data.historial).forEach((f) => {
+        historialMap[f] = data.historial[f];
+      });
+    }
+    if (data.quinielaTabla?.fecha && Array.isArray(data.quinielaTabla.filas)) {
+      if (!historialMap[data.quinielaTabla.fecha] || hasAnyQuinielaResult(data.quinielaTabla.filas)) {
+        historialMap[data.quinielaTabla.fecha] = {
+          filas: data.quinielaTabla.filas,
+          extractos: data.quinielaTabla.extractos || {},
+        };
+      }
+    }
+
+    const fechaPizarra = getFechaPizarraAR();
+    const pizarraTs = parseFechaAR(fechaPizarra);
+
+    // Antes de las 07:00 hs oculta fechas del nuevo día que todavía estén vacías
+    Object.keys(historialMap).forEach((f) => {
+      if (parseFechaAR(f) > pizarraTs && !hasAnyQuinielaResult(historialMap[f]?.filas)) {
+        delete historialMap[f];
+      }
+    });
+
+    // Desde las 07:00 hs muestra el nuevo día con placa limpia aunque el bot aún no haya corrido
+    if (!historialMap[fechaPizarra]) {
+      historialMap[fechaPizarra] = {
+        filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
+        extractos: {},
+      };
+    }
+
+    const activeData = historialMap[fechaPizarra];
+    if (activeData) {
+      renderQuinielaTabla(fechaPizarra, activeData.filas, activeData.extractos);
     }
 
     const fechaSelect = document.getElementById('fechaSelect');
-    if (fechaSelect && data.historial) {
-      const fechas = Object.keys(data.historial).sort((a, b) => {
-        const [da, ma, ya] = a.split('/').map(Number);
-        const [db, mb, yb] = b.split('/').map(Number);
-        return new Date(yb, mb - 1, db) - new Date(ya, ma - 1, da);
-      });
+    if (fechaSelect) {
+      const fechas = Object.keys(historialMap).sort((a, b) => parseFechaAR(b) - parseFechaAR(a));
       if (fechas.length > 0) {
         fechaSelect.innerHTML = fechas
-          .map((f, idx) => `<option value="${f}">📅 ${idx === 0 ? `Hoy (${f})` : f}</option>`)
+          .map(
+            (f) =>
+              `<option value="${f}">📅 ${f === fechaPizarra ? `Hoy (${f})` : f}</option>`
+          )
           .join('');
+        fechaSelect.value = fechaPizarra;
 
         fechaSelect.addEventListener('change', () => {
-          const sel = data.historial[fechaSelect.value];
+          const sel = historialMap[fechaSelect.value];
           if (sel) {
             renderQuinielaTabla(fechaSelect.value, sel.filas, sel.extractos);
           }
