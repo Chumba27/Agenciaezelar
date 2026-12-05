@@ -305,6 +305,10 @@ function isDuplicateOfPreviousDay(filasHoy, filasPrev) {
 async function initResultados() {
   const closeBtn = document.getElementById('extractoClose');
   const panel = document.getElementById('extractoPanel');
+  const fechaSelect = document.getElementById('fechaSelect');
+  let latestHistorialMap = {};
+  let selectedFechaByUser = null;
+
   if (closeBtn && panel) {
     closeBtn.addEventListener('click', () => {
       panel.hidden = true;
@@ -312,114 +316,141 @@ async function initResultados() {
     });
   }
 
-  try {
-    const res = await fetch('resultados.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-
-    const updatedEl = document.getElementById('resultadosUpdated');
-    if (updatedEl && data.actualizado) {
-      const cleanActualizado = String(data.actualizado).replace(/\b24:(\d{2})/g, '00:$1');
-      updatedEl.textContent = `Última actualización: ${cleanActualizado} · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.`;
-    }
-
-    if (data.quini6) {
-      const sorteoEl = document.getElementById('quini6Sorteo');
-      if (sorteoEl && data.quini6.sorteo) {
-        sorteoEl.textContent = formatSorteoLabel(data.quini6.sorteo);
-      }
-      renderModalidades('quini6Modalidades', data.quini6.modalidades);
-    }
-
-    if (data.lotoplus) {
-      const sorteoEl = document.getElementById('lotoPlusSorteo');
-      if (sorteoEl && data.lotoplus.sorteo) {
-        sorteoEl.textContent = formatSorteoLabel(data.lotoplus.sorteo);
-      }
-      renderModalidades('lotoPlusModalidades', data.lotoplus.modalidades);
-
-      const extraEl = document.getElementById('lotoPlusExtra');
-      if (extraEl && data.lotoplus.numeroPlus) {
-        extraEl.innerHTML = `Número Plus: <strong class="plus-ball">${data.lotoplus.numeroPlus}</strong>`;
-      }
-    }
-
-    const historialMap = {};
-    if (data.historial && typeof data.historial === 'object') {
-      Object.keys(data.historial).forEach((f) => {
-        historialMap[f] = data.historial[f];
-      });
-    }
-    if (data.quinielaTabla?.fecha && Array.isArray(data.quinielaTabla.filas)) {
-      if (!historialMap[data.quinielaTabla.fecha] || hasAnyQuinielaResult(data.quinielaTabla.filas)) {
-        historialMap[data.quinielaTabla.fecha] = {
-          filas: data.quinielaTabla.filas,
-          extractos: data.quinielaTabla.extractos || {},
-        };
-      }
-    }
-
-    const fechaPizarra = getFechaPizarraAR();
-    const pizarraTs = parseFechaAR(fechaPizarra);
-    const { horaNum, minNum } = getArgentinaNowParts();
-    const antesDePrevia =
-      horaNum >= CORTE_DIA_HORA && (horaNum < 10 || (horaNum === 10 && minNum < 15));
-
-    // Antes de las 07:00 hs oculta cualquier fecha futura (del día siguiente que aún no abrió pizarra)
-    Object.keys(historialMap).forEach((f) => {
-      if (parseFechaAR(f) > pizarraTs) {
-        delete historialMap[f];
+  if (fechaSelect) {
+    fechaSelect.addEventListener('change', () => {
+      selectedFechaByUser = fechaSelect.value;
+      const sel = latestHistorialMap[fechaSelect.value];
+      if (sel) {
+        renderQuinielaTabla(fechaSelect.value, sel.filas, sel.extractos);
       }
     });
+  }
 
-    // Busca la jornada anterior más reciente para detectar si la fuente duplicó resultados viejos
-    const prevKey = Object.keys(historialMap)
-      .filter((f) => parseFechaAR(f) < pizarraTs)
-      .sort((a, b) => parseFechaAR(b) - parseFechaAR(a))[0];
-    const prevFilas = prevKey ? historialMap[prevKey]?.filas : null;
+  const loadResultados = async () => {
+    try {
+      const res = await fetch(`resultados.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
 
-    // Entre las 07:00 y las 10:14 hs todavía no sorteó La Previa: la placa del nuevo día siempre arranca limpia.
-    // También limpia la vista si los datos del día actual son un duplicado exacto del día anterior.
-    const esDuplicado =
-      historialMap[fechaPizarra] &&
-      prevFilas &&
-      isDuplicateOfPreviousDay(historialMap[fechaPizarra].filas, prevFilas);
+      const updatedEl = document.getElementById('resultadosUpdated');
+      if (updatedEl && data.actualizado) {
+        const cleanActualizado = String(data.actualizado).replace(/\b24:(\d{2})/g, '00:$1');
+        updatedEl.textContent = `Última actualización: ${cleanActualizado} · ¿Querés controlar tu boleta? Mandanos foto por WhatsApp.`;
+      }
 
-    if (!historialMap[fechaPizarra] || antesDePrevia || esDuplicado) {
-      historialMap[fechaPizarra] = {
-        filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
-        extractos: {},
-      };
-    }
+      if (data.quini6) {
+        const sorteoEl = document.getElementById('quini6Sorteo');
+        if (sorteoEl && data.quini6.sorteo) {
+          sorteoEl.textContent = formatSorteoLabel(data.quini6.sorteo);
+        }
+        renderModalidades('quini6Modalidades', data.quini6.modalidades);
+      }
 
-    const activeData = historialMap[fechaPizarra];
-    if (activeData) {
-      renderQuinielaTabla(fechaPizarra, activeData.filas, activeData.extractos);
-    }
+      if (data.lotoplus) {
+        const sorteoEl = document.getElementById('lotoPlusSorteo');
+        if (sorteoEl && data.lotoplus.sorteo) {
+          sorteoEl.textContent = formatSorteoLabel(data.lotoplus.sorteo);
+        }
+        renderModalidades('lotoPlusModalidades', data.lotoplus.modalidades);
 
-    const fechaSelect = document.getElementById('fechaSelect');
-    if (fechaSelect) {
-      const fechas = Object.keys(historialMap).sort((a, b) => parseFechaAR(b) - parseFechaAR(a));
-      if (fechas.length > 0) {
-        fechaSelect.innerHTML = fechas
-          .map(
-            (f) =>
-              `<option value="${f}">📅 ${f === fechaPizarra ? `Hoy (${f})` : f}</option>`
-          )
-          .join('');
-        fechaSelect.value = fechaPizarra;
+        const extraEl = document.getElementById('lotoPlusExtra');
+        if (extraEl && data.lotoplus.numeroPlus) {
+          extraEl.innerHTML = `Número Plus: <strong class="plus-ball">${data.lotoplus.numeroPlus}</strong>`;
+        }
+      }
 
-        fechaSelect.addEventListener('change', () => {
-          const sel = historialMap[fechaSelect.value];
-          if (sel) {
-            renderQuinielaTabla(fechaSelect.value, sel.filas, sel.extractos);
-          }
+      const historialMap = {};
+      if (data.historial && typeof data.historial === 'object') {
+        Object.keys(data.historial).forEach((f) => {
+          historialMap[f] = data.historial[f];
         });
       }
+      if (data.quinielaTabla?.fecha && Array.isArray(data.quinielaTabla.filas)) {
+        if (!historialMap[data.quinielaTabla.fecha] || hasAnyQuinielaResult(data.quinielaTabla.filas)) {
+          historialMap[data.quinielaTabla.fecha] = {
+            filas: data.quinielaTabla.filas,
+            extractos: data.quinielaTabla.extractos || {},
+          };
+        }
+      }
+
+      const fechaPizarra = getFechaPizarraAR();
+      const pizarraTs = parseFechaAR(fechaPizarra);
+      const { horaNum, minNum } = getArgentinaNowParts();
+      const antesDePrevia =
+        horaNum >= CORTE_DIA_HORA && (horaNum < 10 || (horaNum === 10 && minNum < 15));
+
+      // Antes de las 07:00 hs oculta cualquier fecha futura (del día siguiente que aún no abrió pizarra)
+      Object.keys(historialMap).forEach((f) => {
+        if (parseFechaAR(f) > pizarraTs) {
+          delete historialMap[f];
+        }
+      });
+
+      // Busca la jornada anterior más reciente para detectar si la fuente duplicó resultados viejos
+      const prevKey = Object.keys(historialMap)
+        .filter((f) => parseFechaAR(f) < pizarraTs)
+        .sort((a, b) => parseFechaAR(b) - parseFechaAR(a))[0];
+      const prevFilas = prevKey ? historialMap[prevKey]?.filas : null;
+
+      // Entre las 07:00 y las 10:14 hs todavía no sorteó La Previa: la placa del nuevo día siempre arranca limpia.
+      // También limpia la vista si los datos del día actual son un duplicado exacto del día anterior.
+      const esDuplicado =
+        historialMap[fechaPizarra] &&
+        prevFilas &&
+        isDuplicateOfPreviousDay(historialMap[fechaPizarra].filas, prevFilas);
+
+      if (!historialMap[fechaPizarra] || antesDePrevia || esDuplicado) {
+        historialMap[fechaPizarra] = {
+          filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
+          extractos: {},
+        };
+      }
+
+      latestHistorialMap = historialMap;
+      const fechaMostrar =
+        selectedFechaByUser && historialMap[selectedFechaByUser]
+          ? selectedFechaByUser
+          : fechaPizarra;
+
+      const activeData = historialMap[fechaMostrar];
+      if (activeData) {
+        renderQuinielaTabla(fechaMostrar, activeData.filas, activeData.extractos);
+      }
+
+      if (fechaSelect) {
+        const fechas = Object.keys(historialMap).sort((a, b) => parseFechaAR(b) - parseFechaAR(a));
+        if (fechas.length > 0) {
+          fechaSelect.innerHTML = fechas
+            .map(
+              (f) =>
+                `<option value="${f}">📅 ${f === fechaPizarra ? `Hoy (${f})` : f}</option>`
+            )
+            .join('');
+          fechaSelect.value = fechaMostrar;
+        }
+      }
+    } catch {
+      // Si se abre como archivo local (file://), mantiene los valores por defecto del HTML.
     }
-  } catch {
-    // Si se abre como archivo local (file://), mantiene los valores por defecto del HTML.
-  }
+  };
+
+  await loadResultados();
+
+  // Refresca resultados automáticamente al volver a la app/pestaña o cada 5 minutos
+  let lastRefreshAt = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastRefreshAt > 45000) {
+      lastRefreshAt = Date.now();
+      loadResultados();
+    }
+  });
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      lastRefreshAt = Date.now();
+      loadResultados();
+    }
+  }, 5 * 60 * 1000);
 }
 
 function initNavidadCountdown() {
