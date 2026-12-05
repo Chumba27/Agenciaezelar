@@ -187,6 +187,20 @@ async function actualizarResultados() {
 
   if (!data.historial) data.historial = {};
 
+  const parseFechaMs = (str) => {
+    const [d, m, y] = String(str).split('/').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  };
+  const pizarraMs = parseFechaMs(fechaPizarra);
+
+  // Elimina del historial cualquier fecha futura que se haya creado antes de las 07:00 hs
+  for (const k of Object.keys(data.historial)) {
+    if (parseFechaMs(k) > pizarraMs) {
+      delete data.historial[k];
+      updated = true;
+    }
+  }
+
   // Mantiene la jornada anterior hasta las 07:00 hs del día siguiente.
   // Recién a partir de las 07:00 hs cambia al nuevo día y deja la placa limpia.
   if (
@@ -202,10 +216,12 @@ async function actualizarResultados() {
       data.quinielaTabla.fecha = fechaPizarra;
       updated = true;
     } else if (horaNum >= CORTE_DIA_HORA) {
-      data.historial[data.quinielaTabla.fecha] = {
-        filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
-        extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
-      };
+      if (parseFechaMs(data.quinielaTabla.fecha) < pizarraMs) {
+        data.historial[data.quinielaTabla.fecha] = {
+          filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
+          extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
+        };
+      }
       for (const fila of data.quinielaTabla.filas) {
         fila.previa = '—';
         fila.primera = '—';
@@ -222,6 +238,24 @@ async function actualizarResultados() {
   // Solo consulta resultados de Quiniela a partir de las 10:15 hs (inicio de La Previa),
   // así entre las 07:00 y las 10:15 hs la placa nueva queda limpia y de madrugada no pisa el día anterior.
   const enFranjaQuiniela = horaNum > 10 || (horaNum === 10 && minNum >= 15);
+
+  // Entre 07:00 y 10:14 hs asegura que la placa del nuevo día esté limpia (por si tenía datos arrastrados)
+  if (!enFranjaQuiniela && horaNum >= CORTE_DIA_HORA && data.quinielaTabla?.filas) {
+    let hadStale = false;
+    for (const fila of data.quinielaTabla.filas) {
+      for (const turno of ['previa', 'primera', 'matutina', 'vespertina', 'nocturna']) {
+        if (fila[turno] && fila[turno] !== '—') {
+          fila[turno] = '—';
+          hadStale = true;
+        }
+      }
+    }
+    if (data.quinielaTabla.extractos && Object.keys(data.quinielaTabla.extractos).length > 0) {
+      data.quinielaTabla.extractos = {};
+      hadStale = true;
+    }
+    if (hadStale) updated = true;
+  }
 
   if (enFranjaQuiniela) {
   // 1. Consulta Jugando Online (rHome.aspx) para las cabezas del día.
