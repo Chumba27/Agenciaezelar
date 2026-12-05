@@ -1,5 +1,5 @@
 {
-  "actualizado": "05/12/2026 · 15:00 hs",
+  "actualizado": "05/12/2026 · 15:15 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3431 · 2/12/2026",
     "modalidades": [
@@ -115,7 +115,7 @@
         "loteria": "Ciudad",
         "previa": "5352",
         "primera": "6964",
-        "matutina": "—",
+        "matutina": "0142",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -123,7 +123,7 @@
         "loteria": "Provincia",
         "previa": "1089",
         "primera": "6410",
-        "matutina": "—",
+        "matutina": "9485",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -131,7 +131,7 @@
         "loteria": "Santa Fe",
         "previa": "6339",
         "primera": "7690",
-        "matutina": "—",
+        "matutina": "3017",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -139,7 +139,7 @@
         "loteria": "Córdoba",
         "previa": "2606",
         "primera": "7298",
-        "matutina": "—",
+        "matutina": "2566",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -147,7 +147,7 @@
         "loteria": "Entre Ríos",
         "previa": "5341",
         "primera": "3121",
-        "matutina": "—",
+        "matutina": "1794",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -380,6 +380,50 @@
         "7915",
         "3216",
         "8829"
+      ],
+      "Ciudad_matutina": [
+        "0142",
+        "1460",
+        "5196",
+        "0710",
+        "3472",
+        "4427",
+        "3170",
+        "0525",
+        "0884",
+        "6431",
+        "6552",
+        "4771",
+        "3455",
+        "8729",
+        "7054",
+        "5285",
+        "9988",
+        "2309",
+        "5193",
+        "9617"
+      ],
+      "Provincia_matutina": [
+        "9485",
+        "0674",
+        "0622",
+        "8280",
+        "5442",
+        "8609",
+        "8810",
+        "1376",
+        "0607",
+        "4510",
+        "5805",
+        "1369",
+        "0129",
+        "9348",
+        "2009",
+        "6287",
+        "1484",
+        "1796",
+        "5378",
+        "9548"
       ]
     }
   },
@@ -1091,7 +1135,7 @@
           "loteria": "Ciudad",
           "previa": "5352",
           "primera": "6964",
-          "matutina": "—",
+          "matutina": "0142",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -1099,7 +1143,7 @@
           "loteria": "Provincia",
           "previa": "1089",
           "primera": "6410",
-          "matutina": "—",
+          "matutina": "9485",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -1107,7 +1151,7 @@
           "loteria": "Santa Fe",
           "previa": "6339",
           "primera": "7690",
-          "matutina": "—",
+          "matutina": "3017",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -1115,7 +1159,7 @@
           "loteria": "Córdoba",
           "previa": "2606",
           "primera": "7298",
-          "matutina": "—",
+          "matutina": "2566",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -1123,7 +1167,7 @@
           "loteria": "Entre Ríos",
           "previa": "5341",
           "primera": "3121",
-          "matutina": "—",
+          "matutina": "1794",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -1356,6 +1400,50 @@
           "7915",
           "3216",
           "8829"
+        ],
+        "Ciudad_matutina": [
+          "0142",
+          "1460",
+          "5196",
+          "0710",
+          "3472",
+          "4427",
+          "3170",
+          "0525",
+          "0884",
+          "6431",
+          "6552",
+          "4771",
+          "3455",
+          "8729",
+          "7054",
+          "5285",
+          "9988",
+          "2309",
+          "5193",
+          "9617"
+        ],
+        "Provincia_matutina": [
+          "9485",
+          "0674",
+          "0622",
+          "8280",
+          "5442",
+          "8609",
+          "8810",
+          "1376",
+          "0607",
+          "4510",
+          "5805",
+          "1369",
+          "0129",
+          "9348",
+          "2009",
+          "6287",
+          "1484",
+          "1796",
+          "5378",
+          "9548"
         ]
       }
     }
