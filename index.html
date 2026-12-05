@@ -35,7 +35,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <script>
     (function () {
       try {
@@ -287,7 +287,11 @@
           </div>
 
           <p class="table-click-hint">👆 Tocá cualquier número a la cabeza para ver los <strong>20 premios</strong> del sorteo</p>
-          <p class="table-hint">← Deslizá la tabla para ver todos los turnos →</p>
+          <p class="table-hint">
+            <span class="table-hint__arrow table-hint__arrow--left" aria-hidden="true">←</span>
+            <span>Deslizá la tabla para ver todos los turnos</span>
+            <span class="table-hint__arrow table-hint__arrow--right" aria-hidden="true">→</span>
+          </p>
           <div class="table-scroll">
             <table class="quiniela-table">
               <thead>
