@@ -468,10 +468,7 @@ function initNavidadCountdown() {
   el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
 }
 
-// Si conectás un Google Apps Script que devuelva { url: "..." } de tu carpeta de Drive, pegalo acá:
-const FAVORITOS_API_URL =
-  'https://script.google.com/macros/s/AKfycbxNaT-w_nnm3eOw6Jre8aiTpGcNooxMeR2x1Y4gOwphLUlwLhY6zCztqC2qqBmU85E4/exec';
-
+// Placa de Favoritos servida directo desde el repositorio (sin exponer Google Drive)
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
   const openBtn = document.getElementById('favoritosOpenBtn');
@@ -480,16 +477,10 @@ function initFavoritos() {
   const mainImg = document.getElementById('favoritosImg');
   const modalImg = document.getElementById('lightboxImg');
 
-  if (FAVORITOS_API_URL && mainImg && modalImg) {
-    fetch(FAVORITOS_API_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.url) {
-          mainImg.src = d.url;
-          modalImg.src = d.url;
-        }
-      })
-      .catch(() => {});
+  if (mainImg && modalImg) {
+    const freshSrc = `assets/favoritos-hoy.jpg?v=${Date.now()}`;
+    mainImg.src = freshSrc;
+    modalImg.src = freshSrc;
   }
 
   if (!btn || !lightbox || !closeBtn) return;
