@@ -17,8 +17,10 @@ function fechaArgentina() {
     timeZone: 'America/Argentina/Buenos_Aires',
     hour: '2-digit',
     minute: '2-digit',
-    hour12: false,
-  }).format(now);
+    hourCycle: 'h23',
+  })
+    .format(now)
+    .replace(/^24:/, '00:');
   return { fecha, hora };
 }
 
