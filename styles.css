@@ -33,7 +33,7 @@ body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--texto-oscuro);
-  background-color: var(--blanco);
+  background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 45%, #F2F6FC 100%);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -275,7 +275,9 @@ a {
 
 /* Hero */
 .hero {
-  background: radial-gradient(circle at top right, #12388a 0%, var(--azul-loteria) 48%, var(--azul-oscuro) 100%);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(80, 190, 0, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at top right, #1640a3 0%, var(--azul-loteria) 48%, var(--azul-oscuro) 100%);
   color: var(--blanco);
   padding: 3.5rem 0 4.25rem;
 }
@@ -299,6 +301,17 @@ a {
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 1.15rem;
+  white-space: nowrap;
+}
+
+.badge-official.is-hidden-wrap {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .badge-official {
+    display: none;
+  }
 }
 
 .hero h1 {
@@ -407,7 +420,7 @@ a {
 
 /* Promo Gordo de Navidad */
 .promo-navidad {
-  background: var(--gris-fondo);
+  background: linear-gradient(180deg, #EEF3FA 0%, #F6F9FF 100%);
   padding: 2.25rem 0 0;
 }
 
@@ -559,11 +572,11 @@ a {
 }
 
 .section--light {
-  background: var(--blanco);
+  background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 36%, #F7FAFF 100%);
 }
 
 .section--gray {
-  background: var(--gris-fondo);
+  background: linear-gradient(180deg, #EDF2FA 0%, #F4F6FA 55%, #EEF3FA 100%);
 }
 
 .section__header {

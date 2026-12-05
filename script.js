@@ -1077,8 +1077,32 @@ function initAppSplash() {
   setTimeout(dismissSplash, remaining);
 }
 
+function initBadgeFitCheck() {
+  const badge = document.querySelector('.badge-official');
+  const parent = badge?.closest('.hero__content');
+  if (!badge || !parent) return;
+
+  const checkFit = () => {
+    badge.classList.remove('is-hidden-wrap');
+    if (window.getComputedStyle(badge).display === 'none') return;
+    const fitsSingleLine = badge.scrollWidth <= parent.clientWidth;
+    badge.classList.toggle('is-hidden-wrap', !fitsSingleLine);
+  };
+
+  checkFit();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(checkFit).catch(() => {});
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(checkFit).observe(parent);
+  } else {
+    window.addEventListener('resize', checkFit);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAppSplash();
+  initBadgeFitCheck();
   initQuickGameSelector();
   initOpenStatus();
   initCopyAddress();
