@@ -286,6 +286,24 @@
             </div>
           </div>
 
+          <div class="control-jugada">
+            <label for="controlNumeroInput">🔍 Controlá tu número (1 a 4 cifras):</label>
+            <div class="control-jugada__row">
+              <input
+                type="text"
+                id="controlNumeroInput"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="Ej: 48, 511, 1222"
+                autocomplete="off"
+              />
+              <button type="button" id="controlLimpiarBtn" class="control-clear" hidden>
+                ✕ Limpiar
+              </button>
+              <span class="control-status" id="controlStatus"></span>
+            </div>
+          </div>
+
           <p class="table-click-hint">👆 Tocá cualquier número a la cabeza para ver los <strong>20 premios</strong> del sorteo</p>
           <p class="table-hint">
             <span class="table-hint__arrow table-hint__arrow--left" aria-hidden="true">←</span>

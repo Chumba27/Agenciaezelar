@@ -1064,6 +1064,90 @@ a {
   cursor: pointer;
 }
 
+.control-jugada {
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--gris-fondo);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.control-jugada label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--azul-loteria);
+}
+
+.control-jugada__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.control-jugada input {
+  width: 175px;
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(0, 0, 150, 0.28);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--azul-loteria);
+  background: var(--blanco);
+  letter-spacing: 0.05em;
+}
+
+.control-jugada input:focus {
+  outline: none;
+  border-color: var(--azul-loteria);
+  box-shadow: 0 0 0 3px rgba(0, 0, 150, 0.14);
+}
+
+.control-clear {
+  border: 1px solid var(--gris-borde);
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+  border-radius: 8px;
+  padding: 0.42rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.control-clear[hidden] {
+  display: none;
+}
+
+.control-status {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+}
+
+.control-status.has-match {
+  color: #15803d;
+}
+
+.num-pill--match,
+.num-pill--btn.num-pill--match {
+  background: var(--amarillo) !important;
+  color: var(--azul-loteria) !important;
+  border-color: #ca8a04 !important;
+  box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.45);
+}
+
+.extracto-cell--match {
+  background: #fef08a !important;
+  border: 2px solid #ca8a04 !important;
+  box-shadow: 0 0 0 2px rgba(255, 205, 0, 0.35);
+}
+
 .table-click-hint {
   margin: 0 0 0.65rem;
   font-size: 0.84rem;

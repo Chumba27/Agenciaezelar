@@ -184,6 +184,56 @@ function openExtractoPanel(loteria, turnoKey, key, cabezaVal) {
   }
 
   panel.hidden = false;
+  applyControlNumeroFilter();
+}
+
+function applyControlNumeroFilter() {
+  const input = document.getElementById('controlNumeroInput');
+  const clearBtn = document.getElementById('controlLimpiarBtn');
+  const statusEl = document.getElementById('controlStatus');
+  if (!input) return;
+
+  const query = input.value.replace(/\D/g, '').slice(0, 4);
+  if (input.value !== query) input.value = query;
+  if (clearBtn) clearBtn.hidden = query.length === 0;
+
+  let headMatches = 0;
+  document.querySelectorAll('#quinielaTablaBody .num-pill--btn').forEach((btn) => {
+    const val = btn.textContent.trim();
+    const hit = query.length > 0 && /^\d{4}$/.test(val) && val.endsWith(query);
+    btn.classList.toggle('num-pill--match', hit);
+    if (hit) headMatches += 1;
+  });
+
+  let extractoMatches = 0;
+  const panel = document.getElementById('extractoPanel');
+  const panelOpen = panel && !panel.hidden;
+  document.querySelectorAll('#extractoGrid .extracto-cell').forEach((cell) => {
+    const valEl = cell.querySelector('.extracto-val');
+    const val = valEl ? valEl.textContent.trim() : '';
+    const hit = panelOpen && query.length > 0 && /^\d{4}$/.test(val) && val.endsWith(query);
+    cell.classList.toggle('extracto-cell--match', hit);
+    if (hit) extractoMatches += 1;
+  });
+
+  if (!statusEl) return;
+  if (!query) {
+    statusEl.textContent = '';
+    statusEl.classList.remove('has-match');
+    return;
+  }
+
+  const total = headMatches + extractoMatches;
+  if (total === 0) {
+    statusEl.textContent = `Sin coincidencias para "${query}"`;
+    statusEl.classList.remove('has-match');
+  } else {
+    const parts = [];
+    if (headMatches > 0) parts.push(`${headMatches} en cabezas`);
+    if (extractoMatches > 0) parts.push(`${extractoMatches} en los 20 premios`);
+    statusEl.textContent = `✅ ¡Coincide (${parts.join(' · ')})!`;
+    statusEl.classList.add('has-match');
+  }
 }
 
 function renderQuinielaTabla(fechaStr, filas, extractos) {
@@ -224,6 +274,7 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
       });
     });
   }
+  applyControlNumeroFilter();
 }
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
@@ -306,13 +357,27 @@ async function initResultados() {
   const closeBtn = document.getElementById('extractoClose');
   const panel = document.getElementById('extractoPanel');
   const fechaSelect = document.getElementById('fechaSelect');
+  const controlInput = document.getElementById('controlNumeroInput');
+  const controlClear = document.getElementById('controlLimpiarBtn');
   let latestHistorialMap = {};
   let selectedFechaByUser = null;
+
+  if (controlInput) {
+    controlInput.addEventListener('input', applyControlNumeroFilter);
+  }
+  if (controlClear && controlInput) {
+    controlClear.addEventListener('click', () => {
+      controlInput.value = '';
+      applyControlNumeroFilter();
+      controlInput.focus();
+    });
+  }
 
   if (closeBtn && panel) {
     closeBtn.addEventListener('click', () => {
       panel.hidden = true;
       document.querySelectorAll('.num-pill--btn.is-active').forEach((b) => b.classList.remove('is-active'));
+      applyControlNumeroFilter();
     });
   }
 
@@ -468,7 +533,10 @@ function initNavidadCountdown() {
   el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
 }
 
-// Placa de Favoritos servida directo desde el repositorio (sin exponer Google Drive)
+// Si conectás un Google Apps Script que devuelva { url: "..." } de tu carpeta de Drive, pegalo acá:
+const FAVORITOS_API_URL =
+  'https://script.google.com/macros/s/AKfycbxNaT-w_nnm3eOw6Jre8aiTpGcNooxMeR2x1Y4gOwphLUlwLhY6zCztqC2qqBmU85E4/exec';
+
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
   const openBtn = document.getElementById('favoritosOpenBtn');
@@ -477,10 +545,16 @@ function initFavoritos() {
   const mainImg = document.getElementById('favoritosImg');
   const modalImg = document.getElementById('lightboxImg');
 
-  if (mainImg && modalImg) {
-    const freshSrc = `assets/favoritos-hoy.jpg?v=${Date.now()}`;
-    mainImg.src = freshSrc;
-    modalImg.src = freshSrc;
+  if (FAVORITOS_API_URL && mainImg && modalImg) {
+    fetch(FAVORITOS_API_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.url) {
+          mainImg.src = d.url;
+          modalImg.src = d.url;
+        }
+      })
+      .catch(() => {});
   }
 
   if (!btn || !lightbox || !closeBtn) return;
