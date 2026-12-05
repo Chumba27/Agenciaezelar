@@ -339,6 +339,530 @@ function initFavoritos() {
   });
 }
 
+/* =========================================================
+   PWA: Service Worker, Instalación inteligente y Mis Alertas
+   ========================================================= */
+
+let pwaToastTimer = null;
+
+function showPwaToast(message) {
+  const toast = document.getElementById('pwaToast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  if (pwaToastTimer) clearTimeout(pwaToastTimer);
+  pwaToastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3200);
+}
+
+function isRunningStandalone() {
+  return (
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true ||
+    document.referrer.includes('android-app://')
+  );
+}
+
+function isIOSDevice() {
+  return (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+}
+
+function isAndroidDevice() {
+  return /android/i.test(navigator.userAgent);
+}
+
+function syncBodyScrollLock() {
+  const openLightbox = document.getElementById('favoritosLightbox');
+  const anyModalOpen =
+    Array.from(document.querySelectorAll('.pwa-modal')).some((m) => !m.hidden) ||
+    (openLightbox && !openLightbox.hidden);
+  document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+}
+
+function openPwaModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.hidden = false;
+  syncBodyScrollLock();
+  const closeBtn = modal.querySelector('.pwa-modal__close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closePwaModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  syncBodyScrollLock();
+}
+
+function initModalDismissHandlers() {
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closePwaModal(btn.getAttribute('data-close-modal'));
+    });
+  });
+
+  document.querySelectorAll('.pwa-modal').forEach((modal) => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closePwaModal(modal.id);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.pwa-modal').forEach((modal) => {
+      if (!modal.hidden) closePwaModal(modal.id);
+    });
+  });
+}
+
+function initServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((registration) => {
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            registration.update().catch(() => {});
+          }
+        });
+      })
+      .catch(() => {
+        // Sin soporte o bloqueado por entorno local.
+      });
+  });
+}
+
+function initPwaInstall() {
+  let deferredPrompt = null;
+
+  const primaryInstallBtns = document.querySelectorAll('[data-install-primary]');
+  const footerInstallBtn = document.getElementById('footerInstallBtn');
+  const footerShareBtn = document.getElementById('footerShareBtn');
+  const alreadyBanner = document.getElementById('installAlreadyBanner');
+  const alertsOpenInstallBtn = document.getElementById('alertsOpenInstallBtn');
+  const tabIosBtn = document.getElementById('tabIosBtn');
+  const tabAndroidBtn = document.getElementById('tabAndroidBtn');
+  const stepsIos = document.getElementById('installStepsIos');
+  const stepsAndroid = document.getElementById('installStepsAndroid');
+
+  const selectPlatformTab = (platform) => {
+    const showAndroid = platform === 'android';
+    if (tabIosBtn && tabAndroidBtn && stepsIos && stepsAndroid) {
+      tabIosBtn.classList.toggle('is-active', !showAndroid);
+      tabIosBtn.setAttribute('aria-selected', String(!showAndroid));
+      tabAndroidBtn.classList.toggle('is-active', showAndroid);
+      tabAndroidBtn.setAttribute('aria-selected', String(showAndroid));
+      stepsIos.hidden = showAndroid;
+      stepsAndroid.hidden = !showAndroid;
+    }
+  };
+
+  if (tabIosBtn) tabIosBtn.addEventListener('click', () => selectPlatformTab('ios'));
+  if (tabAndroidBtn) tabAndroidBtn.addEventListener('click', () => selectPlatformTab('android'));
+
+  const updateStandaloneUI = () => {
+    const standalone = isRunningStandalone();
+    document.body.classList.toggle('is-standalone', standalone);
+    primaryInstallBtns.forEach((btn) => {
+      btn.hidden = standalone;
+    });
+    if (alreadyBanner) alreadyBanner.hidden = !standalone;
+    if (alertsOpenInstallBtn) alertsOpenInstallBtn.hidden = standalone;
+  };
+
+  updateStandaloneUI();
+
+  if (window.matchMedia) {
+    const standaloneMq = window.matchMedia('(display-mode: standalone)');
+    if (typeof standaloneMq.addEventListener === 'function') {
+      standaloneMq.addEventListener('change', updateStandaloneUI);
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    updateStandaloneUI();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    document.body.classList.add('is-standalone');
+    primaryInstallBtns.forEach((btn) => {
+      btn.hidden = true;
+    });
+    if (alreadyBanner) alreadyBanner.hidden = false;
+    if (alertsOpenInstallBtn) alertsOpenInstallBtn.hidden = true;
+    closePwaModal('installModal');
+    showPwaToast('✓ ¡App EZE-LAR instalada en tu pantalla de inicio!');
+  });
+
+  const handleInstallAction = async (preferredPlatform) => {
+    if (deferredPrompt && !isRunningStandalone()) {
+      try {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          primaryInstallBtns.forEach((btn) => {
+            btn.hidden = true;
+          });
+          showPwaToast('✓ Instalando App EZE-LAR...');
+          return;
+        }
+      } catch {
+        deferredPrompt = null;
+      }
+    }
+
+    const targetTab =
+      preferredPlatform || (isAndroidDevice() && !isIOSDevice() ? 'android' : 'ios');
+    selectPlatformTab(targetTab);
+    openPwaModal('installModal');
+  };
+
+  primaryInstallBtns.forEach((btn) => {
+    btn.addEventListener('click', () => handleInstallAction());
+  });
+
+  if (footerInstallBtn) {
+    footerInstallBtn.addEventListener('click', () => handleInstallAction());
+  }
+
+  if (alertsOpenInstallBtn) {
+    alertsOpenInstallBtn.addEventListener('click', () => {
+      closePwaModal('alertsModal');
+      handleInstallAction('ios');
+    });
+  }
+
+  if (footerShareBtn) {
+    footerShareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Agencia Oficial EZE-LAR',
+        text: 'Mirá los resultados de hoy y jugá por WhatsApp en Agencia Oficial EZE-LAR (Ituzaingó).',
+        url: window.location.href,
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showPwaToast('✓ Enlace copiado para compartir');
+      } catch {
+        window.prompt('Copiá este enlace para compartir:', window.location.href);
+      }
+    });
+  }
+}
+
+function initAlertsModal() {
+  const STORAGE_KEY = 'ezelar_alerts_prefs_v1';
+  const VALID_LOTERIAS = [
+    'ciudad',
+    'provincia',
+    'santafe',
+    'cordoba',
+    'entrerios',
+    'montevideo',
+  ];
+  const VALID_TURNOS = ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'];
+
+  const createDefaultPrefs = () => ({
+    pozosEspeciales: false,
+    quini6: false,
+    lotoPlus: false,
+    quiniela: {
+      loterias: [],
+      turnos: [],
+    },
+    updatedAt: null,
+  });
+
+  const normalizePrefs = (raw) => {
+    const base = createDefaultPrefs();
+    if (!raw || typeof raw !== 'object') return base;
+    base.pozosEspeciales = Boolean(raw.pozosEspeciales);
+    base.quini6 = Boolean(raw.quini6);
+    base.lotoPlus = Boolean(raw.lotoPlus);
+    if (raw.quiniela && typeof raw.quiniela === 'object') {
+      base.quiniela.loterias = Array.isArray(raw.quiniela.loterias)
+        ? Array.from(new Set(raw.quiniela.loterias.filter((l) => VALID_LOTERIAS.includes(l))))
+        : [];
+      base.quiniela.turnos = Array.isArray(raw.quiniela.turnos)
+        ? Array.from(new Set(raw.quiniela.turnos.filter((t) => VALID_TURNOS.includes(t))))
+        : [];
+    }
+    base.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
+    return base;
+  };
+
+  const loadPrefs = () => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return createDefaultPrefs();
+      return normalizePrefs(JSON.parse(saved));
+    } catch {
+      return createDefaultPrefs();
+    }
+  };
+
+  const clonePrefs = (p) => ({
+    pozosEspeciales: p.pozosEspeciales,
+    quini6: p.quini6,
+    lotoPlus: p.lotoPlus,
+    quiniela: {
+      loterias: [...p.quiniela.loterias],
+      turnos: [...p.quiniela.turnos],
+    },
+    updatedAt: p.updatedAt,
+  });
+
+  const buildOneSignalTags = (p) => {
+    const tags = {
+      alert_pozos: p.pozosEspeciales ? '1' : '0',
+      alert_quini6: p.quini6 ? '1' : '0',
+      alert_lotoplus: p.lotoPlus ? '1' : '0',
+      alert_quiniela:
+        p.quiniela.loterias.length > 0 && p.quiniela.turnos.length > 0 ? '1' : '0',
+    };
+    VALID_LOTERIAS.forEach((lot) => {
+      tags[`q_lot_${lot}`] = p.quiniela.loterias.includes(lot) ? '1' : '0';
+    });
+    VALID_TURNOS.forEach((tur) => {
+      tags[`q_tur_${tur}`] = p.quiniela.turnos.includes(tur) ? '1' : '0';
+    });
+    return tags;
+  };
+
+  let currentPrefs = loadPrefs();
+  const listeners = new Set();
+  let syncAdapter = null;
+
+  const toggleInputs = document.querySelectorAll('[data-alert-toggle]');
+  const loteriaChips = document.querySelectorAll('[data-quiniela-loteria]');
+  const turnoChips = document.querySelectorAll('[data-quiniela-turno]');
+  const summaryEl = document.getElementById('alertsSummary');
+  const feedbackEl = document.getElementById('alertsFeedback');
+  const hintEl = document.getElementById('alertsQuinielaHint');
+  const saveBtn = document.getElementById('saveAlertsBtn');
+  const headerAlertsBtn = document.getElementById('openAlertsHeaderBtn');
+
+  const countActiveAlerts = (p) => {
+    let count = 0;
+    if (p.pozosEspeciales) count += 1;
+    if (p.quini6) count += 1;
+    if (p.lotoPlus) count += 1;
+    if (p.quiniela.loterias.length > 0 && p.quiniela.turnos.length > 0) count += 1;
+    return count;
+  };
+
+  const renderAlertsUI = () => {
+    toggleInputs.forEach((input) => {
+      const key = input.getAttribute('data-alert-toggle');
+      const checked = Boolean(currentPrefs[key]);
+      input.checked = checked;
+      const card = input.closest('.alert-switch-card');
+      if (card) card.classList.toggle('is-checked', checked);
+    });
+
+    loteriaChips.forEach((chip) => {
+      const val = chip.getAttribute('data-quiniela-loteria');
+      const selected = currentPrefs.quiniela.loterias.includes(val);
+      chip.classList.toggle('is-selected', selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    });
+
+    turnoChips.forEach((chip) => {
+      const val = chip.getAttribute('data-quiniela-turno');
+      const selected = currentPrefs.quiniela.turnos.includes(val);
+      chip.classList.toggle('is-selected', selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    });
+
+    if (hintEl) {
+      const hasLot = currentPrefs.quiniela.loterias.length > 0;
+      const hasTur = currentPrefs.quiniela.turnos.length > 0;
+      if (hasLot && !hasTur) {
+        hintEl.textContent = '👆 Elegí también al menos un turno (por ejemplo, Matutina o Nocturna).';
+        hintEl.hidden = false;
+      } else if (!hasLot && hasTur) {
+        hintEl.textContent = '👆 Elegí también al menos una lotería (por ejemplo, Provincia o Ciudad).';
+        hintEl.hidden = false;
+      } else {
+        hintEl.hidden = true;
+      }
+    }
+
+    const totalActive = countActiveAlerts(currentPrefs);
+    if (summaryEl) {
+      if (totalActive === 0) {
+        summaryEl.textContent = 'Todavía no elegiste avisos';
+      } else if (totalActive === 1) {
+        summaryEl.textContent = 'Tenés 1 tipo de aviso elegido';
+      } else {
+        summaryEl.textContent = `Tenés ${totalActive} tipos de avisos elegidos`;
+      }
+    }
+
+    if (headerAlertsBtn) {
+      headerAlertsBtn.classList.toggle('has-alerts', totalActive > 0);
+    }
+  };
+
+  const persistAndNotify = (notifyExternal = false) => {
+    currentPrefs.updatedAt = new Date().toISOString();
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(currentPrefs));
+    } catch {
+      // Si el navegador bloquea localStorage (modo privado estricto), sigue funcionando en memoria.
+    }
+
+    renderAlertsUI();
+
+    const snapshot = clonePrefs(currentPrefs);
+    const tags = buildOneSignalTags(snapshot);
+
+    if (notifyExternal) {
+      listeners.forEach((cb) => {
+        try {
+          cb(snapshot, tags);
+        } catch {
+          // Ignorar errores en listeners externos.
+        }
+      });
+
+      if (typeof syncAdapter === 'function') {
+        try {
+          syncAdapter(snapshot, tags);
+        } catch {
+          // Ignorar errores del adaptador externo.
+        }
+      }
+
+      window.dispatchEvent(
+        new CustomEvent('ezelar:alerts-updated', {
+          detail: { preferences: snapshot, tags },
+        })
+      );
+    }
+
+    return snapshot;
+  };
+
+  toggleInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      const key = input.getAttribute('data-alert-toggle');
+      currentPrefs[key] = input.checked;
+      if (feedbackEl) feedbackEl.hidden = true;
+      persistAndNotify(false);
+    });
+  });
+
+  loteriaChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-quiniela-loteria');
+      const idx = currentPrefs.quiniela.loterias.indexOf(val);
+      if (idx >= 0) {
+        currentPrefs.quiniela.loterias.splice(idx, 1);
+      } else {
+        currentPrefs.quiniela.loterias.push(val);
+      }
+      if (feedbackEl) feedbackEl.hidden = true;
+      persistAndNotify(false);
+    });
+  });
+
+  turnoChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-quiniela-turno');
+      const idx = currentPrefs.quiniela.turnos.indexOf(val);
+      if (idx >= 0) {
+        currentPrefs.quiniela.turnos.splice(idx, 1);
+      } else {
+        currentPrefs.quiniela.turnos.push(val);
+      }
+      if (feedbackEl) feedbackEl.hidden = true;
+      persistAndNotify(false);
+    });
+  });
+
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      persistAndNotify(true);
+      if (feedbackEl) {
+        feedbackEl.textContent = '✓ ¡Guardado!';
+        feedbackEl.hidden = false;
+      }
+      setTimeout(() => {
+        closePwaModal('alertsModal');
+        showPwaToast('✓ ¡Listo! Guardamos tus preferencias de alertas.');
+      }, 650);
+    });
+  }
+
+  document.querySelectorAll('[data-open-alerts]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (feedbackEl) feedbackEl.hidden = true;
+      renderAlertsUI();
+      openPwaModal('alertsModal');
+    });
+  });
+
+  renderAlertsUI();
+
+  // API limpia lista para conectar OneSignal en la siguiente etapa
+  window.EZELAR_ALERTS = {
+    storageKey: STORAGE_KEY,
+    version: 1,
+    getPreferences() {
+      return clonePrefs(currentPrefs);
+    },
+    savePreferences(nextPrefs) {
+      currentPrefs = normalizePrefs(nextPrefs);
+      return persistAndNotify(true);
+    },
+    resetPreferences() {
+      currentPrefs = createDefaultPrefs();
+      return persistAndNotify(true);
+    },
+    getOneSignalTags() {
+      return buildOneSignalTags(currentPrefs);
+    },
+    onChange(callback) {
+      if (typeof callback !== 'function') return () => {};
+      listeners.add(callback);
+      return () => listeners.delete(callback);
+    },
+    setSyncAdapter(adapterFn) {
+      syncAdapter = typeof adapterFn === 'function' ? adapterFn : null;
+    },
+    openModal() {
+      if (feedbackEl) feedbackEl.hidden = true;
+      renderAlertsUI();
+      openPwaModal('alertsModal');
+    },
+    closeModal() {
+      closePwaModal('alertsModal');
+    },
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initQuickGameSelector();
   initOpenStatus();
@@ -347,4 +871,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initResultados();
   initNavidadCountdown();
   initFavoritos();
+  initModalDismissHandlers();
+  initServiceWorker();
+  initPwaInstall();
+  initAlertsModal();
 });
