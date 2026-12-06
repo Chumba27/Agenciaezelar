@@ -7,6 +7,7 @@ const POZOS_PATH = resolve(ROOT, 'pozos.json');
 const RESULTADOS_PATH = resolve(ROOT, 'resultados.json');
 const FERIADOS_PATH = resolve(ROOT, 'feriados.json');
 const HOROSCOPO_PATH = resolve(ROOT, 'horoscopo.json');
+const ESTADISTICAS_PATH = resolve(ROOT, 'estadisticas.json');
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
 
@@ -919,6 +920,81 @@ async function actualizarResultados() {
     console.log('resultados.json actualizado con datos nuevos:', data.actualizado, '| pizarra:', fechaPizarra);
   } else {
     console.log('resultados.json sin cambios nuevos en esta ejecución.');
+  }
+
+  await actualizarEstadisticasHistoricas(data, feriadosSet, fechaPizarra);
+}
+
+async function actualizarEstadisticasHistoricas(resultadosData, feriadosSet, fechaPizarra) {
+  const turnos = ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'];
+  const parseFechaMs = (str) => {
+    const [d, m, y] = String(str).split('/').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  };
+  const pizarraMs = parseFechaMs(fechaPizarra);
+
+  let stats = { desde: null, actualizado: '', jornadas: {} };
+  let existed = false;
+  try {
+    const raw = await readFile(ESTADISTICAS_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      stats = {
+        desde: parsed.desde || null,
+        actualizado: parsed.actualizado || '',
+        jornadas: parsed.jornadas && typeof parsed.jornadas === 'object' ? parsed.jornadas : {},
+      };
+      existed = true;
+    }
+  } catch {
+    // Si estadisticas.json no existe aún, se inicializa desde cero.
+  }
+
+  const jornadasAntes = JSON.stringify(stats.jornadas);
+  const desdeAntes = stats.desde;
+
+  // Fusiona idempotentemente cada jornada válida de resultadosData.historial (NUNCA borra fechas antiguas)
+  const historial = resultadosData?.historial && typeof resultadosData.historial === 'object'
+    ? resultadosData.historial
+    : {};
+
+  for (const [rawFecha, entry] of Object.entries(historial)) {
+    const fechaNorm = normalizarFechaStr(rawFecha);
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(fechaNorm)) continue;
+    if (esDiaSinQuiniela(fechaNorm, feriadosSet)) continue;
+    if (parseFechaMs(fechaNorm) > pizarraMs) continue;
+    if (!Array.isArray(entry?.filas)) continue;
+
+    for (const fila of entry.filas) {
+      if (!fila?.loteria) continue;
+      for (const t of turnos) {
+        const val = String(fila[t] || '').trim();
+        if (/^\d{4}$/.test(val)) {
+          if (!stats.jornadas[fechaNorm]) stats.jornadas[fechaNorm] = {};
+          if (!stats.jornadas[fechaNorm][fila.loteria]) stats.jornadas[fechaNorm][fila.loteria] = {};
+          stats.jornadas[fechaNorm][fila.loteria][t] = val;
+        }
+      }
+    }
+  }
+
+  // Reordena las jornadas cronológicamente sin eliminar ninguna fecha histórica
+  const sortedKeys = Object.keys(stats.jornadas).sort((a, b) => parseFechaMs(a) - parseFechaMs(b));
+  const orderedJornadas = {};
+  for (const k of sortedKeys) {
+    orderedJornadas[k] = stats.jornadas[k];
+  }
+  stats.jornadas = orderedJornadas;
+  stats.desde = sortedKeys[0] || stats.desde || null;
+
+  const jornadasDespues = JSON.stringify(stats.jornadas);
+  if (!existed || jornadasDespues !== jornadasAntes || stats.desde !== desdeAntes) {
+    const { fecha, hora } = fechaArgentina();
+    stats.actualizado = `${fecha} · ${hora} hs`;
+    await writeFile(ESTADISTICAS_PATH, JSON.stringify(stats, null, 2) + '\n', 'utf8');
+    console.log('estadisticas.json actualizado:', stats.actualizado, '| jornadas acumuladas:', sortedKeys.length);
+  } else {
+    console.log('estadisticas.json sin cambios nuevos en esta ejecución.');
   }
 }
 
