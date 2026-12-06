@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <script>
     (function () {
       try {
@@ -722,11 +722,12 @@
             <h2>Las Chances y Favoritos de Hoy</h2>
             <p>
               Todos los días a la mañana preparamos los números recomendados de
-              <strong>Agencia Oficial EZE-LAR</strong>: chances invertidas, el salvador, el numerazo
-              y los consejitos de la suerte.
+              <strong>Agencia Oficial EZE-LAR</strong>: 3 chances invertidas, los elegidos de la
+              casa, el rescate, la fija y los consejos de la suerte.
             </p>
             <p class="favoritos-tip">
-              Tocá la imagen para ampliarla y ver los recomendados del día bien grandes.
+              🎯 Tocá cualquier número sobre la placa para cargarlo en la calculadora y mandarlo
+              por WhatsApp, o tocá «Ampliar» para verla en pantalla completa.
             </p>
             <div class="favoritos-actions">
               <button
@@ -740,20 +741,35 @@
           </div>
 
           <div class="favoritos-poster">
-            <button
-              type="button"
-              class="favoritos-zoom-btn"
-              id="favoritosZoomBtn"
-              aria-label="Ampliar placa de Favoritos de Hoy"
+            <div
+              class="favoritos-zoom-btn favoritos-interactive"
+              id="favoritosPosterWrap"
             >
-              <img
-                id="favoritosImg"
-                src="assets/favoritos-hoy.jpg"
-                alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
-                loading="lazy"
-              />
-              <span class="zoom-badge">🔍 Tocar para ampliar</span>
-            </button>
+              <div class="favoritos-bar">
+                <span class="favoritos-bar__hint">🎯 Tocá un número para calcularlo</span>
+                <button
+                  type="button"
+                  class="zoom-badge"
+                  id="favoritosZoomBtn"
+                  aria-label="Ampliar placa de Favoritos de Hoy"
+                >
+                  🔍 Ampliar
+                </button>
+              </div>
+              <div class="favoritos-stage">
+                <img
+                  id="favoritosImg"
+                  src="assets/favoritos-hoy.jpg"
+                  alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
+                  loading="lazy"
+                />
+                <div
+                  class="favoritos-hotspots"
+                  id="favoritosHotspots"
+                  aria-label="Seleccioná un número favorito para cargarlo en la calculadora"
+                ></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1265,11 +1281,18 @@
     <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar imagen">
       ✕ Cerrar
     </button>
-    <img
-      id="lightboxImg"
-      src="assets/favoritos-hoy.jpg"
-      alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
-    />
+    <div class="lightbox__stage" id="lightboxStage">
+      <img
+        id="lightboxImg"
+        src="assets/favoritos-hoy.jpg"
+        alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
+      />
+      <div
+        class="favoritos-hotspots"
+        id="lightboxHotspots"
+        aria-label="Seleccioná un número favorito para cargarlo en la calculadora"
+      ></div>
+    </div>
   </div>
 
   <!-- Modal Instalar App (iPhone/Safari y guía manual) -->
@@ -1550,7 +1573,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=17"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->
