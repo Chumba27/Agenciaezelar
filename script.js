@@ -274,6 +274,85 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
 
+const FERIADOS_SIN_QUINIELA_DEFAULT = [
+  '08/12/2026',
+  '25/12/2026',
+  '01/01/2027',
+  '24/03/2027',
+  '02/04/2027',
+  '01/05/2027',
+  '25/05/2027',
+  '09/07/2027',
+  '08/12/2027',
+  '25/12/2027',
+];
+
+const FERIADOS_MOTIVOS_DEFAULT = {
+  '08/12/2026': 'Día de la Inmaculada Concepción',
+  '25/12/2026': 'Navidad',
+  '01/01/2027': 'Año Nuevo',
+  '24/03/2027': 'Día Nacional de la Memoria',
+  '02/04/2027': 'Día del Veterano y de los Caídos en Malvinas',
+  '01/05/2027': 'Día del Trabajador',
+  '25/05/2027': 'Día de la Revolución de Mayo',
+  '09/07/2027': 'Día de la Independencia',
+  '08/12/2027': 'Día de la Inmaculada Concepción',
+  '25/12/2027': 'Navidad',
+};
+
+let feriadosSinQuinielaSet = new Set(FERIADOS_SIN_QUINIELA_DEFAULT);
+let feriadosMotivosMap = { ...FERIADOS_MOTIVOS_DEFAULT };
+
+function normalizarFechaStr(fechaStr) {
+  const m = String(fechaStr || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return String(fechaStr || '').trim();
+  return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3]}`;
+}
+
+function esDomingoAR(fechaStr) {
+  const m = normalizarFechaStr(fechaStr).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return false;
+  const dt = new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00-03:00`);
+  return !Number.isNaN(dt.getTime()) && dt.getUTCDay() === 0;
+}
+
+function esDiaSinQuiniela(fechaStr) {
+  const norm = normalizarFechaStr(fechaStr);
+  if (!norm) return false;
+  return esDomingoAR(norm) || feriadosSinQuinielaSet.has(norm);
+}
+
+async function cargarFeriadosConfig() {
+  try {
+    const res = await fetch(`feriados.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const cfg = await res.json();
+    if (Array.isArray(cfg?.feriadosSinQuiniela)) {
+      feriadosSinQuinielaSet = new Set(cfg.feriadosSinQuiniela.map(normalizarFechaStr));
+    }
+    if (cfg?.motivos && typeof cfg.motivos === 'object') {
+      feriadosMotivosMap = {};
+      Object.entries(cfg.motivos).forEach(([k, v]) => {
+        feriadosMotivosMap[normalizarFechaStr(k)] = String(v);
+      });
+    }
+  } catch {
+    // Mantiene la lista por defecto si no hay conexión o se abre local.
+  }
+}
+
+function getSimulatedFechaParam() {
+  try {
+    const val = new URLSearchParams(window.location.search).get('simularFecha');
+    if (val && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(val.trim())) {
+      return normalizarFechaStr(val.trim());
+    }
+  } catch {
+    // Ignorar
+  }
+  return null;
+}
+
 function getArgentinaNowParts() {
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -288,6 +367,8 @@ function getArgentinaNowParts() {
 }
 
 function getFechaPizarraAR() {
+  const sim = getSimulatedFechaParam();
+  if (sim) return sim;
   const shifted = new Date(Date.now() - CORTE_DIA_HORA * 60 * 60 * 1000);
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Argentina/Buenos_Aires',
@@ -354,8 +435,33 @@ async function initResultados() {
   const fechaSelect = document.getElementById('fechaSelect');
   const controlInput = document.getElementById('controlNumeroInput');
   const controlClear = document.getElementById('controlLimpiarBtn');
+  const sinSorteosNotice = document.getElementById('sinSorteosNotice');
   let latestHistorialMap = {};
+  let latestBaseFilas = null;
+  let latestFechaPizarra = null;
+  let latestSinQuinielaHoy = false;
   let selectedFechaByUser = null;
+
+  const getMensajeSinSorteos = (fechaStr) => {
+    if (esDomingoAR(fechaStr)) {
+      return '📅 Hoy es domingo y no hay sorteos de Quiniela. Podés consultar jornadas anteriores desde el selector de fecha.';
+    }
+    const motivo = feriadosMotivosMap[normalizarFechaStr(fechaStr)];
+    if (motivo) {
+      return `📅 Hoy es feriado (${motivo}) y no hay sorteos de Quiniela. Podés consultar jornadas anteriores desde el selector de fecha.`;
+    }
+    return '📅 Hoy es feriado y no hay sorteos de Quiniela. Podés consultar jornadas anteriores desde el selector de fecha.';
+  };
+
+  const updateSinSorteosNotice = (visible) => {
+    if (!sinSorteosNotice) return;
+    if (visible && latestFechaPizarra) {
+      sinSorteosNotice.textContent = getMensajeSinSorteos(latestFechaPizarra);
+      sinSorteosNotice.hidden = false;
+    } else {
+      sinSorteosNotice.hidden = true;
+    }
+  };
 
   if (controlInput) {
     controlInput.addEventListener('input', applyControlNumeroFilter);
@@ -379,15 +485,22 @@ async function initResultados() {
   if (fechaSelect) {
     fechaSelect.addEventListener('change', () => {
       selectedFechaByUser = fechaSelect.value;
-      const sel = latestHistorialMap[fechaSelect.value];
+      if (!selectedFechaByUser && latestSinQuinielaHoy) {
+        renderQuinielaTabla(latestFechaPizarra, createEmptyQuinielaFilas(latestBaseFilas), {});
+        updateSinSorteosNotice(true);
+        return;
+      }
+      const sel = latestHistorialMap[selectedFechaByUser];
       if (sel) {
-        renderQuinielaTabla(fechaSelect.value, sel.filas, sel.extractos);
+        updateSinSorteosNotice(false);
+        renderQuinielaTabla(selectedFechaByUser, sel.filas, sel.extractos);
       }
     });
   }
 
   const loadResultados = async () => {
     try {
+      await cargarFeriadosConfig();
       const res = await fetch(`resultados.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
@@ -422,12 +535,19 @@ async function initResultados() {
       const historialMap = {};
       if (data.historial && typeof data.historial === 'object') {
         Object.keys(data.historial).forEach((f) => {
-          historialMap[f] = data.historial[f];
+          const norm = normalizarFechaStr(f);
+          if (!esDiaSinQuiniela(norm)) {
+            historialMap[norm] = data.historial[f];
+          }
         });
       }
       if (data.quinielaTabla?.fecha && Array.isArray(data.quinielaTabla.filas)) {
-        if (!historialMap[data.quinielaTabla.fecha] || hasAnyQuinielaResult(data.quinielaTabla.filas)) {
-          historialMap[data.quinielaTabla.fecha] = {
+        const tablaFechaNorm = normalizarFechaStr(data.quinielaTabla.fecha);
+        if (
+          !esDiaSinQuiniela(tablaFechaNorm) &&
+          (!historialMap[tablaFechaNorm] || hasAnyQuinielaResult(data.quinielaTabla.filas))
+        ) {
+          historialMap[tablaFechaNorm] = {
             filas: data.quinielaTabla.filas,
             extractos: data.quinielaTabla.extractos || {},
           };
@@ -436,16 +556,54 @@ async function initResultados() {
 
       const fechaPizarra = getFechaPizarraAR();
       const pizarraTs = parseFechaAR(fechaPizarra);
+      const isSimulated = Boolean(getSimulatedFechaParam());
       const { horaNum, minNum } = getArgentinaNowParts();
+      const sinQuinielaHoy = esDiaSinQuiniela(fechaPizarra);
       const antesDePrevia =
-        horaNum >= CORTE_DIA_HORA && (horaNum < 10 || (horaNum === 10 && minNum < 15));
+        !isSimulated &&
+        horaNum >= CORTE_DIA_HORA &&
+        (horaNum < 10 || (horaNum === 10 && minNum < 15));
 
-      // Antes de las 07:00 hs oculta cualquier fecha futura (del día siguiente que aún no abrió pizarra)
+      // Oculta cualquier fecha futura (del día siguiente que aún no abrió pizarra) y cualquier domingo/feriado
       Object.keys(historialMap).forEach((f) => {
-        if (parseFechaAR(f) > pizarraTs) {
+        if (parseFechaAR(f) > pizarraTs || esDiaSinQuiniela(f)) {
           delete historialMap[f];
         }
       });
+
+      latestBaseFilas = data.quinielaTabla?.filas || null;
+      latestFechaPizarra = fechaPizarra;
+      latestSinQuinielaHoy = sinQuinielaHoy;
+
+      if (sinQuinielaHoy) {
+        // Domingo o feriado sin Quiniela: no se lista hoy en el selector; por defecto placa limpia + aviso
+        delete historialMap[fechaPizarra];
+        latestHistorialMap = historialMap;
+
+        const fechas = Object.keys(historialMap).sort((a, b) => parseFechaAR(b) - parseFechaAR(a));
+        const hasValidSelection = Boolean(selectedFechaByUser && historialMap[selectedFechaByUser]);
+
+        if (fechaSelect) {
+          const placeholderOpt =
+            '<option value="">📅 Sin sorteos hoy — Ver días anteriores</option>';
+          const histOpts = fechas.map((f) => `<option value="${f}">📅 ${f}</option>`).join('');
+          fechaSelect.innerHTML = placeholderOpt + histOpts;
+          fechaSelect.value = hasValidSelection ? selectedFechaByUser : '';
+        }
+
+        if (hasValidSelection) {
+          const sel = historialMap[selectedFechaByUser];
+          updateSinSorteosNotice(false);
+          renderQuinielaTabla(selectedFechaByUser, sel.filas, sel.extractos);
+        } else {
+          updateSinSorteosNotice(true);
+          renderQuinielaTabla(fechaPizarra, createEmptyQuinielaFilas(latestBaseFilas), {});
+        }
+        return;
+      }
+
+      // Día con sorteos de Quiniela (lunes a sábado no feriado)
+      updateSinSorteosNotice(false);
 
       // Busca la jornada anterior más reciente para detectar si la fuente duplicó resultados viejos
       const prevKey = Object.keys(historialMap)
@@ -462,7 +620,7 @@ async function initResultados() {
 
       if (!historialMap[fechaPizarra] || antesDePrevia || esDuplicado) {
         historialMap[fechaPizarra] = {
-          filas: createEmptyQuinielaFilas(data.quinielaTabla?.filas),
+          filas: createEmptyQuinielaFilas(latestBaseFilas),
           extractos: {},
         };
       }

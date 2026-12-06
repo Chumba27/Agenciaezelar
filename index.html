@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script>
     (function () {
       try {
@@ -272,7 +272,7 @@
               <h3>Resultados de la Quiniela</h3>
               <div class="fecha-picker-row">
                 <select id="fechaSelect" class="fecha-select" aria-label="Seleccionar fecha de sorteo">
-                  <option value="04/12/2026">📅 Hoy (04/12/2026)</option>
+                  <option value="">📅 Cargando fechas...</option>
                 </select>
               </div>
             </div>
@@ -287,6 +287,8 @@
               </a>
             </div>
           </div>
+
+          <div class="sin-sorteos-notice" id="sinSorteosNotice" role="status" hidden></div>
 
           <div class="control-jugada">
             <label for="controlNumeroInput">🔍 Controlá tu número (1 a 4 cifras):</label>
@@ -1613,7 +1615,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

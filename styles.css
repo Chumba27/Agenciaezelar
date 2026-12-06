@@ -1483,6 +1483,23 @@ a {
   box-shadow: 0 0 0 2px rgba(255, 205, 0, 0.35);
 }
 
+.sin-sorteos-notice {
+  margin: 0 0 0.85rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 150, 0.05);
+  border: 1.5px solid rgba(0, 0, 150, 0.2);
+  border-left: 4px solid var(--azul-loteria);
+  color: var(--azul-oscuro);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sin-sorteos-notice[hidden] {
+  display: none;
+}
+
 .table-click-hint {
   margin: 0 0 0.65rem;
   font-size: 0.84rem;
@@ -2323,6 +2340,10 @@ a {
   }
 
   .control-jugada input {
+    text-align: center;
+  }
+
+  .sin-sorteos-notice {
     text-align: center;
   }
 

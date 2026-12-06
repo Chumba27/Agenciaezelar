@@ -1,0 +1,27 @@
+{
+  "nota": "Fechas (DD/MM/YYYY) de feriados sin sorteos de Quiniela en Argentina. Los domingos se excluyen automáticamente. Podés agregar o quitar fechas libremente.",
+  "feriadosSinQuiniela": [
+    "08/12/2026",
+    "25/12/2026",
+    "01/01/2027",
+    "24/03/2027",
+    "02/04/2027",
+    "01/05/2027",
+    "25/05/2027",
+    "09/07/2027",
+    "08/12/2027",
+    "25/12/2027"
+  ],
+  "motivos": {
+    "08/12/2026": "Día de la Inmaculada Concepción",
+    "25/12/2026": "Navidad",
+    "01/01/2027": "Año Nuevo",
+    "24/03/2027": "Día Nacional de la Memoria",
+    "02/04/2027": "Día del Veterano y de los Caídos en Malvinas",
+    "01/05/2027": "Día del Trabajador",
+    "25/05/2027": "Día de la Revolución de Mayo",
+    "09/07/2027": "Día de la Independencia",
+    "08/12/2027": "Día de la Inmaculada Concepción",
+    "25/12/2027": "Navidad"
+  }
+}
