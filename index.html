@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <script>
     (function () {
       try {
@@ -947,19 +947,75 @@
                     🔍 Ampliar
                   </button>
                 </div>
-                <div class="horoscopo-board">
-                  <div class="horoscopo-board__head">
-                    <span class="horoscopo-board__eyebrow">✨ Agencia Oficial EZE-LAR · Leg. 743653</span>
-                    <h3>HORÓSCOPO DE LA SUERTE</h3>
-                    <span class="horoscopo-board__date" id="horoscopoFecha">Actualizado · 06/12/2026</span>
+                <div class="horoscopo-stage" id="horoscopoStage">
+                  <div class="hp-header">
+                    <div class="hp-logo-circle hp-logo-circle--left">
+                      <img
+                        src="assets/logo.jpg"
+                        alt="Agencia Oficial EZE-LAR"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="hp-ribbon">
+                      <h3 class="hp-ribbon__title">HORÓSCOPO<br />DE LA SUERTE</h3>
+                    </div>
+                    <div class="hp-logo-circle hp-logo-circle--right">
+                      <img
+                        src="assets/logo-loteria-provincia.png"
+                        alt="Lotería de la Provincia"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
+                  <div class="hp-subribbon-wrap">
+                    <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
+                    <span class="hp-date" id="horoscopoFecha">Actualizado · 06/12/2026</span>
+                  </div>
+
                   <div
-                    class="horoscopo-grid"
+                    class="hp-grid"
                     id="horoscopoGrid"
                     aria-label="Números de la suerte por signo zodiacal"
                   ></div>
-                  <div class="horoscopo-board__foot">
-                    <span>🍀 Elegí tu signo y tocá cualquier número para calcular tu premio</span>
+
+                  <div class="hp-footer">
+                    <div class="hp-wa-row">
+                      <a
+                        href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hp-wa-link"
+                      >
+                        <span class="hp-wa-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+                        </span>
+                        1157044221
+                      </a>
+                      <span class="hp-wa-dot" aria-hidden="true">•</span>
+                      <a
+                        href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hp-wa-link"
+                      >
+                        <span class="hp-wa-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+                        </span>
+                        1139551160
+                      </a>
+                    </div>
+                    <div class="hp-luck-banner">
+                      <span class="hp-luck-flare hp-luck-flare--l" aria-hidden="true"></span>
+                      <span class="hp-luck-text">¡QUE LA SUERTE TE ACOMPAÑE!</span>
+                      <span class="hp-luck-flare hp-luck-flare--r" aria-hidden="true"></span>
+                    </div>
+                    <div class="hp-legal">
+                      <span class="hp-plus18" aria-hidden="true">+18</span>
+                      <div class="hp-legal__copy">
+                        <strong>SOLO PARA MAYORES DE 18 AÑOS • JUEGO RESPONSABLE</strong>
+                        <span>El juego compulsivo es perjudicial para la salud • Línea gratuita: 0800-444-4000</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1461,19 +1517,67 @@
       ✕ Cerrar
     </button>
     <div class="horoscopo-modal-card">
-      <div class="horoscopo-board horoscopo-board--modal">
-        <div class="horoscopo-board__head">
-          <span class="horoscopo-board__eyebrow">✨ Agencia Oficial EZE-LAR · Leg. 743653</span>
-          <h3 id="horoscopoModalTitle">HORÓSCOPO DE LA SUERTE</h3>
-          <span class="horoscopo-board__date" id="horoscopoModalFecha">Actualizado · 06/12/2026</span>
+      <div class="horoscopo-stage horoscopo-stage--modal">
+        <div class="hp-header">
+          <div class="hp-logo-circle hp-logo-circle--left">
+            <img src="assets/logo.jpg" alt="Agencia Oficial EZE-LAR" />
+          </div>
+          <div class="hp-ribbon">
+            <h3 class="hp-ribbon__title" id="horoscopoModalTitle">HORÓSCOPO<br />DE LA SUERTE</h3>
+          </div>
+          <div class="hp-logo-circle hp-logo-circle--right">
+            <img src="assets/logo-loteria-provincia.png" alt="Lotería de la Provincia" />
+          </div>
         </div>
+        <div class="hp-subribbon-wrap">
+          <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
+          <span class="hp-date" id="horoscopoModalFecha">Actualizado · 06/12/2026</span>
+        </div>
+
         <div
-          class="horoscopo-grid horoscopo-grid--modal"
+          class="hp-grid"
           id="horoscopoModalGrid"
           aria-label="Números de la suerte por signo zodiacal (vista ampliada)"
         ></div>
-        <div class="horoscopo-board__foot">
-          <span>🎯 Tocá cualquier número para cargarlo directo en la calculadora</span>
+
+        <div class="hp-footer">
+          <div class="hp-wa-row">
+            <a
+              href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hp-wa-link"
+            >
+              <span class="hp-wa-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+              </span>
+              1157044221
+            </a>
+            <span class="hp-wa-dot" aria-hidden="true">•</span>
+            <a
+              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hp-wa-link"
+            >
+              <span class="hp-wa-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+              </span>
+              1139551160
+            </a>
+          </div>
+          <div class="hp-luck-banner">
+            <span class="hp-luck-flare hp-luck-flare--l" aria-hidden="true"></span>
+            <span class="hp-luck-text">¡QUE LA SUERTE TE ACOMPAÑE!</span>
+            <span class="hp-luck-flare hp-luck-flare--r" aria-hidden="true"></span>
+          </div>
+          <div class="hp-legal">
+            <span class="hp-plus18" aria-hidden="true">+18</span>
+            <div class="hp-legal__copy">
+              <strong>SOLO PARA MAYORES DE 18 AÑOS • JUEGO RESPONSABLE</strong>
+              <span>El juego compulsivo es perjudicial para la salud • Línea gratuita: 0800-444-4000</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1757,7 +1861,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=23"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

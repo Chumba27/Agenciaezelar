@@ -1732,159 +1732,457 @@ a {
   transition: transform 0.18s ease;
 }
 
-/* Planilla editorial del Horóscopo de la Suerte */
+/* Planilla gemela del Horóscopo de la Suerte (misma proporción 768x1376 que favoritos-hoy.jpg) */
 .horoscopo-poster-card {
   display: flex;
   flex-direction: column;
 }
 
-.horoscopo-board {
-  background:
-    radial-gradient(circle at 88% 8%, rgba(80, 190, 0, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 12% 92%, rgba(255, 205, 0, 0.12) 0%, transparent 40%),
-    linear-gradient(180deg, #000096 0%, #06215C 58%, #04153d 100%);
-  color: var(--blanco);
-  padding: 1.15rem 1rem 1rem;
+.horoscopo-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 768 / 1376;
+  container-type: inline-size;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  justify-content: space-between;
+  color: var(--blanco);
+  background:
+    linear-gradient(128deg, rgba(0, 225, 255, 0.22) 0%, transparent 23%, transparent 77%, rgba(65, 225, 110, 0.2) 100%),
+    linear-gradient(52deg, rgba(0, 195, 255, 0.18) 0%, transparent 22%, transparent 78%, rgba(0, 225, 255, 0.2) 100%),
+    radial-gradient(ellipse at 12% 3%, rgba(0, 210, 255, 0.34) 0%, transparent 38%),
+    radial-gradient(ellipse at 88% 3%, rgba(65, 225, 110, 0.32) 0%, transparent 38%),
+    radial-gradient(ellipse at 14% 97%, rgba(0, 190, 255, 0.28) 0%, transparent 36%),
+    radial-gradient(ellipse at 86% 97%, rgba(65, 225, 110, 0.28) 0%, transparent 36%),
+    linear-gradient(180deg, #04184E 0%, #072B80 48%, #021038 100%);
 }
 
-.horoscopo-board__head {
+.horoscopo-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='150' viewBox='0 0 320 150'%3E%3Cg transform='rotate(-22 160 75)' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='13' letter-spacing='1.2'%3E%3Ctext x='8' y='64'%3EAGENCIA OFICIAL EZE-LAR%3C/text%3E%3Ctext x='42' y='88' font-size='11'%3EDESDE 1995 · JUNTO A VOS%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 46cqw auto;
+}
+
+.hp-header,
+.hp-subribbon-wrap,
+.hp-grid,
+.hp-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.hp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.3cqw 2.4cqw 0;
+}
+
+.hp-logo-circle {
+  width: 21cqw;
+  height: 21cqw;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+  box-shadow: 0 0.8cqw 2.2cqw rgba(0, 0, 0, 0.48);
+}
+
+.hp-logo-circle--left {
+  border: 0.55cqw solid rgba(255, 255, 255, 0.92);
+  background: #06215C;
+  box-shadow:
+    0 0 0 0.5cqw #04184E,
+    0 0.8cqw 2.2cqw rgba(0, 0, 0, 0.5);
+}
+
+.hp-logo-circle--left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-logo-circle--right {
+  background: transparent;
+}
+
+.hp-logo-circle--right img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hp-ribbon {
+  flex: 1;
+  margin: 0 -4.8cqw;
+  padding: 2.1cqw 5.8cqw 2.8cqw;
   text-align: center;
-  padding-bottom: 0.8rem;
-  border-bottom: 1.5px solid rgba(255, 205, 0, 0.32);
+  position: relative;
+  z-index: 2;
+  border-radius: 2.2cqw;
+  background: linear-gradient(180deg, #28b648 0%, #168c34 55%, #0b6e2a 100%);
+  border-top: 0.35cqw solid rgba(205, 255, 210, 0.78);
+  border-bottom: 0.35cqw solid rgba(6, 52, 20, 0.85);
+  box-shadow:
+    0 1.2cqw 2.6cqw rgba(0, 0, 0, 0.42),
+    inset 0 0.35cqw 0.7cqw rgba(255, 255, 255, 0.26);
+}
+
+.hp-ribbon::before,
+.hp-ribbon::after {
+  content: '';
+  position: absolute;
+  bottom: -1.6cqw;
+  width: 9cqw;
+  height: 4.5cqw;
+  background: linear-gradient(180deg, #138430 0%, #085720 100%);
+  z-index: -1;
+  border-bottom: 0.25cqw solid rgba(180, 255, 195, 0.45);
+}
+
+.hp-ribbon::before {
+  left: 0.8cqw;
+  transform: skewY(-12deg);
+  border-bottom-left-radius: 0.8cqw;
+}
+
+.hp-ribbon::after {
+  right: 0.8cqw;
+  transform: skewY(12deg);
+  border-bottom-right-radius: 0.8cqw;
+}
+
+.hp-ribbon__title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 5.55cqw;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-shadow: 0 0.45cqw 0.95cqw rgba(0, 28, 10, 0.62);
+}
+
+.hp-subribbon-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.28rem;
+  margin-top: -1.9cqw;
+  gap: 0.65cqw;
+  padding: 0 2.6cqw;
 }
 
-.horoscopo-board__eyebrow {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--amarillo);
-}
-
-.horoscopo-board__head h3 {
-  margin: 0;
-  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--blanco);
-}
-
-.horoscopo-board__date {
+.hp-subribbon {
   display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.84);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 0.18rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.65cqw 4.2cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #e5eefb 100%);
+  color: #06215C;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 3.1cqw;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 0.6cqw 1.5cqw rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
 }
 
-.horoscopo-grid {
+.hp-date {
+  font-size: 2.15cqw;
+  font-weight: 700;
+  color: rgba(220, 238, 255, 0.88);
+  letter-spacing: 0.02em;
+}
+
+/* Grilla 2x6 de signos con ilustración alusiva */
+.hp-grid {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.58rem;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 1.75cqw;
+  padding: 1.5cqw 2.5cqw 1.5cqw;
 }
 
-.horoscopo-sign {
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  padding: 0.62rem 0.65rem;
+.hp-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+  border: 0.34cqw solid rgba(130, 215, 255, 0.74);
+  background-color: #04184E;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.34),
+    0 0 1.2cqw rgba(110, 205, 255, 0.22);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    96deg,
+    rgba(3, 16, 54, 0.92) 0%,
+    rgba(4, 20, 66, 0.76) 48%,
+    rgba(4, 20, 66, 0.32) 78%,
+    rgba(4, 20, 66, 0.14) 100%
+  );
+}
+
+.hp-card:hover {
+  border-color: var(--amarillo);
+  box-shadow:
+    0 0.6cqw 1.8cqw rgba(0, 0, 0, 0.4),
+    0 0 1.8cqw rgba(255, 205, 0, 0.32);
+}
+
+.hp-card__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.45cqw 1.75cqw;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  justify-content: space-between;
+  gap: 0.9cqw;
 }
 
-.horoscopo-sign:hover {
-  border-color: rgba(255, 205, 0, 0.55);
-  background: rgba(255, 255, 255, 0.11);
-}
-
-.horoscopo-sign__head {
+.hp-sign-head {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 1.1cqw;
   min-width: 0;
 }
 
-.horoscopo-sign__symbol {
+.hp-sign-sym {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: rgba(255, 205, 0, 0.16);
-  border: 1px solid rgba(255, 205, 0, 0.45);
+  width: 4.9cqw;
+  height: 4.9cqw;
+  border-radius: 1.3cqw;
+  background: rgba(255, 205, 0, 0.18);
+  border: 0.25cqw solid rgba(255, 205, 0, 0.65);
   color: var(--amarillo);
-  font-size: 0.85rem;
+  font-size: 3cqw;
   line-height: 1;
   flex-shrink: 0;
+  text-shadow: 0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.5);
 }
 
-.horoscopo-sign__name {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--blanco);
+.hp-sign-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 3.35cqw;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffe266;
+  text-shadow: 0 0.3cqw 0.7cqw rgba(0, 0, 0, 0.85);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.horoscopo-sign__nums {
+.hp-nums {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: 1.05cqw;
 }
 
-.horoscopo-num-btn {
-  min-height: 36px;
-  padding: 0.3rem 0.25rem;
-  border-radius: 8px;
-  border: 1.5px solid rgba(255, 205, 0, 0.48);
-  background: rgba(6, 33, 92, 0.78);
-  color: var(--amarillo);
+.hp-num-btn {
+  padding: 1.15cqw 0.4cqw;
+  border-radius: 1.55cqw;
+  border: 0.3cqw solid rgba(155, 225, 255, 0.72);
+  background: rgba(4, 18, 62, 0.84);
+  color: var(--blanco);
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 0.94rem;
-  font-weight: 800;
+  font-size: 4.35cqw;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+  text-shadow: 0 0.25cqw 0.55cqw rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.35);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
 }
 
-.horoscopo-num-btn:hover,
-.horoscopo-num-btn:focus-visible {
+.hp-num-btn:hover,
+.hp-num-btn:focus-visible {
   background: var(--amarillo);
   border-color: var(--amarillo);
   color: var(--azul-oscuro);
-  box-shadow: 0 0 0 2px rgba(255, 205, 0, 0.35);
-  transform: translateY(-1px);
+  text-shadow: none;
+  transform: translateY(-0.25cqw);
   outline: none;
 }
 
-.horoscopo-num-btn:active {
+.hp-num-btn:active {
   background: var(--verde-loteria);
   border-color: var(--verde-loteria);
   color: #0b2400;
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
-.horoscopo-board__foot {
-  padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  text-align: center;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #d9f99d;
+/* Pie de página idéntico a favoritos-hoy.jpg */
+.hp-footer {
+  padding: 0.4cqw 2.5cqw 2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35cqw;
+}
+
+.hp-wa-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  flex-wrap: nowrap;
+}
+
+.hp-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.05cqw;
+  color: var(--blanco);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 3.7cqw;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+  text-shadow: 0 0.3cqw 0.7cqw rgba(0, 0, 0, 0.6);
+  transition: color 0.14s ease;
+}
+
+.hp-wa-link:hover {
+  color: var(--amarillo);
+}
+
+.hp-wa-icon {
+  width: 4.5cqw;
+  height: 4.5cqw;
+  border-radius: 50%;
+  background: #25D366;
+  color: var(--blanco);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.35);
+}
+
+.hp-wa-icon svg {
+  width: 3cqw;
+  height: 3cqw;
+  display: block;
+}
+
+.hp-wa-dot {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 3.4cqw;
+  font-weight: 800;
+}
+
+.hp-luck-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  padding: 1.45cqw 2cqw;
+  border-radius: 1.65cqw;
+  background: linear-gradient(180deg, rgba(6, 33, 92, 0.94) 0%, rgba(2, 14, 46, 0.96) 100%);
+  border: 0.32cqw solid rgba(130, 215, 255, 0.78);
+  box-shadow:
+    0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.4),
+    0 0 1.4cqw rgba(100, 200, 255, 0.22);
+}
+
+.hp-luck-text {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 3.95cqw;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  color: var(--blanco);
+  white-space: nowrap;
+  text-shadow: 0 0.3cqw 0.7cqw rgba(0, 0, 0, 0.65);
+}
+
+.hp-luck-flare {
+  flex: 1;
+  height: 0.65cqw;
+  border-radius: 999px;
+}
+
+.hp-luck-flare--l {
+  background: linear-gradient(90deg, transparent 0%, #f5c94c 65%, #fff5c0 100%);
+}
+
+.hp-luck-flare--r {
+  background: linear-gradient(270deg, transparent 0%, #f5c94c 65%, #fff5c0 100%);
+}
+
+.hp-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+}
+
+.hp-plus18 {
+  width: 6.3cqw;
+  height: 6.3cqw;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 0.55cqw solid #d92626;
+  color: #06215C;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 2.65cqw;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  line-height: 1;
+  box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.4);
+}
+
+.hp-legal__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18cqw;
+  text-align: left;
+  min-width: 0;
+}
+
+.hp-legal__copy strong {
+  font-size: 2.38cqw;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  color: var(--blanco);
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.hp-legal__copy span {
+  font-size: 1.92cqw;
+  font-weight: 600;
+  color: rgba(226, 238, 255, 0.88);
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .lightbox--horoscopo {
@@ -1893,21 +2191,11 @@ a {
 }
 
 .horoscopo-modal-card {
-  width: min(94vw, 680px);
-  max-height: 90vh;
-  overflow-y: auto;
-  border-radius: 18px;
-  border: 3px solid var(--amarillo);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
-}
-
-.horoscopo-board--modal {
-  padding: 1.35rem 1.25rem 1.2rem;
-}
-
-.horoscopo-grid--modal .horoscopo-num-btn {
-  min-height: 42px;
-  font-size: 1.02rem;
+  width: min(92vw, calc(88vh * 768 / 1376), 540px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid rgba(130, 215, 255, 0.82);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
 
 .favoritos-zoom-btn:hover {
@@ -3248,36 +3536,6 @@ a {
   .draw-countdown-bar__text {
     font-size: clamp(0.68rem, 3.05vw, 0.79rem);
     letter-spacing: -0.012em;
-  }
-}
-
-@media (max-width: 440px) {
-  .horoscopo-board {
-    padding: 0.95rem 0.75rem 0.85rem;
-  }
-
-  .horoscopo-grid {
-    grid-template-columns: 1fr;
-    gap: 0.45rem;
-  }
-
-  .horoscopo-sign {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem;
-    padding: 0.52rem 0.65rem;
-  }
-
-  .horoscopo-sign__nums {
-    flex-shrink: 0;
-    gap: 0.3rem;
-  }
-
-  .horoscopo-num-btn {
-    min-width: 44px;
-    min-height: 38px;
-    padding: 0.28rem 0.38rem;
   }
 }
 

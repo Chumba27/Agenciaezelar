@@ -2218,37 +2218,43 @@ function initHoroscopo() {
     syncBodyScrollLock();
   };
 
+  const getZodiacSlug = (signo) =>
+    normalizeSearchText(signo).replace(/[^a-z0-9]/g, '');
+
   const renderGrid = (container, signos) => {
     if (!container || !Array.isArray(signos)) return;
     container.innerHTML = signos
-      .map(
-        (item) => `
-          <div class="horoscopo-sign">
-            <div class="horoscopo-sign__head">
-              <span class="horoscopo-sign__symbol" aria-hidden="true">${item.simbolo || '✨'}</span>
-              <span class="horoscopo-sign__name">${item.signo}</span>
-            </div>
-            <div class="horoscopo-sign__nums">
-              ${(item.numeros || [])
-                .map(
-                  (num) => `
-                    <button
-                      type="button"
-                      class="horoscopo-num-btn"
-                      data-horoscopo-num="${num}"
-                      data-horoscopo-signo="${item.signo}"
-                      title="Calcular el ${num} (${item.signo})"
-                      aria-label="Calcular el ${num} de ${item.signo}"
-                    >
-                      ${num}
-                    </button>
-                  `
-                )
-                .join('')}
+      .map((item) => {
+        const slug = getZodiacSlug(item.signo);
+        return `
+          <div class="hp-card" style="background-image: url('assets/zodiaco/${slug}.jpg');">
+            <div class="hp-card__content">
+              <div class="hp-sign-head">
+                <span class="hp-sign-sym" aria-hidden="true">${item.simbolo || '✨'}</span>
+                <span class="hp-sign-name">${item.signo}</span>
+              </div>
+              <div class="hp-nums">
+                ${(item.numeros || [])
+                  .map(
+                    (num) => `
+                      <button
+                        type="button"
+                        class="hp-num-btn"
+                        data-horoscopo-num="${num}"
+                        data-horoscopo-signo="${item.signo}"
+                        title="Calcular el ${num} (${item.signo})"
+                        aria-label="Calcular el ${num} de ${item.signo}"
+                      >
+                        ${num}
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>
             </div>
           </div>
-        `
-      )
+        `;
+      })
       .join('');
 
     container.querySelectorAll('[data-horoscopo-num]').forEach((btn) => {

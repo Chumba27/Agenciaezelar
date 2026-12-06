@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v22';
+const CACHE_NAME = 'ezelar-pwa-v23';
 
 const PRECACHE_URLS = [
   './',
@@ -15,6 +15,7 @@ const PRECACHE_URLS = [
   './assets/icon-maskable-512.png',
   './assets/splash-ezelar.png',
   './assets/logo.jpg',
+  './assets/logo-loteria-provincia.png',
 ];
 
 const NETWORK_FIRST_FILES = [
