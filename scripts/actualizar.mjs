@@ -5,6 +5,7 @@ const ROOT = process.cwd();
 const POZOS_PATH = resolve(ROOT, 'pozos.json');
 const RESULTADOS_PATH = resolve(ROOT, 'resultados.json');
 const FERIADOS_PATH = resolve(ROOT, 'feriados.json');
+const HOROSCOPO_PATH = resolve(ROOT, 'horoscopo.json');
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
 
@@ -920,5 +921,78 @@ async function actualizarResultados() {
   }
 }
 
+async function actualizarHoroscopo() {
+  const FUENTE_URL = 'https://www.lachance.com.ar/Horoscopo.aspx';
+  const SIGNOS_ORDEN = [
+    { idx: '01', signo: 'Aries', simbolo: '♈' },
+    { idx: '02', signo: 'Tauro', simbolo: '♉' },
+    { idx: '03', signo: 'Géminis', simbolo: '♊' },
+    { idx: '04', signo: 'Cáncer', simbolo: '♋' },
+    { idx: '05', signo: 'Leo', simbolo: '♌' },
+    { idx: '06', signo: 'Virgo', simbolo: '♍' },
+    { idx: '07', signo: 'Libra', simbolo: '♎' },
+    { idx: '08', signo: 'Escorpio', simbolo: '♏' },
+    { idx: '09', signo: 'Sagitario', simbolo: '♐' },
+    { idx: '10', signo: 'Capricornio', simbolo: '♑' },
+    { idx: '11', signo: 'Acuario', simbolo: '♒' },
+    { idx: '12', signo: 'Piscis', simbolo: '♓' },
+  ];
+
+  const html = await fetchHtml(FUENTE_URL);
+  if (!html) {
+    console.log('No se pudo consultar Horóscopo en La Chance; se conserva horoscopo.json actual.');
+    return;
+  }
+
+  const nuevosSignos = [];
+  for (const s of SIGNOS_ORDEN) {
+    const numeros = [];
+    for (let slot = 1; slot <= 3; slot += 1) {
+      const id = `ContentPlaceHolder1_L${s.idx}${slot}`;
+      const re = new RegExp(`id=["']${id}["'][^>]*>\\s*([^<]+?)\\s*<`, 'i');
+      const m = html.match(re);
+      const val = m ? m[1].trim() : '';
+      if (!/^\d{2}$/.test(val)) {
+        console.log(`Horóscopo incompleto o inválido en ${id}; se conserva horoscopo.json actual.`);
+        return;
+      }
+      numeros.push(val);
+    }
+    nuevosSignos.push({
+      signo: s.signo,
+      simbolo: s.simbolo,
+      numeros,
+    });
+  }
+
+  if (nuevosSignos.length !== 12) {
+    return;
+  }
+
+  let prevSignosJson = null;
+  try {
+    const prevRaw = await readFile(HOROSCOPO_PATH, 'utf8');
+    const prevData = JSON.parse(prevRaw);
+    prevSignosJson = JSON.stringify(prevData?.signos || null);
+  } catch {
+    // Si horoscopo.json aún no existe, se crea con los datos nuevos.
+  }
+
+  if (prevSignosJson === JSON.stringify(nuevosSignos)) {
+    console.log('horoscopo.json sin cambios nuevos en esta ejecución.');
+    return;
+  }
+
+  const { fecha, hora } = fechaArgentina();
+  const payload = {
+    actualizado: `${fecha} · ${hora} hs`,
+    fuente: FUENTE_URL,
+    signos: nuevosSignos,
+  };
+  await writeFile(HOROSCOPO_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  console.log('horoscopo.json actualizado con datos nuevos:', payload.actualizado);
+}
+
 await actualizarPozos();
 await actualizarResultados();
+await actualizarHoroscopo();
