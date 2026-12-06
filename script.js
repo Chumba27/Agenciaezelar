@@ -528,7 +528,51 @@ function initNavidadCountdown() {
   el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
 }
 
-// Placa de Favoritos servida directo desde el repositorio (sin exponer Google Drive)
+// Placa de Favoritos interactiva servida directo desde el repositorio (sin exponer Google Drive)
+const FAVORITOS_HOTSPOT_SLOTS = [
+  // Fila 1: 3 Chances Invertidas
+  { group: 'chances_invertidas', index: 0, seccion: '3 Chances Invertidas', left: 3.0, top: 18.5, width: 30.6, height: 10.1 },
+  { group: 'chances_invertidas', index: 1, seccion: '3 Chances Invertidas', left: 34.8, top: 18.5, width: 30.4, height: 10.1 },
+  { group: 'chances_invertidas', index: 2, seccion: '3 Chances Invertidas', left: 66.4, top: 18.5, width: 30.4, height: 10.1 },
+  // Fila 2: Los Elegidos de la Casa
+  { group: 'elegidos', index: 0, seccion: 'Los Elegidos de la Casa', left: 3.0, top: 33.1, width: 30.6, height: 10.1 },
+  { group: 'elegidos', index: 1, seccion: 'Los Elegidos de la Casa', left: 34.8, top: 33.1, width: 30.4, height: 10.1 },
+  { group: 'elegidos', index: 2, seccion: 'Los Elegidos de la Casa', left: 66.4, top: 33.1, width: 30.4, height: 10.1 },
+  // Fila 3: El Rescate y La Fija
+  { group: 'rescate', index: -1, seccion: 'El Rescate', left: 3.0, top: 47.6, width: 46.4, height: 10.1 },
+  { group: 'fija', index: -1, seccion: 'La Fija', left: 50.5, top: 47.6, width: 46.3, height: 10.1 },
+  // Fila 4: Consejos de la Suerte
+  { group: 'consejos', index: 0, seccion: 'Consejos de la Suerte', left: 3.0, top: 62.9, width: 30.6, height: 10.1 },
+  { group: 'consejos', index: 1, seccion: 'Consejos de la Suerte', left: 34.8, top: 62.9, width: 30.4, height: 10.1 },
+  { group: 'consejos', index: 2, seccion: 'Consejos de la Suerte', left: 66.4, top: 62.9, width: 30.4, height: 10.1 },
+  // Fila 5: Consejo Extra (Unidad + 3 números)
+  { group: 'unidad', index: -1, seccion: 'Unidad · Consejo Extra', left: 3.0, top: 77.7, width: 22.8, height: 8.6 },
+  { group: 'extra', index: 0, seccion: 'Consejo Extra', left: 26.8, top: 77.7, width: 22.6, height: 8.6 },
+  { group: 'extra', index: 1, seccion: 'Consejo Extra', left: 50.5, top: 77.7, width: 22.6, height: 8.6 },
+  { group: 'extra', index: 2, seccion: 'Consejo Extra', left: 74.0, top: 77.7, width: 22.8, height: 8.6 },
+];
+
+function extractFavoritoItem(data, slot) {
+  if (!data) return null;
+  if (slot.group === 'unidad') {
+    const num = typeof data.unidad === 'object' ? data.unidad?.numero : data.unidad;
+    return num !== undefined && num !== null ? { numero: String(num), significado: 'UNIDAD' } : null;
+  }
+  if (slot.index === -1) {
+    const entry = data[slot.group];
+    if (!entry) return null;
+    return typeof entry === 'object'
+      ? { numero: String(entry.numero || ''), significado: String(entry.significado || '') }
+      : { numero: String(entry), significado: '' };
+  }
+  const arr = data[slot.group];
+  if (!Array.isArray(arr) || !arr[slot.index]) return null;
+  const entry = arr[slot.index];
+  return typeof entry === 'object'
+    ? { numero: String(entry.numero || ''), significado: String(entry.significado || '') }
+    : { numero: String(entry), significado: '' };
+}
+
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
   const openBtn = document.getElementById('favoritosOpenBtn');
@@ -536,6 +580,8 @@ function initFavoritos() {
   const closeBtn = document.getElementById('lightboxClose');
   const mainImg = document.getElementById('favoritosImg');
   const modalImg = document.getElementById('lightboxImg');
+  const mainHotspots = document.getElementById('favoritosHotspots');
+  const modalHotspots = document.getElementById('lightboxHotspots');
 
   if (mainImg && modalImg) {
     const freshSrc = `assets/favoritos-hoy.jpg?v=${Date.now()}`;
@@ -543,20 +589,70 @@ function initFavoritos() {
     modalImg.src = freshSrc;
   }
 
-  if (!btn || !lightbox || !closeBtn) return;
+  const close = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  const renderHotspots = (container, data) => {
+    if (!container || !data) return;
+    container.innerHTML = '';
+    FAVORITOS_HOTSPOT_SLOTS.forEach((slot) => {
+      const item = extractFavoritoItem(data, slot);
+      if (!item || !item.numero) return;
+
+      const labelParts = [item.numero];
+      if (item.significado && item.significado !== 'UNIDAD') labelParts.push(item.significado);
+      const metaLabel = item.significado && item.significado !== 'UNIDAD'
+        ? `${item.significado} · ${slot.seccion}`
+        : slot.seccion;
+
+      const spot = document.createElement('button');
+      spot.type = 'button';
+      spot.className = 'fav-hotspot';
+      spot.style.left = `${slot.left}%`;
+      spot.style.top = `${slot.top}%`;
+      spot.style.width = `${slot.width}%`;
+      spot.style.height = `${slot.height}%`;
+      spot.setAttribute('aria-label', `Cargar el ${labelParts.join(' — ')} (${slot.seccion}) en la calculadora`);
+      spot.title = `Tocá para calcular el ${item.numero} (${metaLabel})`;
+
+      const tip = document.createElement('span');
+      tip.className = 'fav-hotspot__tip';
+      tip.textContent = `Calcular ${item.numero} →`;
+      spot.appendChild(tip);
+
+      spot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        close();
+        if (typeof window.__ezelarLoadCalculo === 'function') {
+          window.__ezelarLoadCalculo(item.numero, metaLabel);
+        }
+      });
+
+      container.appendChild(spot);
+    });
+  };
+
+  fetch(`favoritos.json?v=${Date.now()}`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      renderHotspots(mainHotspots, data);
+      renderHotspots(modalHotspots, data);
+    })
+    .catch(() => {});
+
+  if (!lightbox || !closeBtn) return;
 
   const openLightbox = () => {
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   };
 
-  btn.addEventListener('click', openLightbox);
+  if (btn) btn.addEventListener('click', openLightbox);
   if (openBtn) openBtn.addEventListener('click', openLightbox);
-
-  const close = () => {
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  };
 
   closeBtn.addEventListener('click', close);
   lightbox.addEventListener('click', (e) => {
@@ -1258,6 +1354,30 @@ function initCalculadora() {
     }
   });
   updateCalc();
+
+  window.__ezelarLoadCalculo = (numero, metaLabel) => {
+    const clean = String(numero || '').replace(/\D/g, '').slice(0, 4);
+    if (!clean) return;
+    setMode('directa');
+    if (numInput) numInput.value = clean;
+    updateCalc();
+
+    const section = document.getElementById('calculadora');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const calcCard = section?.querySelector('.calc-card');
+    if (calcCard) {
+      calcCard.classList.remove('is-highlighted');
+      void calcCard.offsetWidth;
+      calcCard.classList.add('is-highlighted');
+      setTimeout(() => calcCard.classList.remove('is-highlighted'), 2000);
+    }
+    const toastTxt = metaLabel
+      ? `🎯 Número ${clean} (${metaLabel}) cargado en la calculadora`
+      : `🎯 Número ${clean} cargado en la calculadora`;
+    showPwaToast(toastTxt);
+  };
 }
 
 function initBackToTop() {
