@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
   <script>
     (function () {
       try {
@@ -949,10 +949,11 @@
                 </div>
                 <div class="horoscopo-stage" id="horoscopoStage">
                   <div class="hp-hero">
+                    <h3 class="sr-only">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
                     <svg
                       class="hp-hero__svg"
                       viewBox="0 0 768 232"
-                      preserveAspectRatio="none"
+                      preserveAspectRatio="xMidYMid meet"
                       aria-hidden="true"
                     >
                       <defs>
@@ -972,6 +973,12 @@
                         <filter id="hpRibbonShadow1" x="-10%" y="-12%" width="120%" height="135%">
                           <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
                         </filter>
+                        <filter id="hpTextShadow1" x="-10%" y="-20%" width="120%" height="160%">
+                          <feDropShadow dx="0" dy="3.5" stdDeviation="3.2" flood-color="#001a0a" flood-opacity="0.65" />
+                        </filter>
+                        <path id="hpArcTitle1_1" d="M 94,112 Q 384,78 674,112" />
+                        <path id="hpArcTitle2_1" d="M 94,161 Q 384,127 674,161" />
+                        <path id="hpArcSub_1" d="M 176,205 Q 384,180 592,205" />
                       </defs>
                       <!-- Colas laterales de la cinta verde -->
                       <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad1)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
@@ -996,12 +1003,22 @@
                         stroke-opacity="0.8"
                         stroke-width="3"
                       />
+                      <!-- Títulos curvos siguiendo la cinta verde -->
+                      <text class="hp-svg-title hp-svg-title--l1" filter="url(#hpTextShadow1)">
+                        <textPath href="#hpArcTitle1_1" startOffset="50%" text-anchor="middle">HORÓSCOPO</textPath>
+                      </text>
+                      <text class="hp-svg-title hp-svg-title--l2" filter="url(#hpTextShadow1)">
+                        <textPath href="#hpArcTitle2_1" startOffset="50%" text-anchor="middle">DE LA SUERTE</textPath>
+                      </text>
                       <!-- Subcinta blanca curva -->
                       <path
                         d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
                         fill="url(#hpWhiteGrad1)"
                         filter="url(#hpRibbonShadow1)"
                       />
+                      <text class="hp-svg-sub">
+                        <textPath href="#hpArcSub_1" startOffset="50%" text-anchor="middle">★ 12 SIGNOS DEL ZODÍACO ★</textPath>
+                      </text>
                     </svg>
 
                     <div class="hp-logo-circle hp-logo-circle--left">
@@ -1011,7 +1028,6 @@
                         loading="lazy"
                       />
                     </div>
-                    <h3 class="hp-ribbon__title">HORÓSCOPO<br />DE LA SUERTE</h3>
                     <div class="hp-logo-circle hp-logo-circle--right">
                       <img
                         src="assets/logo-loteria-provincia.png"
@@ -1019,7 +1035,6 @@
                         loading="lazy"
                       />
                     </div>
-                    <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
                   </div>
 
                   <div
@@ -1569,10 +1584,11 @@
     <div class="horoscopo-modal-card">
       <div class="horoscopo-stage horoscopo-stage--modal">
         <div class="hp-hero">
+          <h3 class="sr-only" id="horoscopoModalTitle">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
           <svg
             class="hp-hero__svg"
             viewBox="0 0 768 232"
-            preserveAspectRatio="none"
+            preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
             <defs>
@@ -1592,6 +1608,12 @@
               <filter id="hpRibbonShadow2" x="-10%" y="-12%" width="120%" height="135%">
                 <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
               </filter>
+              <filter id="hpTextShadow2" x="-10%" y="-20%" width="120%" height="160%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="3.2" flood-color="#001a0a" flood-opacity="0.65" />
+              </filter>
+              <path id="hpArcTitle1_2" d="M 94,112 Q 384,78 674,112" />
+              <path id="hpArcTitle2_2" d="M 94,161 Q 384,127 674,161" />
+              <path id="hpArcSub_2" d="M 176,205 Q 384,180 592,205" />
             </defs>
             <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
             <path d="M 694,158 L 588,144 L 580,210 L 686,224 L 662,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
@@ -1614,21 +1636,28 @@
               stroke-opacity="0.8"
               stroke-width="3"
             />
+            <text class="hp-svg-title hp-svg-title--l1" filter="url(#hpTextShadow2)">
+              <textPath href="#hpArcTitle1_2" startOffset="50%" text-anchor="middle">HORÓSCOPO</textPath>
+            </text>
+            <text class="hp-svg-title hp-svg-title--l2" filter="url(#hpTextShadow2)">
+              <textPath href="#hpArcTitle2_2" startOffset="50%" text-anchor="middle">DE LA SUERTE</textPath>
+            </text>
             <path
               d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
               fill="url(#hpWhiteGrad2)"
               filter="url(#hpRibbonShadow2)"
             />
+            <text class="hp-svg-sub">
+              <textPath href="#hpArcSub_2" startOffset="50%" text-anchor="middle">★ 12 SIGNOS DEL ZODÍACO ★</textPath>
+            </text>
           </svg>
 
           <div class="hp-logo-circle hp-logo-circle--left">
             <img src="assets/logo-ezelar-circular.png" alt="Agencia Oficial EZE-LAR" />
           </div>
-          <h3 class="hp-ribbon__title" id="horoscopoModalTitle">HORÓSCOPO<br />DE LA SUERTE</h3>
           <div class="hp-logo-circle hp-logo-circle--right">
             <img src="assets/logo-loteria-provincia.png" alt="Lotería de la Provincia" />
           </div>
-          <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
         </div>
 
         <div

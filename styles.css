@@ -1786,7 +1786,7 @@ a {
 .hp-hero {
   position: relative;
   width: 100%;
-  height: 30.2cqw;
+  aspect-ratio: 768 / 232;
   flex-shrink: 0;
 }
 
@@ -1798,6 +1798,29 @@ a {
   display: block;
   pointer-events: none;
   z-index: 1;
+}
+
+.hp-svg-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  fill: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.hp-svg-title--l1 {
+  font-size: 48px;
+}
+
+.hp-svg-title--l2 {
+  font-size: 44px;
+}
+
+.hp-svg-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22.5px;
+  font-weight: 900;
+  fill: #06215C;
+  letter-spacing: 0.4px;
 }
 
 .hp-logo-circle {
@@ -1824,40 +1847,6 @@ a {
   height: 100%;
   object-fit: contain;
   display: block;
-}
-
-.hp-ribbon__title {
-  position: absolute;
-  left: 22cqw;
-  right: 22cqw;
-  top: 5.5cqw;
-  z-index: 3;
-  margin: 0;
-  text-align: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 6cqw;
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--blanco);
-  text-shadow: 0 0.5cqw 1.1cqw rgba(0, 26, 10, 0.62);
-}
-
-.hp-subribbon {
-  position: absolute;
-  left: 50%;
-  top: 21.85cqw;
-  transform: translateX(-50%);
-  z-index: 5;
-  color: #06215C;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 2.95cqw;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  line-height: 1;
 }
 
 /* Grilla 2x6 de signos con ilustración alusiva */
