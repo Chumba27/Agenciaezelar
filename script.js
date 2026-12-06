@@ -319,7 +319,8 @@ function evaluarYRenderizarAciertos() {
       if (!existingBadge) {
         const badge = document.createElement('span');
         badge.className = 'fav-hotspot__hit-badge';
-        badge.textContent = '🏆 ACIERTO';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = '✓';
         spot.appendChild(badge);
       }
     } else {
