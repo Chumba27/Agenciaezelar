@@ -159,6 +159,7 @@ async function actualizarPozos() {
   const raw = await readFile(POZOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha } = fechaArgentina();
+  const pozosAntes = JSON.stringify(data.pozos);
   let updated = false;
 
   // 1. Quini 6 (QuinielasYa)
@@ -216,12 +217,12 @@ async function actualizarPozos() {
     }
   }
 
-  if (updated) {
+  if (updated && JSON.stringify(data.pozos) !== pozosAntes) {
     data.actualizado = fecha;
     await writeFile(POZOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
     console.log('pozos.json actualizado:', data.actualizado);
   } else {
-    console.log('pozos.json sin cambios automáticos en esta ejecución.');
+    console.log('pozos.json sin cambios nuevos en esta ejecución.');
   }
 }
 
@@ -414,6 +415,12 @@ async function actualizarResultados() {
   const raw = await readFile(RESULTADOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha, hora, horaNum, minNum, fechaPizarra } = fechaArgentina();
+  const snapshotAntes = JSON.stringify({
+    quinielaTabla: data.quinielaTabla,
+    historial: data.historial,
+    quini6: data.quini6,
+    lotoplus: data.lotoplus,
+  });
   let updated = false;
 
   if (!data.historial) data.historial = {};
@@ -782,13 +789,20 @@ async function actualizarResultados() {
     }
   }
 
-  if (updated) {
+  const snapshotDespues = JSON.stringify({
+    quinielaTabla: data.quinielaTabla,
+    historial: data.historial,
+    quini6: data.quini6,
+    lotoplus: data.lotoplus,
+  });
+
+  if (updated && snapshotDespues !== snapshotAntes) {
     data.actualizado = `${fecha} · ${hora} hs`;
     data.quinielaTabla.fecha = fechaPizarra;
     await writeFile(RESULTADOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
-    console.log('resultados.json actualizado:', data.actualizado, '| pizarra:', fechaPizarra);
+    console.log('resultados.json actualizado con datos nuevos:', data.actualizado, '| pizarra:', fechaPizarra);
   } else {
-    console.log('resultados.json sin cambios automáticos en esta ejecución.');
+    console.log('resultados.json sin cambios nuevos en esta ejecución.');
   }
 }
 
