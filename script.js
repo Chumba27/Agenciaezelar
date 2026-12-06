@@ -237,15 +237,10 @@ function applyControlNumeroFilter() {
 }
 
 function renderQuinielaTabla(fechaStr, filas, extractos) {
-  const fechaEl = document.getElementById('quinielaTablaFecha');
   const tbody = document.getElementById('quinielaTablaBody');
   const panel = document.getElementById('extractoPanel');
   if (panel) panel.hidden = true;
   currentExtractos = extractos || {};
-
-  if (fechaEl && fechaStr) {
-    fechaEl.textContent = fechaStr;
-  }
 
   if (tbody && Array.isArray(filas) && filas.length > 0) {
     tbody.innerHTML = filas
@@ -533,10 +528,7 @@ function initNavidadCountdown() {
   el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
 }
 
-// Si conectás un Google Apps Script que devuelva { url: "..." } de tu carpeta de Drive, pegalo acá:
-const FAVORITOS_API_URL =
-  'https://script.google.com/macros/s/AKfycbxNaT-w_nnm3eOw6Jre8aiTpGcNooxMeR2x1Y4gOwphLUlwLhY6zCztqC2qqBmU85E4/exec';
-
+// Placa de Favoritos servida directo desde el repositorio (sin exponer Google Drive)
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
   const openBtn = document.getElementById('favoritosOpenBtn');
@@ -545,16 +537,10 @@ function initFavoritos() {
   const mainImg = document.getElementById('favoritosImg');
   const modalImg = document.getElementById('lightboxImg');
 
-  if (FAVORITOS_API_URL && mainImg && modalImg) {
-    fetch(FAVORITOS_API_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.url) {
-          mainImg.src = d.url;
-          modalImg.src = d.url;
-        }
-      })
-      .catch(() => {});
+  if (mainImg && modalImg) {
+    const freshSrc = `assets/favoritos-hoy.jpg?v=${Date.now()}`;
+    mainImg.src = freshSrc;
+    modalImg.src = freshSrc;
   }
 
   if (!btn || !lightbox || !closeBtn) return;
@@ -1228,7 +1214,15 @@ function initCalculadora() {
       if (redoNum2 && redoNum2.value !== n2) redoNum2.value = n2;
 
       const a1 = Number(redoAlc1?.value) || 1;
-      const a2 = Number(redoAlc2?.value) || 10;
+      if (redoAlc2) {
+        Array.from(redoAlc2.options).forEach((opt) => {
+          opt.disabled = Number(opt.value) < a1;
+        });
+        if (Number(redoAlc2.value) < a1) {
+          redoAlc2.value = String(a1);
+        }
+      }
+      const a2 = Math.max(a1, Number(redoAlc2?.value) || 10);
       const mult = (70 / a1) * (70 / a2);
       const premio = monto * mult;
 
