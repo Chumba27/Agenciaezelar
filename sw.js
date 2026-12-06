@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v16';
+const CACHE_NAME = 'ezelar-pwa-v17';
 
 const PRECACHE_URLS = [
   './',
@@ -22,6 +22,7 @@ const NETWORK_FIRST_FILES = [
   '/script.js',
   '/pozos.json',
   '/resultados.json',
+  '/favoritos.json',
   '/manifest.webmanifest',
   '/assets/favoritos-hoy.jpg',
 ];
