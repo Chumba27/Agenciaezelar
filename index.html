@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
   <script>
     (function () {
       try {
@@ -948,17 +948,70 @@
                   </button>
                 </div>
                 <div class="horoscopo-stage" id="horoscopoStage">
-                  <div class="hp-header">
+                  <div class="hp-hero">
+                    <svg
+                      class="hp-hero__svg"
+                      viewBox="0 0 768 232"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient id="hpTailGrad1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#19963a" />
+                          <stop offset="100%" stop-color="#07501c" />
+                        </linearGradient>
+                        <linearGradient id="hpGreenGrad1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#2ac04b" />
+                          <stop offset="56%" stop-color="#168d35" />
+                          <stop offset="100%" stop-color="#0a6625" />
+                        </linearGradient>
+                        <linearGradient id="hpWhiteGrad1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#ffffff" />
+                          <stop offset="100%" stop-color="#e5effb" />
+                        </linearGradient>
+                        <filter id="hpRibbonShadow1" x="-10%" y="-12%" width="120%" height="135%">
+                          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
+                        </filter>
+                      </defs>
+                      <!-- Colas laterales de la cinta verde -->
+                      <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad1)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
+                      <path d="M 694,158 L 588,144 L 580,210 L 686,224 L 662,190 Z" fill="url(#hpTailGrad1)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
+                      <!-- Cinta verde curva principal -->
+                      <path
+                        d="M 94,52 Q 384,18 674,52 L 656,192 Q 384,158 112,192 Z"
+                        fill="url(#hpGreenGrad1)"
+                        filter="url(#hpRibbonShadow1)"
+                      />
+                      <path
+                        d="M 96,54 Q 384,21 672,54"
+                        fill="none"
+                        stroke="#a6f7b5"
+                        stroke-opacity="0.72"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M 114,190 Q 384,157 654,190"
+                        fill="none"
+                        stroke="#053d15"
+                        stroke-opacity="0.8"
+                        stroke-width="3"
+                      />
+                      <!-- Subcinta blanca curva -->
+                      <path
+                        d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
+                        fill="url(#hpWhiteGrad1)"
+                        filter="url(#hpRibbonShadow1)"
+                      />
+                    </svg>
+
                     <div class="hp-logo-circle hp-logo-circle--left">
                       <img
-                        src="assets/logo.jpg"
+                        src="assets/logo-ezelar-circular.png"
                         alt="Agencia Oficial EZE-LAR"
                         loading="lazy"
                       />
                     </div>
-                    <div class="hp-ribbon">
-                      <h3 class="hp-ribbon__title">HORÓSCOPO<br />DE LA SUERTE</h3>
-                    </div>
+                    <h3 class="hp-ribbon__title">HORÓSCOPO<br />DE LA SUERTE</h3>
                     <div class="hp-logo-circle hp-logo-circle--right">
                       <img
                         src="assets/logo-loteria-provincia.png"
@@ -966,10 +1019,7 @@
                         loading="lazy"
                       />
                     </div>
-                  </div>
-                  <div class="hp-subribbon-wrap">
                     <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
-                    <span class="hp-date" id="horoscopoFecha">Actualizado · 06/12/2026</span>
                   </div>
 
                   <div
@@ -1518,20 +1568,67 @@
     </button>
     <div class="horoscopo-modal-card">
       <div class="horoscopo-stage horoscopo-stage--modal">
-        <div class="hp-header">
+        <div class="hp-hero">
+          <svg
+            class="hp-hero__svg"
+            viewBox="0 0 768 232"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="hpTailGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#19963a" />
+                <stop offset="100%" stop-color="#07501c" />
+              </linearGradient>
+              <linearGradient id="hpGreenGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2ac04b" />
+                <stop offset="56%" stop-color="#168d35" />
+                <stop offset="100%" stop-color="#0a6625" />
+              </linearGradient>
+              <linearGradient id="hpWhiteGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e5effb" />
+              </linearGradient>
+              <filter id="hpRibbonShadow2" x="-10%" y="-12%" width="120%" height="135%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
+              </filter>
+            </defs>
+            <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
+            <path d="M 694,158 L 588,144 L 580,210 L 686,224 L 662,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
+            <path
+              d="M 94,52 Q 384,18 674,52 L 656,192 Q 384,158 112,192 Z"
+              fill="url(#hpGreenGrad2)"
+              filter="url(#hpRibbonShadow2)"
+            />
+            <path
+              d="M 96,54 Q 384,21 672,54"
+              fill="none"
+              stroke="#a6f7b5"
+              stroke-opacity="0.72"
+              stroke-width="3"
+            />
+            <path
+              d="M 114,190 Q 384,157 654,190"
+              fill="none"
+              stroke="#053d15"
+              stroke-opacity="0.8"
+              stroke-width="3"
+            />
+            <path
+              d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
+              fill="url(#hpWhiteGrad2)"
+              filter="url(#hpRibbonShadow2)"
+            />
+          </svg>
+
           <div class="hp-logo-circle hp-logo-circle--left">
-            <img src="assets/logo.jpg" alt="Agencia Oficial EZE-LAR" />
+            <img src="assets/logo-ezelar-circular.png" alt="Agencia Oficial EZE-LAR" />
           </div>
-          <div class="hp-ribbon">
-            <h3 class="hp-ribbon__title" id="horoscopoModalTitle">HORÓSCOPO<br />DE LA SUERTE</h3>
-          </div>
+          <h3 class="hp-ribbon__title" id="horoscopoModalTitle">HORÓSCOPO<br />DE LA SUERTE</h3>
           <div class="hp-logo-circle hp-logo-circle--right">
             <img src="assets/logo-loteria-provincia.png" alt="Lotería de la Provincia" />
           </div>
-        </div>
-        <div class="hp-subribbon-wrap">
           <span class="hp-subribbon">★ 12 SIGNOS DEL ZODÍACO ★</span>
-          <span class="hp-date" id="horoscopoModalFecha">Actualizado · 06/12/2026</span>
         </div>
 
         <div
@@ -1861,7 +1958,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

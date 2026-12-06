@@ -2177,8 +2177,8 @@ function initGeneradorAzar() {
 }
 
 const HOROSCOPO_DEFAULT = {
-  actualizado: '06/12/2026',
-  fuente: 'https://www.lachance.com.ar/Horoscopo.aspx',
+  semanaLunes: '30/11/2026',
+  fuente: 'Generación semanal automática EZE-LAR',
   signos: [
     { signo: 'Aries', simbolo: '♈', numeros: ['94', '00', '82'] },
     { signo: 'Tauro', simbolo: '♉', numeros: ['33', '72', '42'] },
@@ -2198,8 +2198,6 @@ const HOROSCOPO_DEFAULT = {
 function initHoroscopo() {
   const gridEl = document.getElementById('horoscopoGrid');
   const modalGridEl = document.getElementById('horoscopoModalGrid');
-  const fechaEl = document.getElementById('horoscopoFecha');
-  const modalFechaEl = document.getElementById('horoscopoModalFecha');
   const zoomBtn = document.getElementById('horoscopoZoomBtn');
   const lightbox = document.getElementById('horoscopoLightbox');
   const closeBtn = document.getElementById('horoscopoLightboxClose');
@@ -2274,10 +2272,6 @@ function initHoroscopo() {
 
   const applyData = (data) => {
     const signos = Array.isArray(data?.signos) && data.signos.length === 12 ? data.signos : HOROSCOPO_DEFAULT.signos;
-    const rawDate = typeof data?.actualizado === 'string' && data.actualizado.trim() ? data.actualizado.trim() : HOROSCOPO_DEFAULT.actualizado;
-    const dateLabel = `Actualizado · ${rawDate}`;
-    if (fechaEl) fechaEl.textContent = dateLabel;
-    if (modalFechaEl) modalFechaEl.textContent = dateLabel;
     renderGrid(gridEl, signos);
     renderGrid(modalGridEl, signos);
   };
