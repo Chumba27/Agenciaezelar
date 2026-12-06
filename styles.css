@@ -1111,12 +1111,39 @@ a {
 .calc-redo-info strong {
   display: block;
   color: var(--azul-loteria);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.45rem;
 }
 
 .calc-redo-info p {
   margin: 0;
   color: var(--gris-texto);
+}
+
+.calc-ref-table--redo {
+  font-size: 0.84rem;
+  background: var(--blanco);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calc-ref-table--redo th {
+  padding: 0.48rem 0.4rem;
+  font-size: 0.76rem;
+}
+
+.calc-ref-table--redo td {
+  padding: 0.45rem 0.4rem;
+}
+
+.calc-ref-table--redo td:nth-child(3) {
+  text-align: left;
+  color: var(--azul-loteria);
+  border-left: 1px solid var(--gris-borde);
+}
+
+.calc-ref-table--redo th:nth-child(3) {
+  text-align: left;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 /* Favoritos y Chances */

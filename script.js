@@ -1267,16 +1267,60 @@ function initCalculadora() {
   if (!tabDirecta || !tabRedoblona || !premioTotalEl) return;
 
   let mode = 'directa';
-  const BASE_DIRECTA = { 1: 7, 2: 70, 3: 600, 4: 3500 };
-  const NOMBRE_CIFRAS = { 1: '1 cifra (Unidad)', 2: '2 cifras (Ambo)', 3: '3 cifras (Terno)', 4: '4 cifras (Cuaterno)' };
+  // Tabla oficial de pagos según Jugando Online (por cada $1 apostado)
+  const TABLA_DIRECTA = {
+    1: { 1: 7 },
+    2: { 1: 70, 5: 14, 10: 7, 20: 3.5 },
+    3: { 1: 600, 5: 120, 10: 60, 20: 30 },
+    4: { 1: 3500, 5: 700, 10: 350, 20: 175 },
+  };
+  const TABLA_REDOBLONA = {
+    '1-5': 1280,
+    '1-10': 640,
+    '1-20': 336.84,
+    '5-5': 256,
+    '5-10': 128,
+    '5-20': 64,
+    '10-10': 64,
+    '10-20': 32,
+    '20-20': 16,
+  };
+  const NOMBRE_CIFRAS = {
+    1: '1 cifra (Unidad)',
+    2: '2 cifras (Ambo)',
+    3: '3 cifras (Terno)',
+    4: '4 cifras (Cuaterno)',
+  };
   const UBIC_LABEL = { '1': 'a la cabeza', '5': 'a los 5', '10': 'a los 10', '20': 'a los 20' };
-
-  const formatMoney = (val) => {
-    const rounded = Math.round(val);
-    return `$${rounded.toLocaleString('es-AR')}`;
+  const REDO_LABEL = {
+    '1-5': 'Cabeza / 5',
+    '1-10': 'Cabeza / 10',
+    '1-20': 'Cabeza / 20',
+    '5-5': '5 c/ 5',
+    '5-10': '5 c/ 10',
+    '5-20': '5 c/ 20',
+    '10-10': '10 c/ 10',
+    '10-20': '10 c/ 20',
+    '20-20': '20 c/ 20',
   };
 
-  const formatMult = (m) => Number(m.toFixed(2)).toLocaleString('es-AR');
+  const formatMoney = (val) => {
+    const clean = Math.round((Number(val) + Number.EPSILON) * 100) / 100;
+    const hasCents = Math.abs(clean - Math.round(clean)) > 0.001;
+    return `$${clean.toLocaleString('es-AR', {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: hasCents ? 2 : 0,
+    })}`;
+  };
+
+  const formatMult = (m) => {
+    const clean = Math.round((Number(m) + Number.EPSILON) * 100) / 100;
+    const hasCents = Math.abs(clean - Math.round(clean)) > 0.001;
+    return clean.toLocaleString('es-AR', {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: hasCents ? 2 : 0,
+    });
+  };
 
   const updateCalc = () => {
     const monto = Math.max(0, Number(montoInput?.value) || 0);
@@ -1285,13 +1329,29 @@ function initCalculadora() {
       const cleanNum = (numInput?.value || '').replace(/\D/g, '').slice(0, 4);
       if (numInput && numInput.value !== cleanNum) numInput.value = cleanNum;
       const cifras = Math.min(4, Math.max(1, cleanNum.length || 2));
-      if (cifrasHint) {
-        cifrasHint.textContent = cleanNum.length
-          ? `Detectado: ${NOMBRE_CIFRAS[cifras]}`
-          : 'Ingresá 1 a 4 dígitos para calcular';
+
+      // En Quiniela oficial, 1 cifra solo se juega a la Cabeza (7x)
+      if (ubicSelect) {
+        Array.from(ubicSelect.options).forEach((opt) => {
+          opt.disabled = cifras === 1 && Number(opt.value) !== 1;
+        });
+        if (cifras === 1 && Number(ubicSelect.value) !== 1) {
+          ubicSelect.value = '1';
+        }
       }
-      const alcance = Number(ubicSelect?.value) || 1;
-      const mult = BASE_DIRECTA[cifras] / alcance;
+
+      if (cifrasHint) {
+        if (!cleanNum.length) {
+          cifrasHint.textContent = 'Ingresá 1 a 4 dígitos para calcular';
+        } else if (cifras === 1) {
+          cifrasHint.textContent = `Detectado: ${NOMBRE_CIFRAS[cifras]} · Solo a la cabeza`;
+        } else {
+          cifrasHint.textContent = `Detectado: ${NOMBRE_CIFRAS[cifras]}`;
+        }
+      }
+
+      const alcance = cifras === 1 ? 1 : Number(ubicSelect?.value) || 1;
+      const mult = TABLA_DIRECTA[cifras]?.[alcance] ?? 0;
       const premio = monto * mult;
 
       premioTotalEl.textContent = formatMoney(premio);
@@ -1300,7 +1360,7 @@ function initCalculadora() {
       }
       if (waBtn) {
         const numTxt = cleanNum || 'mi número';
-        const msg = `Hola EZE-LAR, quiero jugar al ${numTxt} ${UBIC_LABEL[String(alcance)]} por ${formatMoney(monto)}`;
+        const msg = `Hola EZE-LAR, quiero consultar por el ${numTxt} ${UBIC_LABEL[String(alcance)]} (${formatMoney(monto)})`;
         waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       }
     } else {
@@ -1310,24 +1370,26 @@ function initCalculadora() {
       if (redoNum2 && redoNum2.value !== n2) redoNum2.value = n2;
 
       const a1 = Number(redoAlc1?.value) || 1;
+      const minA2 = a1 === 1 ? 5 : a1;
       if (redoAlc2) {
         Array.from(redoAlc2.options).forEach((opt) => {
-          opt.disabled = Number(opt.value) < a1;
+          opt.disabled = Number(opt.value) < minA2;
         });
-        if (Number(redoAlc2.value) < a1) {
-          redoAlc2.value = String(a1);
+        if (Number(redoAlc2.value) < minA2) {
+          redoAlc2.value = String(minA2);
         }
       }
-      const a2 = Math.max(a1, Number(redoAlc2?.value) || 10);
-      const mult = (70 / a1) * (70 / a2);
+      const a2 = Math.max(minA2, Number(redoAlc2?.value) || 10);
+      const comboKey = `${a1}-${a2}`;
+      const mult = TABLA_REDOBLONA[comboKey] ?? 0;
       const premio = monto * mult;
 
       premioTotalEl.textContent = formatMoney(premio);
       if (premioDetalleEl) {
-        premioDetalleEl.textContent = `Redoblona (${UBIC_LABEL[String(a1)]} y ${UBIC_LABEL[String(a2)]}) · Paga ${formatMult(mult)}x`;
+        premioDetalleEl.textContent = `Redoblona ${REDO_LABEL[comboKey] || comboKey} · Paga ${formatMult(mult)}x`;
       }
       if (waBtn) {
-        const msg = `Hola EZE-LAR, quiero jugar una redoblona al ${n1 || 'XX'} (${UBIC_LABEL[String(a1)]}) y al ${n2 || 'YY'} (${UBIC_LABEL[String(a2)]}) por ${formatMoney(monto)}`;
+        const msg = `Hola EZE-LAR, quiero consultar una redoblona ${REDO_LABEL[comboKey] || comboKey} al ${n1 || 'XX'} y ${n2 || 'YY'} (${formatMoney(monto)})`;
         waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       }
     }
