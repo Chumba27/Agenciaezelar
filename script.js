@@ -150,12 +150,11 @@ function renderCell(val, loteria, turnoKey) {
   return `<button type="button" class="num-pill num-pill--btn" data-loteria="${loteria}" data-turno="${turnoKey}" data-key="${key}" title="Ver los 20 premios">${val}</button>`;
 }
 
-function openExtractoPanel(loteria, turnoKey, key, cabezaVal) {
+function openExtractoPanel(loteria, turnoKey, key) {
   const panel = document.getElementById('extractoPanel');
   const titulo = document.getElementById('extractoTitulo');
-  const sub = document.getElementById('extractoSubtitulo');
   const grid = document.getElementById('extractoGrid');
-  if (!panel || !titulo || !sub || !grid) return;
+  if (!panel || !titulo || !grid) return;
 
   document.querySelectorAll('.num-pill--btn.is-active').forEach((b) => b.classList.remove('is-active'));
   const activeBtn = document.querySelector(`.num-pill--btn[data-key="${key}"]`);
@@ -165,7 +164,6 @@ function openExtractoPanel(loteria, turnoKey, key, cabezaVal) {
   const lista = currentExtractos[key];
 
   if (Array.isArray(lista) && lista.length === 20) {
-    sub.textContent = `Cabeza: ${lista[0]} · Los 20 premios del sorteo`;
     grid.innerHTML = lista
       .map(
         (num, idx) => `
@@ -177,7 +175,6 @@ function openExtractoPanel(loteria, turnoKey, key, cabezaVal) {
       )
       .join('');
   } else {
-    sub.textContent = `Cabeza: ${cabezaVal} · Consultá los 20 números por WhatsApp`;
     grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 0.5rem;">
       <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hola EZE-LAR, quiero ver los 20 números de ${loteria} (${TURNO_LABELS[turnoKey] || turnoKey})`)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Pedir extracto completo por WhatsApp →</a>
     </div>`;
@@ -263,8 +260,7 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
         openExtractoPanel(
           btn.getAttribute('data-loteria'),
           btn.getAttribute('data-turno'),
-          btn.getAttribute('data-key'),
-          btn.textContent.trim()
+          btn.getAttribute('data-key')
         );
       });
     });
@@ -733,7 +729,6 @@ function extractFavoritoItem(data, slot) {
 
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
-  const openBtn = document.getElementById('favoritosOpenBtn');
   const lightbox = document.getElementById('favoritosLightbox');
   const closeBtn = document.getElementById('lightboxClose');
   const mainImg = document.getElementById('favoritosImg');
@@ -810,7 +805,6 @@ function initFavoritos() {
   };
 
   if (btn) btn.addEventListener('click', openLightbox);
-  if (openBtn) openBtn.addEventListener('click', openLightbox);
 
   closeBtn.addEventListener('click', close);
   lightbox.addEventListener('click', (e) => {
@@ -1410,6 +1404,10 @@ function initCalculadora() {
   const tabRedoblona = document.getElementById('tabRedoblona');
   const panelDirecta = document.getElementById('panelDirecta');
   const panelRedoblona = document.getElementById('panelRedoblona');
+  const refTabDirecta = document.getElementById('refTabDirecta');
+  const refTabRedoblona = document.getElementById('refTabRedoblona');
+  const refPanelDirecta = document.getElementById('refPanelDirecta');
+  const refPanelRedoblona = document.getElementById('refPanelRedoblona');
   const numInput = document.getElementById('calcNumero');
   const cifrasHint = document.getElementById('calcCifrasHint');
   const ubicSelect = document.getElementById('calcUbicacion');
@@ -1553,6 +1551,20 @@ function initCalculadora() {
     }
   };
 
+  const setRefMode = (nextRefMode) => {
+    const isDir = nextRefMode === 'directa';
+    if (refTabDirecta) {
+      refTabDirecta.classList.toggle('is-active', isDir);
+      refTabDirecta.setAttribute('aria-selected', String(isDir));
+    }
+    if (refTabRedoblona) {
+      refTabRedoblona.classList.toggle('is-active', !isDir);
+      refTabRedoblona.setAttribute('aria-selected', String(!isDir));
+    }
+    if (refPanelDirecta) refPanelDirecta.hidden = !isDir;
+    if (refPanelRedoblona) refPanelRedoblona.hidden = isDir;
+  };
+
   const setMode = (nextMode) => {
     mode = nextMode;
     const isDir = mode === 'directa';
@@ -1562,11 +1574,14 @@ function initCalculadora() {
     tabRedoblona.setAttribute('aria-selected', String(!isDir));
     if (panelDirecta) panelDirecta.hidden = !isDir;
     if (panelRedoblona) panelRedoblona.hidden = isDir;
+    setRefMode(mode);
     updateCalc();
   };
 
   tabDirecta.addEventListener('click', () => setMode('directa'));
   tabRedoblona.addEventListener('click', () => setMode('redoblona'));
+  if (refTabDirecta) refTabDirecta.addEventListener('click', () => setRefMode('directa'));
+  if (refTabRedoblona) refTabRedoblona.addEventListener('click', () => setRefMode('redoblona'));
   [numInput, ubicSelect, redoNum1, redoAlc1, redoNum2, redoAlc2, montoInput].forEach((el) => {
     if (el) {
       el.addEventListener('input', updateCalc);
