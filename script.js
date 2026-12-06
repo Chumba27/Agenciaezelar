@@ -15,26 +15,39 @@ function initQuickGameSelector() {
   updateLink();
 }
 
-function initOpenStatus() {
+async function initOpenStatus() {
   const badge = document.getElementById('openStatusBadge');
   const textEl = document.getElementById('openStatusText');
   if (!badge || !textEl) return;
 
   try {
+    await cargarFeriadosConfig();
+
     const now = new Date();
     const baParts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Argentina/Buenos_Aires',
-      weekday: 'short',
-      hour: 'numeric',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
       hourCycle: 'h23',
     }).formatToParts(now);
 
-    const weekday = baParts.find((p) => p.type === 'weekday')?.value;
-    const hour = Number(baParts.find((p) => p.type === 'hour')?.value) % 24;
-    const isSunday = weekday === 'Sun';
-    const isOpen = !isSunday && hour >= 9 && hour < 20;
+    const simFecha = getSimulatedFechaParam();
+    const simHora = getSimulatedHoraParam();
 
-    if (isOpen) {
+    const todayStr =
+      simFecha ||
+      `${baParts.find((p) => p.type === 'day')?.value.padStart(2, '0')}/${baParts.find((p) => p.type === 'month')?.value.padStart(2, '0')}/${baParts.find((p) => p.type === 'year')?.value}`;
+    const hour = simHora ? simHora.h : Number(baParts.find((p) => p.type === 'hour')?.value) % 24;
+
+    const isFeriado = feriadosSinQuinielaSet.has(normalizarFechaStr(todayStr));
+    const isSunday = esDomingoAR(todayStr);
+
+    if (isFeriado) {
+      badge.classList.add('is-closed');
+      textEl.textContent = 'Feriado · Cerrado hoy';
+    } else if (!isSunday && hour >= 9 && hour < 20) {
       badge.classList.remove('is-closed');
       textEl.textContent = 'Abierto ahora · Hasta las 20 hs';
     } else {
@@ -988,9 +1001,11 @@ function isAndroidDevice() {
 
 function syncBodyScrollLock() {
   const openLightbox = document.getElementById('favoritosLightbox');
+  const openHoroscopo = document.getElementById('horoscopoLightbox');
   const anyModalOpen =
     Array.from(document.querySelectorAll('.pwa-modal')).some((m) => !m.hidden) ||
-    (openLightbox && !openLightbox.hidden);
+    (openLightbox && !openLightbox.hidden) ||
+    (openHoroscopo && !openHoroscopo.hidden);
   document.body.style.overflow = anyModalOpen ? 'hidden' : '';
 }
 
@@ -2161,12 +2176,138 @@ function initGeneradorAzar() {
   renderAzar();
 }
 
+const HOROSCOPO_DEFAULT = {
+  actualizado: '06/12/2026',
+  fuente: 'https://www.lachance.com.ar/Horoscopo.aspx',
+  signos: [
+    { signo: 'Aries', simbolo: '♈', numeros: ['94', '00', '82'] },
+    { signo: 'Tauro', simbolo: '♉', numeros: ['33', '72', '42'] },
+    { signo: 'Géminis', simbolo: '♊', numeros: ['07', '09', '92'] },
+    { signo: 'Cáncer', simbolo: '♋', numeros: ['79', '88', '15'] },
+    { signo: 'Leo', simbolo: '♌', numeros: ['85', '77', '28'] },
+    { signo: 'Virgo', simbolo: '♍', numeros: ['64', '66', '65'] },
+    { signo: 'Libra', simbolo: '♎', numeros: ['05', '59', '87'] },
+    { signo: 'Escorpio', simbolo: '♏', numeros: ['81', '30', '53'] },
+    { signo: 'Sagitario', simbolo: '♐', numeros: ['83', '76', '38'] },
+    { signo: 'Capricornio', simbolo: '♑', numeros: ['51', '99', '58'] },
+    { signo: 'Acuario', simbolo: '♒', numeros: ['23', '35', '78'] },
+    { signo: 'Piscis', simbolo: '♓', numeros: ['43', '34', '41'] },
+  ],
+};
+
+function initHoroscopo() {
+  const gridEl = document.getElementById('horoscopoGrid');
+  const modalGridEl = document.getElementById('horoscopoModalGrid');
+  const fechaEl = document.getElementById('horoscopoFecha');
+  const modalFechaEl = document.getElementById('horoscopoModalFecha');
+  const zoomBtn = document.getElementById('horoscopoZoomBtn');
+  const lightbox = document.getElementById('horoscopoLightbox');
+  const closeBtn = document.getElementById('horoscopoLightboxClose');
+
+  if (!gridEl) return;
+
+  const closeModal = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    syncBodyScrollLock();
+  };
+
+  const openModal = () => {
+    if (!lightbox) return;
+    lightbox.hidden = false;
+    syncBodyScrollLock();
+  };
+
+  const renderGrid = (container, signos) => {
+    if (!container || !Array.isArray(signos)) return;
+    container.innerHTML = signos
+      .map(
+        (item) => `
+          <div class="horoscopo-sign">
+            <div class="horoscopo-sign__head">
+              <span class="horoscopo-sign__symbol" aria-hidden="true">${item.simbolo || '✨'}</span>
+              <span class="horoscopo-sign__name">${item.signo}</span>
+            </div>
+            <div class="horoscopo-sign__nums">
+              ${(item.numeros || [])
+                .map(
+                  (num) => `
+                    <button
+                      type="button"
+                      class="horoscopo-num-btn"
+                      data-horoscopo-num="${num}"
+                      data-horoscopo-signo="${item.signo}"
+                      title="Calcular el ${num} (${item.signo})"
+                      aria-label="Calcular el ${num} de ${item.signo}"
+                    >
+                      ${num}
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
+    container.querySelectorAll('[data-horoscopo-num]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const num = btn.getAttribute('data-horoscopo-num');
+        const signo = btn.getAttribute('data-horoscopo-signo') || 'Horóscopo';
+        const sueno = getSuenoByLastTwo(num);
+        const label = sueno ? `${signo} · ${sueno.nombre}` : signo;
+        closeModal();
+        if (typeof window.__ezelarLoadCalculo === 'function') {
+          window.__ezelarLoadCalculo(num, label);
+        }
+      });
+    });
+  };
+
+  const applyData = (data) => {
+    const signos = Array.isArray(data?.signos) && data.signos.length === 12 ? data.signos : HOROSCOPO_DEFAULT.signos;
+    const rawDate = typeof data?.actualizado === 'string' && data.actualizado.trim() ? data.actualizado.trim() : HOROSCOPO_DEFAULT.actualizado;
+    const dateLabel = `Actualizado · ${rawDate}`;
+    if (fechaEl) fechaEl.textContent = dateLabel;
+    if (modalFechaEl) modalFechaEl.textContent = dateLabel;
+    renderGrid(gridEl, signos);
+    renderGrid(modalGridEl, signos);
+  };
+
+  applyData(HOROSCOPO_DEFAULT);
+
+  fetch(`horoscopo.json?v=${Date.now()}`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && Array.isArray(data.signos) && data.signos.length === 12) {
+        applyData(data);
+      }
+    })
+    .catch(() => {});
+
+  if (zoomBtn) zoomBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.hidden) closeModal();
+    });
+  }
+}
+
 function initBackToTop() {
   const btn = document.getElementById('backToTopBtn');
   if (!btn) return;
 
   const toggle = () => {
-    btn.hidden = window.scrollY < 320;
+    const visible = window.scrollY >= 320;
+    btn.classList.toggle('is-visible', visible);
+    btn.setAttribute('aria-hidden', String(!visible));
+    btn.tabIndex = visible ? 0 : -1;
   };
 
   window.addEventListener('scroll', toggle, { passive: true });
@@ -2190,6 +2331,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGeneradorAzar();
   initNavidadCountdown();
   initFavoritos();
+  initHoroscopo();
   initModalDismissHandlers();
   initServiceWorker();
   initPwaInstall();

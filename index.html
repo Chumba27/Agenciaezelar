@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>
     (function () {
       try {
@@ -894,38 +894,74 @@
             <span class="eyebrow">🍀 Recomendados del Día</span>
             <h2>Las Chances y Favoritos de Hoy</h2>
             <p class="favoritos-subtitle">
-              Tocá cualquier número sobre la placa para cargarlo en la calculadora
+              Tocá cualquier número en Favoritos o en tu signo del Horóscopo para cargarlo en la calculadora
             </p>
           </div>
 
-          <div class="favoritos-poster">
-            <div
-              class="favoritos-zoom-btn favoritos-interactive"
-              id="favoritosPosterWrap"
-            >
-              <div class="favoritos-bar">
-                <span class="favoritos-bar__hint">🎯 Tocá un número para calcularlo</span>
-                <button
-                  type="button"
-                  class="zoom-badge"
-                  id="favoritosZoomBtn"
-                  aria-label="Ampliar placa de Favoritos de Hoy"
-                >
-                  🔍 Ampliar
-                </button>
+          <div class="favoritos-pair">
+            <div class="favoritos-poster">
+              <div
+                class="favoritos-zoom-btn favoritos-interactive"
+                id="favoritosPosterWrap"
+              >
+                <div class="favoritos-bar">
+                  <span class="favoritos-bar__hint">🎯 Tocá un número para calcularlo</span>
+                  <button
+                    type="button"
+                    class="zoom-badge"
+                    id="favoritosZoomBtn"
+                    aria-label="Ampliar placa de Favoritos de Hoy"
+                  >
+                    🔍 Ampliar
+                  </button>
+                </div>
+                <div class="favoritos-stage">
+                  <img
+                    id="favoritosImg"
+                    src="assets/favoritos-hoy.jpg"
+                    alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
+                    loading="lazy"
+                  />
+                  <div
+                    class="favoritos-hotspots"
+                    id="favoritosHotspots"
+                    aria-label="Seleccioná un número favorito para cargarlo en la calculadora"
+                  ></div>
+                </div>
               </div>
-              <div class="favoritos-stage">
-                <img
-                  id="favoritosImg"
-                  src="assets/favoritos-hoy.jpg"
-                  alt="Las Chances y Favoritos de Hoy - Agencia Oficial EZE-LAR"
-                  loading="lazy"
-                />
-                <div
-                  class="favoritos-hotspots"
-                  id="favoritosHotspots"
-                  aria-label="Seleccioná un número favorito para cargarlo en la calculadora"
-                ></div>
+            </div>
+
+            <div class="favoritos-poster">
+              <div
+                class="favoritos-zoom-btn favoritos-interactive horoscopo-poster-card"
+                id="horoscopoPosterWrap"
+              >
+                <div class="favoritos-bar">
+                  <span class="favoritos-bar__hint">🎯 Tocá un número para calcularlo</span>
+                  <button
+                    type="button"
+                    class="zoom-badge"
+                    id="horoscopoZoomBtn"
+                    aria-label="Ampliar planilla del Horóscopo de la Suerte"
+                  >
+                    🔍 Ampliar
+                  </button>
+                </div>
+                <div class="horoscopo-board">
+                  <div class="horoscopo-board__head">
+                    <span class="horoscopo-board__eyebrow">✨ Agencia Oficial EZE-LAR · Leg. 743653</span>
+                    <h3>HORÓSCOPO DE LA SUERTE</h3>
+                    <span class="horoscopo-board__date" id="horoscopoFecha">Actualizado · 06/12/2026</span>
+                  </div>
+                  <div
+                    class="horoscopo-grid"
+                    id="horoscopoGrid"
+                    aria-label="Números de la suerte por signo zodiacal"
+                  ></div>
+                  <div class="horoscopo-board__foot">
+                    <span>🍀 Elegí tu signo y tocá cualquier número para calcular tu premio</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1374,9 +1410,18 @@
     id="backToTopBtn"
     aria-label="Volver arriba"
     title="Volver arriba"
-    hidden
+    aria-hidden="true"
+    tabindex="-1"
   >
-    ↑
+    <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 19V5M5 12l7-7 7 7"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
   </button>
 
   <!-- Modal Lightbox para ampliar Favoritos -->
@@ -1395,6 +1440,42 @@
         id="lightboxHotspots"
         aria-label="Seleccioná un número favorito para cargarlo en la calculadora"
       ></div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox interactivo para ampliar el Horóscopo de la Suerte -->
+  <div
+    class="lightbox lightbox--horoscopo"
+    id="horoscopoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="horoscopoModalTitle"
+    hidden
+  >
+    <button
+      type="button"
+      class="lightbox__close"
+      id="horoscopoLightboxClose"
+      aria-label="Cerrar Horóscopo de la Suerte"
+    >
+      ✕ Cerrar
+    </button>
+    <div class="horoscopo-modal-card">
+      <div class="horoscopo-board horoscopo-board--modal">
+        <div class="horoscopo-board__head">
+          <span class="horoscopo-board__eyebrow">✨ Agencia Oficial EZE-LAR · Leg. 743653</span>
+          <h3 id="horoscopoModalTitle">HORÓSCOPO DE LA SUERTE</h3>
+          <span class="horoscopo-board__date" id="horoscopoModalFecha">Actualizado · 06/12/2026</span>
+        </div>
+        <div
+          class="horoscopo-grid horoscopo-grid--modal"
+          id="horoscopoModalGrid"
+          aria-label="Números de la suerte por signo zodiacal (vista ampliada)"
+        ></div>
+        <div class="horoscopo-board__foot">
+          <span>🎯 Tocá cualquier número para cargarlo directo en la calculadora</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1676,7 +1757,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

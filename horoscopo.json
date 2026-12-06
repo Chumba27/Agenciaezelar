@@ -1,0 +1,66 @@
+{
+  "actualizado": "06/12/2026 · 14:45 hs",
+  "fuente": "https://www.lachance.com.ar/Horoscopo.aspx",
+  "signos": [
+    {
+      "signo": "Aries",
+      "simbolo": "♈",
+      "numeros": ["94", "00", "82"]
+    },
+    {
+      "signo": "Tauro",
+      "simbolo": "♉",
+      "numeros": ["33", "72", "42"]
+    },
+    {
+      "signo": "Géminis",
+      "simbolo": "♊",
+      "numeros": ["07", "09", "92"]
+    },
+    {
+      "signo": "Cáncer",
+      "simbolo": "♋",
+      "numeros": ["79", "88", "15"]
+    },
+    {
+      "signo": "Leo",
+      "simbolo": "♌",
+      "numeros": ["85", "77", "28"]
+    },
+    {
+      "signo": "Virgo",
+      "simbolo": "♍",
+      "numeros": ["64", "66", "65"]
+    },
+    {
+      "signo": "Libra",
+      "simbolo": "♎",
+      "numeros": ["05", "59", "87"]
+    },
+    {
+      "signo": "Escorpio",
+      "simbolo": "♏",
+      "numeros": ["81", "30", "53"]
+    },
+    {
+      "signo": "Sagitario",
+      "simbolo": "♐",
+      "numeros": ["83", "76", "38"]
+    },
+    {
+      "signo": "Capricornio",
+      "simbolo": "♑",
+      "numeros": ["51", "99", "58"]
+    },
+    {
+      "signo": "Acuario",
+      "simbolo": "♒",
+      "numeros": ["23", "35", "78"]
+    },
+    {
+      "signo": "Piscis",
+      "simbolo": "♓",
+      "numeros": ["43", "34", "41"]
+    }
+  ]
+}

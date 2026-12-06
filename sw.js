@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v21';
+const CACHE_NAME = 'ezelar-pwa-v22';
 
 const PRECACHE_URLS = [
   './',
@@ -9,6 +9,7 @@ const PRECACHE_URLS = [
   './pozos.json',
   './resultados.json',
   './feriados.json',
+  './horoscopo.json',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/icon-maskable-512.png',
@@ -25,6 +26,7 @@ const NETWORK_FIRST_FILES = [
   '/resultados.json',
   '/favoritos.json',
   '/feriados.json',
+  '/horoscopo.json',
   '/manifest.webmanifest',
   '/assets/favoritos-hoy.jpg',
 ];
