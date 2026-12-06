@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <script>
     (function () {
       try {
@@ -929,6 +929,19 @@
                   ></div>
                 </div>
               </div>
+
+              <div
+                class="aciertos-card"
+                id="favoritosAciertosPanel"
+                aria-live="polite"
+                hidden
+              >
+                <div class="aciertos-card__head">
+                  <h3 class="aciertos-card__title">🏆 Aciertos de hoy en Favoritos</h3>
+                  <span class="aciertos-card__count" id="favoritosAciertosCount">0</span>
+                </div>
+                <ul class="aciertos-list" id="favoritosAciertosList"></ul>
+              </div>
             </div>
 
             <div class="favoritos-poster">
@@ -1083,6 +1096,19 @@
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div
+                class="aciertos-card"
+                id="horoscopoAciertosPanel"
+                aria-live="polite"
+                hidden
+              >
+                <div class="aciertos-card__head">
+                  <h3 class="aciertos-card__title">🏆 Aciertos de hoy en Horóscopo</h3>
+                  <span class="aciertos-card__count" id="horoscopoAciertosCount">0</span>
+                </div>
+                <ul class="aciertos-list" id="horoscopoAciertosList"></ul>
               </div>
             </div>
           </div>
@@ -1987,7 +2013,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -153,6 +153,251 @@ const TURNO_LABELS = {
   nocturna: 'Nocturna (21:00 hs)',
 };
 
+const TURNOS_CRONOLOGICOS = [
+  { key: 'previa', nombre: 'La Previa', hora: '10:15 hs' },
+  { key: 'primera', nombre: 'Primera', hora: '12:00 hs' },
+  { key: 'matutina', nombre: 'Matutina', hora: '15:00 hs' },
+  { key: 'vespertina', nombre: 'Vespertina', hora: '18:00 hs' },
+  { key: 'nocturna', nombre: 'Nocturna', hora: '21:00 hs' },
+];
+
+const aciertosState = {
+  fecha: null,
+  filasHoy: [],
+  favoritosData: null,
+  horoscopoSignos: null,
+};
+
+function buildCabezasDelDia(filas) {
+  if (!Array.isArray(filas) || filas.length === 0) return [];
+  const cabezas = [];
+  TURNOS_CRONOLOGICOS.forEach((turno, turnoOrder) => {
+    filas.forEach((fila, lotOrder) => {
+      const val = String(fila?.[turno.key] || '').trim();
+      if (/^\d{4}$/.test(val)) {
+        cabezas.push({
+          cabeza: val,
+          loteria: fila.loteria,
+          turnoKey: turno.key,
+          turnoNombre: turno.nombre,
+          turnoHora: turno.hora,
+          turnoOrder,
+          lotOrder,
+        });
+      }
+    });
+  });
+  return cabezas;
+}
+
+function formatHitTooltip(hits) {
+  return hits
+    .map((h) => {
+      const extra = h.detalleMatch ? ` (${h.detalleMatch})` : '';
+      return `salió ${h.cabeza}${extra} en ${h.loteria} · ${h.turnoNombre} (${h.turnoHora})`;
+    })
+    .join(' / ');
+}
+
+function renderAciertosPanel(panelId, countId, listId, hits, isHoroscopo) {
+  const panel = document.getElementById(panelId);
+  const countEl = document.getElementById(countId);
+  const listEl = document.getElementById(listId);
+  if (!panel || !listEl) return;
+
+  if (!hits.length) {
+    listEl.innerHTML = '';
+    if (countEl) countEl.textContent = '0';
+    panel.hidden = true;
+    return;
+  }
+
+  const ordered = hits.slice().sort((a, b) => {
+    if (a.turnoOrder !== b.turnoOrder) return a.turnoOrder - b.turnoOrder;
+    if (a.lotOrder !== b.lotOrder) return a.lotOrder - b.lotOrder;
+    return String(a.num).localeCompare(String(b.num));
+  });
+
+  if (countEl) {
+    countEl.textContent = ordered.length === 1 ? '1 acierto' : `${ordered.length} aciertos`;
+  }
+
+  listEl.innerHTML = ordered
+    .map((h) => {
+      const originLabel = isHoroscopo
+        ? `${h.simbolo ? `${h.simbolo} ` : ''}${h.signo}`
+        : h.seccion;
+      const matchSuffix = h.detalleMatch ? ` (${h.detalleMatch})` : '';
+      const tagHtml = h.detalleMatch ? `<span class="acierto-tag">${h.detalleMatch}</span>` : '';
+      return `
+        <li class="acierto-item">
+          <div class="acierto-item__top">
+            <span class="acierto-pill">${h.num}</span>
+            <span class="acierto-origin">· ${originLabel}</span>
+            ${tagHtml}
+          </div>
+          <div class="acierto-detail">
+            Salió <strong>${h.cabeza}</strong> a la cabeza${matchSuffix} · ${h.loteria} — ${h.turnoNombre} (${h.turnoHora})
+          </div>
+        </li>
+      `;
+    })
+    .join('');
+
+  panel.hidden = false;
+}
+
+function evaluarYRenderizarAciertos() {
+  const cabezas = buildCabezasDelDia(aciertosState.filasHoy);
+
+  // 1. Evaluar Favoritos (2, 3 y 4 cifras; EXCLUYE "unidad" de 1 cifra)
+  const favHitsBySlot = new Map();
+  const favHitsAll = [];
+
+  if (aciertosState.favoritosData) {
+    FAVORITOS_HOTSPOT_SLOTS.forEach((slot) => {
+      if (slot.group === 'unidad') return;
+      const item = extractFavoritoItem(aciertosState.favoritosData, slot);
+      if (!item || !item.numero) return;
+      const digits = String(item.numero).replace(/\D/g, '');
+      if (digits.length < 2) return;
+
+      const slotKey = `${slot.group}_${slot.index}`;
+      const slotHits = [];
+
+      cabezas.forEach((c) => {
+        if (digits.length === 2) {
+          if (c.cabeza.endsWith(digits)) {
+            slotHits.push({
+              ...c,
+              num: digits,
+              seccion: slot.seccion,
+              significado: item.significado || '',
+              detalleMatch: '',
+            });
+          }
+        } else if (digits.length === 3 || digits.length === 4) {
+          if (c.cabeza.endsWith(digits)) {
+            slotHits.push({
+              ...c,
+              num: digits,
+              seccion: slot.seccion,
+              significado: item.significado || '',
+              detalleMatch: `exacto a ${digits.length} cifras`,
+            });
+          } else if (c.cabeza.endsWith(digits.slice(-2))) {
+            slotHits.push({
+              ...c,
+              num: digits,
+              seccion: slot.seccion,
+              significado: item.significado || '',
+              detalleMatch: 'a las 2 cifras',
+            });
+          }
+        }
+      });
+
+      if (slotHits.length > 0) {
+        favHitsBySlot.set(slotKey, slotHits);
+        favHitsAll.push(...slotHits);
+      }
+    });
+  }
+
+  document.querySelectorAll('#favoritosHotspots .fav-hotspot, #lightboxHotspots .fav-hotspot').forEach((spot) => {
+    const slotKey = spot.getAttribute('data-fav-slot');
+    const hits = slotKey ? favHitsBySlot.get(slotKey) : null;
+    const baseTitle = spot.getAttribute('data-base-title') || '';
+    const baseAria = spot.getAttribute('data-base-aria') || '';
+    const existingBadge = spot.querySelector('.fav-hotspot__hit-badge');
+
+    if (hits && hits.length > 0) {
+      spot.classList.add('is-hit');
+      const summary = `Acierto hoy: ${formatHitTooltip(hits)}`;
+      spot.title = `${summary} · Tocá para calcular`;
+      spot.setAttribute('aria-label', `${summary}. ${baseAria}`);
+      if (!existingBadge) {
+        const badge = document.createElement('span');
+        badge.className = 'fav-hotspot__hit-badge';
+        badge.textContent = '🏆 ACIERTO';
+        spot.appendChild(badge);
+      }
+    } else {
+      spot.classList.remove('is-hit');
+      if (baseTitle) spot.title = baseTitle;
+      if (baseAria) spot.setAttribute('aria-label', baseAria);
+      if (existingBadge) existingBadge.remove();
+    }
+  });
+
+  renderAciertosPanel(
+    'favoritosAciertosPanel',
+    'favoritosAciertosCount',
+    'favoritosAciertosList',
+    favHitsAll,
+    false
+  );
+
+  // 2. Evaluar Horóscopo (todos de 2 cifras: cabeza.endsWith(num))
+  const horoHitsByKey = new Map();
+  const horoHitsAll = [];
+  const signos = Array.isArray(aciertosState.horoscopoSignos)
+    ? aciertosState.horoscopoSignos
+    : [];
+
+  signos.forEach((item) => {
+    (item.numeros || []).forEach((rawNum) => {
+      const num = String(rawNum || '').trim();
+      if (!/^\d{2}$/.test(num)) return;
+      const key = `${item.signo}__${num}`;
+      const numHits = [];
+      cabezas.forEach((c) => {
+        if (c.cabeza.endsWith(num)) {
+          numHits.push({
+            ...c,
+            num,
+            signo: item.signo,
+            simbolo: item.simbolo || '',
+            detalleMatch: '',
+          });
+        }
+      });
+      if (numHits.length > 0) {
+        horoHitsByKey.set(key, numHits);
+        horoHitsAll.push(...numHits);
+      }
+    });
+  });
+
+  document.querySelectorAll('#horoscopoGrid .hp-num-btn, #horoscopoModalGrid .hp-num-btn').forEach((btn) => {
+    const signo = btn.getAttribute('data-horoscopo-signo') || '';
+    const num = btn.getAttribute('data-horoscopo-num') || '';
+    const key = `${signo}__${num}`;
+    const hits = horoHitsByKey.get(key);
+    const baseTitle = btn.getAttribute('data-base-title') || `Calcular el ${num} (${signo})`;
+    const baseAria = btn.getAttribute('data-base-aria') || `Calcular el ${num} de ${signo}`;
+
+    if (hits && hits.length > 0) {
+      btn.classList.add('is-hit');
+      const summary = `Acierto hoy: ${formatHitTooltip(hits)}`;
+      btn.title = summary;
+      btn.setAttribute('aria-label', `${summary}. ${baseAria}`);
+    } else {
+      btn.classList.remove('is-hit');
+      btn.title = baseTitle;
+      btn.setAttribute('aria-label', baseAria);
+    }
+  });
+
+  renderAciertosPanel(
+    'horoscopoAciertosPanel',
+    'horoscopoAciertosCount',
+    'horoscopoAciertosList',
+    horoHitsAll,
+    true
+  );
+}
+
 let currentExtractos = {};
 
 function renderCell(val, loteria, turnoKey) {
@@ -743,6 +988,9 @@ async function initResultados() {
           updateSinSorteosNotice(true);
           renderQuinielaTabla(fechaPizarra, createEmptyQuinielaFilas(latestBaseFilas), {});
         }
+        aciertosState.fecha = fechaPizarra;
+        aciertosState.filasHoy = [];
+        evaluarYRenderizarAciertos();
         return;
       }
 
@@ -792,6 +1040,11 @@ async function initResultados() {
           fechaSelect.value = fechaMostrar;
         }
       }
+
+      // Evalúa aciertos SIEMPRE contra las cabezas de la jornada activa de hoy (fechaPizarra)
+      aciertosState.fecha = fechaPizarra;
+      aciertosState.filasHoy = historialMap[fechaPizarra]?.filas || [];
+      evaluarYRenderizarAciertos();
     } catch {
       // Si se abre como archivo local (file://), mantiene los valores por defecto del HTML.
     }
@@ -912,12 +1165,17 @@ function initFavoritos() {
       const spot = document.createElement('button');
       spot.type = 'button';
       spot.className = 'fav-hotspot';
+      spot.setAttribute('data-fav-slot', `${slot.group}_${slot.index}`);
       spot.style.left = `${slot.left}%`;
       spot.style.top = `${slot.top}%`;
       spot.style.width = `${slot.width}%`;
       spot.style.height = `${slot.height}%`;
-      spot.setAttribute('aria-label', `Cargar el ${labelParts.join(' — ')} (${slot.seccion}) en la calculadora`);
-      spot.title = `Tocá para calcular el ${item.numero} (${metaLabel})`;
+      const baseAria = `Cargar el ${labelParts.join(' — ')} (${slot.seccion}) en la calculadora`;
+      const baseTitle = `Tocá para calcular el ${item.numero} (${metaLabel})`;
+      spot.setAttribute('data-base-aria', baseAria);
+      spot.setAttribute('data-base-title', baseTitle);
+      spot.setAttribute('aria-label', baseAria);
+      spot.title = baseTitle;
 
       const tip = document.createElement('span');
       tip.className = 'fav-hotspot__tip';
@@ -940,8 +1198,10 @@ function initFavoritos() {
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!data) return;
+      aciertosState.favoritosData = data;
       renderHotspots(mainHotspots, data);
       renderHotspots(modalHotspots, data);
+      evaluarYRenderizarAciertos();
     })
     .catch(() => {});
 
@@ -2240,6 +2500,8 @@ function initHoroscopo() {
                         class="hp-num-btn"
                         data-horoscopo-num="${num}"
                         data-horoscopo-signo="${item.signo}"
+                        data-base-title="Calcular el ${num} (${item.signo})"
+                        data-base-aria="Calcular el ${num} de ${item.signo}"
                         title="Calcular el ${num} (${item.signo})"
                         aria-label="Calcular el ${num} de ${item.signo}"
                       >
@@ -2272,8 +2534,10 @@ function initHoroscopo() {
 
   const applyData = (data) => {
     const signos = Array.isArray(data?.signos) && data.signos.length === 12 ? data.signos : HOROSCOPO_DEFAULT.signos;
+    aciertosState.horoscopoSignos = signos;
     renderGrid(gridEl, signos);
     renderGrid(modalGridEl, signos);
+    evaluarYRenderizarAciertos();
   };
 
   applyData(HOROSCOPO_DEFAULT);

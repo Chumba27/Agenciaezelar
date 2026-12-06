@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v25';
+const CACHE_NAME = 'ezelar-pwa-v26';
 
 const PRECACHE_URLS = [
   './',
