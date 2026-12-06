@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "EZE-LAR Bot"
           git config user.email "bot@ezelar.local"
-          git add pozos.json resultados.json
+          git add pozos.json resultados.json horoscopo.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualización automática de pozos y resultados"
             git push
