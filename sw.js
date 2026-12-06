@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v28';
+const CACHE_NAME = 'ezelar-pwa-v30';
 
 const PRECACHE_URLS = [
   './',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   './resultados.json',
   './feriados.json',
   './horoscopo.json',
+  './estadisticas.json',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/icon-maskable-512.png',
@@ -17,6 +18,8 @@ const PRECACHE_URLS = [
   './assets/logo.jpg',
   './assets/logo-ezelar-circular.png',
   './assets/logo-loteria-provincia.png',
+  './assets/bg-quini6.jpg',
+  './assets/bg-lotoplus.jpg',
 ];
 
 const NETWORK_FIRST_FILES = [
@@ -29,6 +32,7 @@ const NETWORK_FIRST_FILES = [
   '/favoritos.json',
   '/feriados.json',
   '/horoscopo.json',
+  '/estadisticas.json',
   '/manifest.webmanifest',
   '/assets/favoritos-hoy.jpg',
 ];

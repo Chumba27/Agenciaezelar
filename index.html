@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=26" />
   <script>
     (function () {
       try {
@@ -153,6 +153,7 @@
           data-open-alerts
           aria-haspopup="dialog"
           aria-controls="alertsModal"
+          hidden
         >
           🔔 Alertas
         </button>
@@ -287,13 +288,6 @@
               </div>
             </div>
             <div class="quiniela-table-actions">
-              <button
-                type="button"
-                id="shareCabezasBtn"
-                class="btn btn--secondary btn--sm"
-              >
-                📤 Compartir cabezas
-              </button>
               <a
                 href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
                 target="_blank"
@@ -407,6 +401,16 @@
             <div class="extracto-grid" id="extractoGrid"></div>
           </div>
 
+          <div class="table-share-row">
+            <button
+              type="button"
+              id="shareCabezasBtn"
+              class="btn btn--secondary btn--sm"
+            >
+              📤 Compartir cabezas
+            </button>
+          </div>
+
           <div class="table-wa-hook">
             <span>🎯 ¿Tenés dudas con tu ticket?</span>
             <a
@@ -422,7 +426,7 @@
 
         <!-- Quini 6 y Loto Plus -->
         <div class="results-grid results-grid--spaced">
-          <article class="result-card">
+          <article class="result-card result-card--quini6">
             <div class="result-card__head">
               <h3>Quini 6</h3>
               <span class="result-badge" id="quini6Sorteo">Sorteo N° 3431 · 02/12/2026</span>
@@ -467,7 +471,7 @@
             </div>
           </article>
 
-          <article class="result-card">
+          <article class="result-card result-card--lotoplus">
             <div class="result-card__head">
               <h3>Loto Plus</h3>
               <span class="result-badge" id="lotoPlusSorteo">Sorteo N° 3940 · 02/12/2026</span>
@@ -583,10 +587,6 @@
           </div>
 
           <div class="checker-results" id="checkerResults" aria-live="polite"></div>
-
-          <p class="checker-disclaimer">
-            ℹ️ Control de carácter informativo. La validez oficial de los premios corresponde únicamente a la boleta física emitida por la agencia.
-          </p>
         </div>
 
         <p class="results-disclaimer">
@@ -1620,7 +1620,7 @@
           <button type="button" id="footerShareBtn" class="footer__utility-btn">
             📤 Compartir página
           </button>
-          <button type="button" class="footer__utility-btn" data-open-alerts>
+          <button type="button" class="footer__utility-btn" data-open-alerts hidden>
             🔔 Mis Alertas
           </button>
         </div>
@@ -2138,7 +2138,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -404,6 +404,7 @@ let currentRenderedFecha = null;
 let currentRenderedFilas = [];
 let latestResultadosRaw = null;
 let latestHistorialStatsMap = {};
+let estadisticasHistoricasData = null;
 
 function renderCell(val, loteria, turnoKey) {
   if (!val || val === '—' || val === '-') {
@@ -2667,6 +2668,66 @@ function initCompartirCabezas() {
   });
 }
 
+async function cargarEstadisticasHistoricas() {
+  try {
+    const res = await fetch(`estadisticas.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && typeof json === 'object' && json.jornadas && typeof json.jornadas === 'object') {
+      estadisticasHistoricasData = json;
+    }
+  } catch {
+    // Si no está disponible, utiliza el historial cargado de resultados.json
+  }
+  renderSalidoresYAtrasados();
+}
+
+function buildMergedJornadasMap() {
+  const merged = {};
+
+  // 1. Base histórica permanente desde estadisticas.json (sin límite de días)
+  const histJornadas = estadisticasHistoricasData?.jornadas;
+  if (histJornadas && typeof histJornadas === 'object') {
+    Object.entries(histJornadas).forEach(([rawFecha, loteriasObj]) => {
+      const f = normalizarFechaStr(rawFecha);
+      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(f) || esDiaSinQuiniela(f)) return;
+      if (!loteriasObj || typeof loteriasObj !== 'object') return;
+      merged[f] = {};
+      Object.entries(loteriasObj).forEach(([loteria, turnosObj]) => {
+        if (!turnosObj || typeof turnosObj !== 'object') return;
+        const cleanTurnos = {};
+        TURNOS_CRONOLOGICOS.forEach((t) => {
+          const val = String(turnosObj[t.key] || '').trim();
+          if (/^\d{4}$/.test(val)) cleanTurnos[t.key] = val;
+        });
+        if (Object.keys(cleanTurnos).length > 0) {
+          merged[f][loteria] = cleanTurnos;
+        }
+      });
+    });
+  }
+
+  // 2. Fusiona en memoria cualquier jornada o cabeza nueva de hoy desde resultados.json
+  Object.entries(latestHistorialStatsMap || {}).forEach(([rawFecha, entry]) => {
+    const f = normalizarFechaStr(rawFecha);
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(f) || esDiaSinQuiniela(f)) return;
+    const filas = Array.isArray(entry?.filas) ? entry.filas : [];
+    filas.forEach((fila) => {
+      if (!fila?.loteria) return;
+      TURNOS_CRONOLOGICOS.forEach((t) => {
+        const val = String(fila?.[t.key] || '').trim();
+        if (/^\d{4}$/.test(val)) {
+          if (!merged[f]) merged[f] = {};
+          if (!merged[f][fila.loteria]) merged[f][fila.loteria] = {};
+          merged[f][fila.loteria][t.key] = val;
+        }
+      });
+    });
+  });
+
+  return merged;
+}
+
 function renderSalidoresYAtrasados() {
   const metaEl = document.getElementById('statsMeta');
   const salidoresEl = document.getElementById('statsSalidoresList');
@@ -2675,15 +2736,16 @@ function renderSalidoresYAtrasados() {
   if (!salidoresEl || !atrasadosEl) return;
 
   const loteriaFiltro = selectEl ? selectEl.value : 'todas';
+  const jornadasMap = buildMergedJornadasMap();
 
-  const fechasValidas = Object.keys(latestHistorialStatsMap)
+  const fechasValidas = Object.keys(jornadasMap)
     .filter((f) => !esDiaSinQuiniela(f))
     .sort((a, b) => parseFechaAR(b) - parseFechaAR(a))
     .filter((f) => {
-      const filas = latestHistorialStatsMap[f]?.filas || [];
-      return filas.some((fila) => {
-        if (loteriaFiltro !== 'todas' && fila.loteria !== loteriaFiltro) return false;
-        return TURNOS_CRONOLOGICOS.some((t) => /^\d{4}$/.test(String(fila?.[t.key] || '').trim()));
+      const loteriasObj = jornadasMap[f] || {};
+      return Object.entries(loteriasObj).some(([loteria, turnosObj]) => {
+        if (loteriaFiltro !== 'todas' && loteria !== loteriaFiltro) return false;
+        return TURNOS_CRONOLOGICOS.some((t) => /^\d{4}$/.test(String(turnosObj?.[t.key] || '').trim()));
       });
     });
 
@@ -2705,11 +2767,11 @@ function renderSalidoresYAtrasados() {
 
   let totalCabezas = 0;
   fechasValidas.forEach((fechaKey, dayIdx) => {
-    const filas = latestHistorialStatsMap[fechaKey]?.filas || [];
-    filas.forEach((fila) => {
-      if (loteriaFiltro !== 'todas' && fila.loteria !== loteriaFiltro) return;
+    const loteriasObj = jornadasMap[fechaKey] || {};
+    Object.entries(loteriasObj).forEach(([loteria, turnosObj]) => {
+      if (loteriaFiltro !== 'todas' && loteria !== loteriaFiltro) return;
       TURNOS_CRONOLOGICOS.forEach((t) => {
-        const val = String(fila?.[t.key] || '').trim();
+        const val = String(turnosObj?.[t.key] || '').trim();
         if (/^\d{4}$/.test(val)) {
           const term = val.slice(-2);
           counts[term] += 1;
@@ -2723,9 +2785,12 @@ function renderSalidoresYAtrasados() {
   });
 
   if (metaEl) {
+    const desdeFecha =
+      (estadisticasHistoricasData?.desde && normalizarFechaStr(estadisticasHistoricasData.desde)) ||
+      fechasValidas[fechasValidas.length - 1];
     const scopeTxt = loteriaFiltro === 'todas' ? 'todas las loterías' : loteriaFiltro;
-    const jornTxt = totalJornadas === 1 ? '1 jornada registrada' : `las últimas ${totalJornadas} jornadas registradas`;
-    metaEl.textContent = `Calculado sobre ${jornTxt} (${totalCabezas} cabezas · ${scopeTxt}). Tocá cualquier número para calcularlo.`;
+    const jornTxt = totalJornadas === 1 ? '1 jornada' : `${totalJornadas} jornadas`;
+    metaEl.textContent = `Histórico acumulado desde el ${desdeFecha} · ${jornTxt} · ${totalCabezas} cabezas (${scopeTxt}). Tocá cualquier número para calcularlo.`;
   }
 
   const allKeys = Object.keys(counts);
@@ -2811,7 +2876,7 @@ function initSalidoresYAtrasados() {
   if (selectEl) {
     selectEl.addEventListener('change', renderSalidoresYAtrasados);
   }
-  renderSalidoresYAtrasados();
+  cargarEstadisticasHistoricas();
 }
 
 function initBoletaChecker() {

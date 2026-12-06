@@ -1,0 +1,128 @@
+{
+    "desde":  "03/12/2026",
+    "actualizado":  "06/12/2026 · 12:03 hs",
+    "jornadas":  {
+                     "03/12/2026":  {
+                                        "Ciudad":  {
+                                                       "previa":  "3584",
+                                                       "primera":  "1636",
+                                                       "matutina":  "4832",
+                                                       "vespertina":  "9361",
+                                                       "nocturna":  "3002"
+                                                   },
+                                        "Provincia":  {
+                                                          "previa":  "9678",
+                                                          "primera":  "6660",
+                                                          "matutina":  "5948",
+                                                          "vespertina":  "0131",
+                                                          "nocturna":  "4700"
+                                                      },
+                                        "Santa Fe":  {
+                                                         "previa":  "8167",
+                                                         "primera":  "0131",
+                                                         "matutina":  "1797",
+                                                         "vespertina":  "4643",
+                                                         "nocturna":  "4759"
+                                                     },
+                                        "Córdoba":  {
+                                                        "previa":  "7531",
+                                                        "primera":  "9844",
+                                                        "matutina":  "0844",
+                                                        "vespertina":  "9316",
+                                                        "nocturna":  "5848"
+                                                    },
+                                        "Entre Ríos":  {
+                                                           "previa":  "1688",
+                                                           "primera":  "8367",
+                                                           "matutina":  "4257",
+                                                           "vespertina":  "1174",
+                                                           "nocturna":  "3907"
+                                                       },
+                                        "Montevideo":  {
+                                                           "matutina":  "4539",
+                                                           "nocturna":  "3603"
+                                                       }
+                                    },
+                     "04/12/2026":  {
+                                        "Ciudad":  {
+                                                       "previa":  "9596",
+                                                       "primera":  "1222",
+                                                       "matutina":  "6652",
+                                                       "vespertina":  "4273",
+                                                       "nocturna":  "1369"
+                                                   },
+                                        "Provincia":  {
+                                                          "previa":  "4034",
+                                                          "primera":  "8418",
+                                                          "matutina":  "2941",
+                                                          "vespertina":  "4814",
+                                                          "nocturna":  "3414"
+                                                      },
+                                        "Santa Fe":  {
+                                                         "previa":  "5479",
+                                                         "primera":  "1250",
+                                                         "matutina":  "6044",
+                                                         "vespertina":  "1209",
+                                                         "nocturna":  "3943"
+                                                     },
+                                        "Córdoba":  {
+                                                        "previa":  "9890",
+                                                        "primera":  "6338",
+                                                        "matutina":  "5095",
+                                                        "vespertina":  "2650",
+                                                        "nocturna":  "2285"
+                                                    },
+                                        "Entre Ríos":  {
+                                                           "previa":  "1235",
+                                                           "primera":  "9650",
+                                                           "matutina":  "2439",
+                                                           "vespertina":  "2244",
+                                                           "nocturna":  "6601"
+                                                       },
+                                        "Montevideo":  {
+                                                           "matutina":  "6618",
+                                                           "nocturna":  "1427"
+                                                       }
+                                    },
+                     "05/12/2026":  {
+                                        "Ciudad":  {
+                                                       "previa":  "5352",
+                                                       "primera":  "6964",
+                                                       "matutina":  "0142",
+                                                       "vespertina":  "3476",
+                                                       "nocturna":  "3672"
+                                                   },
+                                        "Provincia":  {
+                                                          "previa":  "1089",
+                                                          "primera":  "6410",
+                                                          "matutina":  "9485",
+                                                          "vespertina":  "8164",
+                                                          "nocturna":  "3747"
+                                                      },
+                                        "Santa Fe":  {
+                                                         "previa":  "6339",
+                                                         "primera":  "7690",
+                                                         "matutina":  "3017",
+                                                         "vespertina":  "9001",
+                                                         "nocturna":  "2219"
+                                                     },
+                                        "Córdoba":  {
+                                                        "previa":  "2606",
+                                                        "primera":  "7298",
+                                                        "matutina":  "2566",
+                                                        "vespertina":  "6551",
+                                                        "nocturna":  "1864"
+                                                    },
+                                        "Entre Ríos":  {
+                                                           "previa":  "5341",
+                                                           "primera":  "3121",
+                                                           "matutina":  "1794",
+                                                           "vespertina":  "8478",
+                                                           "nocturna":  "5022"
+                                                       },
+                                        "Montevideo":  {
+                                                           "nocturna":  "3107"
+                                                       }
+                                    }
+                 }
+}
