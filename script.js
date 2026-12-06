@@ -400,6 +400,10 @@ function evaluarYRenderizarAciertos() {
 }
 
 let currentExtractos = {};
+let currentRenderedFecha = null;
+let currentRenderedFilas = [];
+let latestResultadosRaw = null;
+let latestHistorialStatsMap = {};
 
 function renderCell(val, loteria, turnoKey) {
   if (!val || val === '—' || val === '-') {
@@ -497,6 +501,8 @@ function renderQuinielaTabla(fechaStr, filas, extractos) {
   const panel = document.getElementById('extractoPanel');
   if (panel) panel.hidden = true;
   currentExtractos = extractos || {};
+  currentRenderedFecha = fechaStr || null;
+  currentRenderedFilas = Array.isArray(filas) ? filas : [];
 
   if (tbody && Array.isArray(filas) && filas.length > 0) {
     tbody.innerHTML = filas
@@ -894,6 +900,7 @@ async function initResultados() {
       const res = await fetch(`resultados.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
+      latestResultadosRaw = data;
 
       const updatedEl = document.getElementById('resultadosUpdated');
       if (updatedEl && data.actualizado) {
@@ -991,7 +998,12 @@ async function initResultados() {
         }
         aciertosState.fecha = fechaPizarra;
         aciertosState.filasHoy = [];
+        latestHistorialStatsMap = { ...historialMap };
         evaluarYRenderizarAciertos();
+        renderSalidoresYAtrasados();
+        if (typeof window.__ezelarRefreshBoletaChecker === 'function') {
+          window.__ezelarRefreshBoletaChecker();
+        }
         return;
       }
 
@@ -1045,7 +1057,12 @@ async function initResultados() {
       // Evalúa aciertos SIEMPRE contra las cabezas de la jornada activa de hoy (fechaPizarra)
       aciertosState.fecha = fechaPizarra;
       aciertosState.filasHoy = historialMap[fechaPizarra]?.filas || [];
+      latestHistorialStatsMap = { ...historialMap };
       evaluarYRenderizarAciertos();
+      renderSalidoresYAtrasados();
+      if (typeof window.__ezelarRefreshBoletaChecker === 'function') {
+        window.__ezelarRefreshBoletaChecker();
+      }
     } catch {
       // Si se abre como archivo local (file://), mantiene los valores por defecto del HTML.
     }
@@ -1827,6 +1844,8 @@ function initCalculadora() {
   const redoNum2 = document.getElementById('calcRedoNum2');
   const redoAlc2 = document.getElementById('calcRedoAlc2');
   const montoInput = document.getElementById('calcMonto');
+  const montoChips = document.querySelectorAll('[data-calc-monto]');
+  const invertBtn = document.getElementById('calcInvertBtn');
   const premioTotalEl = document.getElementById('calcPremioTotal');
   const premioDetalleEl = document.getElementById('calcPremioDetalle');
   const waBtn = document.getElementById('calcWaBtn');
@@ -1913,7 +1932,10 @@ function initCalculadora() {
         } else if (cifras === 1) {
           cifrasHint.textContent = `Detectado: ${NOMBRE_CIFRAS[cifras]} · Solo a la cabeza`;
         } else {
-          cifrasHint.textContent = `Detectado: ${NOMBRE_CIFRAS[cifras]}`;
+          const sueno = getSuenoByLastTwo(cleanNum);
+          cifrasHint.textContent = sueno
+            ? `Detectado: ${NOMBRE_CIFRAS[cifras]} · 🌙 ${sueno.num} — ${sueno.nombre}`
+            : `Detectado: ${NOMBRE_CIFRAS[cifras]}`;
         }
       }
 
@@ -1960,6 +1982,13 @@ function initCalculadora() {
         waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       }
     }
+
+    if (montoChips.length) {
+      const currentMonto = Number(montoInput?.value) || 0;
+      montoChips.forEach((chip) => {
+        chip.classList.toggle('is-active', Number(chip.getAttribute('data-calc-monto')) === currentMonto);
+      });
+    }
   };
 
   const setRefMode = (nextRefMode) => {
@@ -1993,6 +2022,33 @@ function initCalculadora() {
   tabRedoblona.addEventListener('click', () => setMode('redoblona'));
   if (refTabDirecta) refTabDirecta.addEventListener('click', () => setRefMode('directa'));
   if (refTabRedoblona) refTabRedoblona.addEventListener('click', () => setRefMode('redoblona'));
+
+  if (invertBtn && numInput) {
+    invertBtn.addEventListener('click', () => {
+      const clean = (numInput.value || '').replace(/\D/g, '').slice(0, 4);
+      if (clean.length < 2) {
+        showPwaToast('Ingresá al menos 2 cifras para invertir el número.');
+        return;
+      }
+      const reversed = clean.split('').reverse().join('');
+      if (reversed === clean) {
+        showPwaToast(`El ${clean} es capicúa: al invertirlo queda igual.`);
+        return;
+      }
+      numInput.value = reversed;
+      updateCalc();
+    });
+  }
+
+  montoChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-calc-monto');
+      if (montoInput && val) {
+        montoInput.value = val;
+        updateCalc();
+      }
+    });
+  });
   [numInput, ubicSelect, redoNum1, redoAlc1, redoNum2, redoAlc2, montoInput].forEach((el) => {
     if (el) {
       el.addEventListener('input', updateCalc);
@@ -2564,6 +2620,432 @@ function initHoroscopo() {
   }
 }
 
+function initCompartirCabezas() {
+  const btn = document.getElementById('shareCabezasBtn');
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    const TURNOS_SHORT = [
+      { key: 'previa', label: 'Previa' },
+      { key: 'primera', label: 'Primera' },
+      { key: 'matutina', label: 'Matutina' },
+      { key: 'vespertina', label: 'Vespertina' },
+      { key: 'nocturna', label: 'Nocturna' },
+    ];
+
+    const lines = [];
+    (currentRenderedFilas || []).forEach((fila) => {
+      const parts = [];
+      TURNOS_SHORT.forEach((t) => {
+        const val = String(fila?.[t.key] || '').trim();
+        if (/^\d{4}$/.test(val)) {
+          parts.push(`${t.label} ${val}`);
+        }
+      });
+      if (parts.length > 0) {
+        lines.push(`• *${fila.loteria}:* ${parts.join(' · ')}`);
+      }
+    });
+
+    if (lines.length === 0) {
+      showPwaToast('Todavía no hay cabezas cargadas para compartir en esta fecha.');
+      return;
+    }
+
+    const fechaLabel = currentRenderedFecha || getFechaPizarraAR();
+    const msg = [
+      `📋 *Cabezas de Quiniela — ${fechaLabel}*`,
+      'Agencia Oficial EZE-LAR · Ituzaingó',
+      '',
+      ...lines,
+      '',
+      '🔎 Ver los 20 premios y pozos en vivo:',
+      'https://agenciaezelar.com.ar/',
+    ].join('\n');
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+}
+
+function renderSalidoresYAtrasados() {
+  const metaEl = document.getElementById('statsMeta');
+  const salidoresEl = document.getElementById('statsSalidoresList');
+  const atrasadosEl = document.getElementById('statsAtrasadosList');
+  const selectEl = document.getElementById('statsLoteriaSelect');
+  if (!salidoresEl || !atrasadosEl) return;
+
+  const loteriaFiltro = selectEl ? selectEl.value : 'todas';
+
+  const fechasValidas = Object.keys(latestHistorialStatsMap)
+    .filter((f) => !esDiaSinQuiniela(f))
+    .sort((a, b) => parseFechaAR(b) - parseFechaAR(a))
+    .filter((f) => {
+      const filas = latestHistorialStatsMap[f]?.filas || [];
+      return filas.some((fila) => {
+        if (loteriaFiltro !== 'todas' && fila.loteria !== loteriaFiltro) return false;
+        return TURNOS_CRONOLOGICOS.some((t) => /^\d{4}$/.test(String(fila?.[t.key] || '').trim()));
+      });
+    });
+
+  const totalJornadas = fechasValidas.length;
+  if (totalJornadas === 0) {
+    if (metaEl) metaEl.textContent = 'Todavía no hay jornadas con cabezas registradas para esta selección.';
+    salidoresEl.innerHTML = '<p class="stats-empty">Sin datos suficientes todavía.</p>';
+    atrasadosEl.innerHTML = '<p class="stats-empty">Sin datos suficientes todavía.</p>';
+    return;
+  }
+
+  const counts = {};
+  const lastSeenIdx = {};
+  for (let i = 0; i < 100; i += 1) {
+    const k = String(i).padStart(2, '0');
+    counts[k] = 0;
+    lastSeenIdx[k] = Infinity;
+  }
+
+  let totalCabezas = 0;
+  fechasValidas.forEach((fechaKey, dayIdx) => {
+    const filas = latestHistorialStatsMap[fechaKey]?.filas || [];
+    filas.forEach((fila) => {
+      if (loteriaFiltro !== 'todas' && fila.loteria !== loteriaFiltro) return;
+      TURNOS_CRONOLOGICOS.forEach((t) => {
+        const val = String(fila?.[t.key] || '').trim();
+        if (/^\d{4}$/.test(val)) {
+          const term = val.slice(-2);
+          counts[term] += 1;
+          if (dayIdx < lastSeenIdx[term]) {
+            lastSeenIdx[term] = dayIdx;
+          }
+          totalCabezas += 1;
+        }
+      });
+    });
+  });
+
+  if (metaEl) {
+    const scopeTxt = loteriaFiltro === 'todas' ? 'todas las loterías' : loteriaFiltro;
+    const jornTxt = totalJornadas === 1 ? '1 jornada registrada' : `las últimas ${totalJornadas} jornadas registradas`;
+    metaEl.textContent = `Calculado sobre ${jornTxt} (${totalCabezas} cabezas · ${scopeTxt}). Tocá cualquier número para calcularlo.`;
+  }
+
+  const allKeys = Object.keys(counts);
+
+  const topSalidores = allKeys
+    .filter((k) => counts[k] > 0)
+    .sort((a, b) => {
+      if (counts[b] !== counts[a]) return counts[b] - counts[a];
+      if (lastSeenIdx[a] !== lastSeenIdx[b]) return lastSeenIdx[a] - lastSeenIdx[b];
+      return Number(a) - Number(b);
+    })
+    .slice(0, 8);
+
+  const topAtrasados = allKeys
+    .slice()
+    .sort((a, b) => {
+      if (lastSeenIdx[b] !== lastSeenIdx[a]) return lastSeenIdx[b] - lastSeenIdx[a];
+      if (counts[a] !== counts[b]) return counts[a] - counts[b];
+      return Number(a) - Number(b);
+    })
+    .slice(0, 8);
+
+  const bindStatsClicks = (container) => {
+    container.querySelectorAll('[data-stat-num]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const num = btn.getAttribute('data-stat-num');
+        const label = btn.getAttribute('data-stat-label');
+        if (typeof window.__ezelarLoadCalculo === 'function') {
+          window.__ezelarLoadCalculo(num, label);
+        }
+      });
+    });
+  };
+
+  salidoresEl.innerHTML = topSalidores
+    .map((num) => {
+      const sueno = getSuenoByLastTwo(num);
+      const nombre = sueno ? sueno.nombre : '';
+      const veces = counts[num] === 1 ? '1 vez' : `${counts[num]} veces`;
+      return `
+        <button type="button" class="stats-item" data-stat-num="${num}" data-stat-label="${nombre}">
+          <span class="stats-item__left">
+            <span class="stats-item__num">${num}</span>
+            <span class="stats-item__name">${nombre}</span>
+          </span>
+          <span class="stats-item__metric stats-item__metric--hot">${veces}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  atrasadosEl.innerHTML = topAtrasados
+    .map((num) => {
+      const sueno = getSuenoByLastTwo(num);
+      const nombre = sueno ? sueno.nombre : '';
+      const idx = lastSeenIdx[num];
+      let atrasoTxt;
+      if (idx === Infinity) {
+        atrasoTxt = `Sin salir en ${totalJornadas} ${totalJornadas === 1 ? 'jornada' : 'jornadas'}`;
+      } else if (idx === 0) {
+        atrasoTxt = 'Última jornada';
+      } else {
+        atrasoTxt = `Hace ${idx} ${idx === 1 ? 'jornada' : 'jornadas'}`;
+      }
+      return `
+        <button type="button" class="stats-item" data-stat-num="${num}" data-stat-label="${nombre}">
+          <span class="stats-item__left">
+            <span class="stats-item__num">${num}</span>
+            <span class="stats-item__name">${nombre}</span>
+          </span>
+          <span class="stats-item__metric stats-item__metric--cold">${atrasoTxt}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  bindStatsClicks(salidoresEl);
+  bindStatsClicks(atrasadosEl);
+}
+
+function initSalidoresYAtrasados() {
+  const selectEl = document.getElementById('statsLoteriaSelect');
+  if (selectEl) {
+    selectEl.addEventListener('change', renderSalidoresYAtrasados);
+  }
+  renderSalidoresYAtrasados();
+}
+
+function initBoletaChecker() {
+  const tabQuini = document.getElementById('checkerTabQuini');
+  const tabLoto = document.getElementById('checkerTabLoto');
+  const sorteoBadge = document.getElementById('checkerSorteoBadge');
+  const numInputs = Array.from(document.querySelectorAll('.checker-num-input'));
+  const plusWrap = document.getElementById('checkerPlusWrap');
+  const plusInput = document.getElementById('checkerPlusInput');
+  const saveBtn = document.getElementById('checkerSaveBtn');
+  const clearBtn = document.getElementById('checkerClearBtn');
+  const saveStatus = document.getElementById('checkerSaveStatus');
+  const resultsEl = document.getElementById('checkerResults');
+
+  if (!tabQuini || !tabLoto || !numInputs.length || !resultsEl) return;
+
+  const STORAGE_KEYS = {
+    quini6: 'ezelar_boleta_quini6_v1',
+    lotoplus: 'ezelar_boleta_lotoplus_v1',
+  };
+
+  let activeGame = 'quini6';
+
+  const normalizeBall = (raw) => {
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 2);
+    if (!digits) return '';
+    const n = Number(digits);
+    if (!Number.isFinite(n) || n > 45) return '';
+    return String(n).padStart(2, '0');
+  };
+
+  const loadSavedForGame = (game) => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS[game]);
+      if (!raw) return { numeros: ['', '', '', '', '', ''], plus: '' };
+      const parsed = JSON.parse(raw);
+      const nums = Array.isArray(parsed?.numeros)
+        ? Array.from({ length: 6 }, (_, i) => normalizeBall(parsed.numeros[i]))
+        : ['', '', '', '', '', ''];
+      const plus = parsed?.plus !== undefined ? String(parsed.plus).replace(/\D/g, '').slice(0, 1) : '';
+      return { numeros: nums, plus };
+    } catch {
+      return { numeros: ['', '', '', '', '', ''], plus: '' };
+    }
+  };
+
+  const applySavedToInputs = () => {
+    const saved = loadSavedForGame(activeGame);
+    numInputs.forEach((inp, i) => {
+      inp.value = saved.numeros[i] || '';
+    });
+    if (plusInput) plusInput.value = saved.plus || '';
+    if (saveStatus) saveStatus.textContent = '';
+  };
+
+  const getUserNumbers = () => {
+    const valid = [];
+    const seen = new Set();
+    numInputs.forEach((inp) => {
+      const norm = normalizeBall(inp.value);
+      if (norm && !seen.has(norm)) {
+        seen.add(norm);
+        valid.push(norm);
+      }
+    });
+    return valid;
+  };
+
+  const renderCheck = () => {
+    const gameData = latestResultadosRaw?.[activeGame];
+    if (sorteoBadge) {
+      sorteoBadge.textContent = gameData?.sorteo
+        ? formatSorteoLabel(gameData.sorteo)
+        : 'Último sorteo oficial';
+    }
+
+    const userNums = getUserNumbers();
+    const userPlusRaw = plusInput ? plusInput.value.replace(/\D/g, '').slice(0, 1) : '';
+
+    if (!gameData || !Array.isArray(gameData.modalidades)) {
+      resultsEl.innerHTML = '<p class="checker-empty">Cargando el último sorteo oficial...</p>';
+      return;
+    }
+
+    if (userNums.length === 0 && (activeGame !== 'lotoplus' || !userPlusRaw)) {
+      resultsEl.innerHTML =
+        '<p class="checker-empty">Ingresá tus números arriba para controlar al instante cuántos aciertos tuviste en cada modalidad.</p>';
+      return;
+    }
+
+    const userSet = new Set(userNums);
+    let html = gameData.modalidades
+      .map((mod) => {
+        const oficiales = (mod.numeros || []).map((n) => String(n).padStart(2, '0'));
+        const matches = oficiales.filter((n) => userSet.has(n));
+        const hitCount = matches.length;
+        const hitLabel = hitCount === 1 ? '1 acierto' : `${hitCount} aciertos`;
+        const matchesTxt = hitCount > 0 ? `Coinciden: ${matches.join(', ')}` : 'Sin coincidencias';
+
+        return `
+          <div class="checker-row ${hitCount > 0 ? 'has-hits' : ''}">
+            <div class="checker-row__info">
+              <div class="checker-row__title">
+                <strong>${mod.nombre}</strong>
+                <span class="checker-hit-badge ${hitCount > 0 ? 'is-hit' : ''}">${hitLabel}</span>
+              </div>
+              <span class="checker-row__matches">${matchesTxt}</span>
+            </div>
+            <div class="balls">
+              ${oficiales
+                .map((n) => `<span class="${userSet.has(n) ? 'ball--hit' : ''}">${n}</span>`)
+                .join('')}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    if (activeGame === 'lotoplus' && gameData.numeroPlus !== undefined) {
+      const plusOficialDigit = String(Number(gameData.numeroPlus));
+      const plusOficialPad = String(gameData.numeroPlus).padStart(2, '0');
+      if (userPlusRaw !== '') {
+        const hitPlus = Number(userPlusRaw) === Number(gameData.numeroPlus);
+        html += `
+          <div class="checker-plus-status ${hitPlus ? 'is-hit' : ''}">
+            ${
+              hitPlus
+                ? `✅ ¡Acertaste el Número Plus (${plusOficialPad})!`
+                : `Número Plus oficial: ${plusOficialPad} · Tu Plus: ${userPlusRaw} (sin acierto)`
+            }
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="checker-plus-status">
+            Número Plus oficial del sorteo: <strong>${plusOficialPad}</strong> (dígitos 0 al 9: ${plusOficialDigit})
+          </div>
+        `;
+      }
+    }
+
+    resultsEl.innerHTML = html;
+  };
+
+  const setActiveGame = (game) => {
+    activeGame = game;
+    const isQuini = activeGame === 'quini6';
+    tabQuini.classList.toggle('is-active', isQuini);
+    tabQuini.setAttribute('aria-selected', String(isQuini));
+    tabLoto.classList.toggle('is-active', !isQuini);
+    tabLoto.setAttribute('aria-selected', String(!isQuini));
+    if (plusWrap) plusWrap.hidden = isQuini;
+    applySavedToInputs();
+    renderCheck();
+  };
+
+  tabQuini.addEventListener('click', () => setActiveGame('quini6'));
+  tabLoto.addEventListener('click', () => setActiveGame('lotoplus'));
+
+  numInputs.forEach((inp, idx) => {
+    inp.addEventListener('input', () => {
+      let digits = inp.value.replace(/\D/g, '').slice(0, 2);
+      if (digits.length === 2 && Number(digits) > 45) {
+        digits = '45';
+      }
+      if (inp.value !== digits) inp.value = digits;
+      if (saveStatus) saveStatus.textContent = '';
+      renderCheck();
+      if (digits.length === 2 && idx < numInputs.length - 1) {
+        numInputs[idx + 1].focus();
+      }
+    });
+    inp.addEventListener('blur', () => {
+      const norm = normalizeBall(inp.value);
+      inp.value = norm;
+      renderCheck();
+    });
+  });
+
+  if (plusInput) {
+    plusInput.addEventListener('input', () => {
+      const d = plusInput.value.replace(/\D/g, '').slice(0, 1);
+      if (plusInput.value !== d) plusInput.value = d;
+      if (saveStatus) saveStatus.textContent = '';
+      renderCheck();
+    });
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const formatted = numInputs.map((inp) => {
+        const norm = normalizeBall(inp.value);
+        inp.value = norm;
+        return norm;
+      });
+      const plusVal = plusInput ? plusInput.value.replace(/\D/g, '').slice(0, 1) : '';
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEYS[activeGame],
+          JSON.stringify({ numeros: formatted, plus: plusVal })
+        );
+        if (saveStatus) saveStatus.textContent = '✓ Jugada guardada en este dispositivo';
+        showPwaToast(
+          activeGame === 'quini6'
+            ? '💾 Jugada de Quini 6 guardada'
+            : '💾 Jugada de Loto Plus guardada'
+        );
+      } catch {
+        showPwaToast('No se pudo guardar en este modo de navegación.');
+      }
+      renderCheck();
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      numInputs.forEach((inp) => {
+        inp.value = '';
+      });
+      if (plusInput) plusInput.value = '';
+      try {
+        window.localStorage.removeItem(STORAGE_KEYS[activeGame]);
+      } catch {
+        // Ignorar
+      }
+      if (saveStatus) saveStatus.textContent = '';
+      renderCheck();
+    });
+  }
+
+  window.__ezelarRefreshBoletaChecker = renderCheck;
+  setActiveGame('quini6');
+}
+
 function initBackToTop() {
   const btn = document.getElementById('backToTopBtn');
   if (!btn) return;
@@ -2591,9 +3073,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyAddress();
   initPozos();
   initResultados();
+  initCompartirCabezas();
+  initBoletaChecker();
   initCalculadora();
   initBuscadorSuenos();
   initGeneradorAzar();
+  initSalidoresYAtrasados();
   initNavidadCountdown();
   initFavoritos();
   initHoroscopo();

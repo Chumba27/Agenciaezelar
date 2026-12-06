@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script>
     (function () {
       try {
@@ -287,11 +287,18 @@
               </div>
             </div>
             <div class="quiniela-table-actions">
+              <button
+                type="button"
+                id="shareCabezasBtn"
+                class="btn btn--secondary btn--sm"
+              >
+                📤 Compartir cabezas
+              </button>
               <a
                 href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--sm"
+                class="btn btn--whatsapp btn--sm quiniela-control-desktop"
               >
                 Controlar boleta
               </a>
@@ -401,14 +408,14 @@
           </div>
 
           <div class="table-wa-hook">
-            <span>🎯 ¿Tenés dudas con tu ticket? Te ayudamos a controlar tu boleta.</span>
+            <span>🎯 ¿Tenés dudas con tu ticket?</span>
             <a
-              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta"
+              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20mi%20boleta%20de%20Quiniela"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--whatsapp btn--sm"
             >
-              Controlar mi boleta →
+              Controlar boleta
             </a>
           </div>
         </div>
@@ -509,6 +516,79 @@
           </article>
         </div>
 
+        <!-- Controlador rápido de Quini 6 y Loto Plus -->
+        <div class="boleta-checker-card" id="boletaCheckerCard">
+          <div class="boleta-checker__head">
+            <div>
+              <span class="tool-card__badge">🎟️ Control instantáneo</span>
+              <h3>Controlá tu boleta de Quini 6 y Loto Plus</h3>
+            </div>
+            <span class="result-badge" id="checkerSorteoBadge">Cargando sorteo...</span>
+          </div>
+
+          <div class="calc-tabs checker-tabs" role="tablist" aria-label="Elegir juego a controlar">
+            <button
+              type="button"
+              id="checkerTabQuini"
+              class="calc-tab is-active"
+              role="tab"
+              aria-selected="true"
+            >
+              🎱 Quini 6
+            </button>
+            <button
+              type="button"
+              id="checkerTabLoto"
+              class="calc-tab"
+              role="tab"
+              aria-selected="false"
+            >
+              🍀 Loto Plus
+            </button>
+          </div>
+
+          <div class="checker-form">
+            <p class="checker-form__label">Ingresá tus 6 números (del 00 al 45):</p>
+            <div class="checker-inputs-grid" role="group" aria-label="Tus 6 números de la boleta">
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="0" placeholder="01" aria-label="Número 1" autocomplete="off" />
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="1" placeholder="02" aria-label="Número 2" autocomplete="off" />
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="2" placeholder="03" aria-label="Número 3" autocomplete="off" />
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="3" placeholder="04" aria-label="Número 4" autocomplete="off" />
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="4" placeholder="05" aria-label="Número 5" autocomplete="off" />
+              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="5" placeholder="06" aria-label="Número 6" autocomplete="off" />
+            </div>
+
+            <div class="checker-plus-row" id="checkerPlusWrap" hidden>
+              <label for="checkerPlusInput">Número Plus (0 al 9, opcional):</label>
+              <input
+                type="text"
+                inputmode="numeric"
+                maxlength="1"
+                id="checkerPlusInput"
+                class="checker-plus-input"
+                placeholder="0-9"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="checker-actions">
+              <button type="button" id="checkerSaveBtn" class="btn btn--primary btn--sm">
+                💾 Guardar mi jugada
+              </button>
+              <button type="button" id="checkerClearBtn" class="btn btn--secondary btn--sm">
+                ✕ Limpiar
+              </button>
+              <span class="checker-save-status" id="checkerSaveStatus" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="checker-results" id="checkerResults" aria-live="polite"></div>
+
+          <p class="checker-disclaimer">
+            ℹ️ Control de carácter informativo. La validez oficial de los premios corresponde únicamente a la boleta física emitida por la agencia.
+          </p>
+        </div>
+
         <p class="results-disclaimer">
           ℹ️ Resultados de carácter informativo. Únicamente tienen validez oficial los extractos publicados por cada Lotería.
         </p>
@@ -538,7 +618,7 @@
                 role="tab"
                 aria-selected="true"
               >
-                🎯 Jugada Directa
+                🎯 Directa
               </button>
               <button
                 type="button"
@@ -566,7 +646,12 @@
                     placeholder="Ej: 7, 48, 511, 4511"
                     autocomplete="off"
                   />
-                  <small id="calcCifrasHint">Detectado: 2 cifras (Ambo)</small>
+                  <div class="calc-num-actions">
+                    <button type="button" id="calcInvertBtn" class="calc-inline-btn">
+                      🔁 Invertir (espejo)
+                    </button>
+                  </div>
+                  <small id="calcCifrasHint">Detectado: 2 cifras (Ambo) · 🌙 48 — Muerto que habla</small>
                 </div>
 
                 <div class="calc-field">
@@ -639,6 +724,12 @@
                 value="1000"
                 placeholder="Ej: 1000"
               />
+              <div class="calc-monto-chips" role="group" aria-label="Montos rápidos">
+                <button type="button" class="calc-monto-chip" data-calc-monto="500">$500</button>
+                <button type="button" class="calc-monto-chip is-active" data-calc-monto="1000">$1.000</button>
+                <button type="button" class="calc-monto-chip" data-calc-monto="2000">$2.000</button>
+                <button type="button" class="calc-monto-chip" data-calc-monto="5000">$5.000</button>
+              </div>
             </div>
 
             <!-- Resultado -->
@@ -883,6 +974,40 @@
             </button>
           </article>
         </div>
+
+        <!-- Tarjeta 3: Salidores y Atrasados (Estadística propia con historial) -->
+        <article class="tool-card stats-card" id="estadisticasCard">
+          <div class="stats-card__head">
+            <div class="tool-card__head">
+              <span class="tool-card__badge">📊 Estadística propia</span>
+              <h3>📊 Salidores y Atrasados (Cabezas)</h3>
+              <p id="statsMeta">Calculando sobre el historial de jornadas registradas...</p>
+            </div>
+            <div class="stats-filter">
+              <label for="statsLoteriaSelect">Lotería</label>
+              <select id="statsLoteriaSelect" aria-label="Filtrar estadística por lotería">
+                <option value="todas">Todas las loterías</option>
+                <option value="Ciudad">Ciudad</option>
+                <option value="Provincia">Provincia</option>
+                <option value="Santa Fe">Santa Fe</option>
+                <option value="Córdoba">Córdoba</option>
+                <option value="Entre Ríos">Entre Ríos</option>
+                <option value="Montevideo">Montevideo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stats-col">
+              <h4 class="stats-col__title">🔥 Más Salidores (2 cifras)</h4>
+              <div class="stats-list" id="statsSalidoresList"></div>
+            </div>
+            <div class="stats-col">
+              <h4 class="stats-col__title">⏳ Más Atrasados (2 cifras)</h4>
+              <div class="stats-list" id="statsAtrasadosList"></div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -2013,7 +2138,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->
