@@ -795,7 +795,8 @@ a {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.24;
+  opacity: 0.78;
+  filter: saturate(1.12);
   pointer-events: none;
   z-index: 0;
 }
@@ -815,9 +816,9 @@ a {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.72) 52%,
-    rgba(255, 255, 255, 0.80) 100%
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(255, 255, 255, 0.30) 100%
   );
   pointer-events: none;
   z-index: 0;
@@ -829,11 +830,31 @@ a {
   z-index: 1;
 }
 
+.result-card--quini6 .result-card__head,
+.result-card--lotoplus .result-card__head {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(0, 0, 150, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 .result-card--quini6 .quini-row,
 .result-card--lotoplus .quini-row {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(0, 0, 150, 0.08);
-  backdrop-filter: blur(2px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.result-card--lotoplus .loto-plus-extra {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  border-top: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .result-card__head {
