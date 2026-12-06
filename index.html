@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script>
     (function () {
       try {
@@ -103,6 +103,15 @@
     <p class="app-splash__foot">Alvear 1395, Ituzaingó · Leg. 743653</p>
     <div class="app-splash__stripe app-splash__stripe--bottom" aria-hidden="true"></div>
   </div>
+  <!-- Barra fija superior de cuenta regresiva al próximo sorteo de Quiniela -->
+  <div class="draw-countdown-bar" id="drawCountdownBar" role="status" aria-live="off">
+    <div class="container draw-countdown-bar__inner">
+      <span class="draw-countdown-bar__text" id="drawCountdownText">
+        ⏱️ Calculando próximo sorteo de Quiniela...
+      </span>
+    </div>
+  </div>
+
   <!-- Barra superior de confianza -->
   <div class="top-bar">
     <div class="container top-bar__inner">
@@ -129,6 +138,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <a href="#resultados">Resultados</a>
         <a href="#calculadora">Calculadora</a>
+        <a href="#herramientas">Herramientas</a>
         <a href="#favoritos">Favoritos</a>
         <a href="#juegos">Juegos</a>
         <a href="#gordo-navidad">Gordo de Navidad</a>
@@ -773,6 +783,109 @@
       </div>
     </section>
 
+    <!-- Herramientas Diarias: Tabla de los Sueños + Generador al Azar -->
+    <section id="herramientas" class="section section--light">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">🛠️ Herramientas Diarias</span>
+          <h2>Tabla de los Sueños y Generador al Azar</h2>
+          <p>
+            Buscá el significado de tu sueño del 00 al 99 o generá tu número de la suerte y pasalo
+            directo a la calculadora.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tarjeta 1: Buscador de la Tabla de los Sueños -->
+          <article class="tool-card tool-card--suenos">
+            <div class="tool-card__head">
+              <span class="tool-card__badge">🌙 00 al 99</span>
+              <h3>Buscador de la Tabla de los Sueños</h3>
+              <p>Buscá por palabra (ej. vaca, perro, plata) o por número (ej. 54, 754).</p>
+            </div>
+
+            <div class="suenos-search">
+              <label for="suenosInput" class="sr-only">Buscar sueño o número</label>
+              <div class="suenos-search__box">
+                <span class="suenos-search__icon" aria-hidden="true">🔍</span>
+                <input
+                  type="text"
+                  id="suenosInput"
+                  placeholder="Ej: vaca, dinero, 48, 754..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="suenosClearBtn"
+                  class="suenos-search__clear"
+                  aria-label="Limpiar búsqueda"
+                  hidden
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="suenos-quick-chips" aria-label="Búsquedas rápidas">
+                <button type="button" class="suenos-chip" data-sueno-query="vaca">54 Vaca</button>
+                <button type="button" class="suenos-chip" data-sueno-query="dinero">32 Dinero</button>
+                <button type="button" class="suenos-chip" data-sueno-query="perro">06 Perro</button>
+                <button type="button" class="suenos-chip" data-sueno-query="48">48 Muerto que habla</button>
+              </div>
+            </div>
+
+            <div id="suenosResults" class="suenos-results" aria-live="polite"></div>
+
+            <div class="suenos-full-wrap">
+              <button
+                type="button"
+                id="suenosToggleAllBtn"
+                class="suenos-toggle-btn"
+                aria-expanded="false"
+                aria-controls="suenosFullTable"
+              >
+                📖 Ver tabla completa (00 al 99)
+              </button>
+              <div id="suenosFullTable" class="suenos-full-table" hidden></div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Generador de Números al Azar con Completado Inteligente -->
+          <article class="tool-card tool-card--azar">
+            <div class="tool-card__head">
+              <span class="tool-card__badge tool-card__badge--green">🎲 Completado inteligente</span>
+              <h3>Generador de Números al Azar</h3>
+              <p>
+                Elegí la cantidad de cifras. Si pedís más cifras sobre el número actual, lo
+                completamos agregando dígitos adelante.
+              </p>
+            </div>
+
+            <div class="azar-display" aria-live="polite">
+              <span class="azar-display__label" id="azarLabel">Tocá una opción para tirar</span>
+              <div class="azar-display__number" id="azarNumber">—</div>
+              <div class="azar-display__sueno" id="azarSueno" hidden></div>
+              <div class="azar-display__feedback" id="azarFeedback" hidden></div>
+            </div>
+
+            <div class="azar-cifras-grid" role="group" aria-label="Elegir cantidad de cifras">
+              <button type="button" class="azar-cifra-btn" data-azar-cifras="1">1 cifra</button>
+              <button type="button" class="azar-cifra-btn" data-azar-cifras="2">2 cifras</button>
+              <button type="button" class="azar-cifra-btn" data-azar-cifras="3">3 cifras</button>
+              <button type="button" class="azar-cifra-btn" data-azar-cifras="4">4 cifras</button>
+            </div>
+
+            <button
+              type="button"
+              id="azarCalcBtn"
+              class="btn btn--whatsapp btn--full azar-calc-btn"
+              disabled
+            >
+              🧮 Calcular este número
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Favoritos y Chances de Hoy -->
     <section id="favoritos" class="section section--gray">
       <div class="container">
@@ -1012,61 +1125,6 @@
             </div>
             <p>Cartones oficiales con premios millonarios, viajes, autos y casas.</p>
             <span class="game-card__cta">Consultar info →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Atención y consultas -->
-    <section id="como-jugar" class="section section--light">
-      <div class="container">
-        <div class="section__header">
-          <span class="eyebrow">Atención cercana y oficial</span>
-          <h2>Resultados, pozos y control de boletas</h2>
-          <p>Todo lo que necesitás saber, con el respaldo de una Agencia Oficial de Ituzaingó.</p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-card__num">1</div>
-            <h3>Consultá resultados y pozos</h3>
-            <p>
-              Mirá la pizarra de Quiniela actualizada en cada turno, Quini 6, Loto Plus y todos los pozos estimados.
-            </p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-card__num">2</div>
-            <h3>Te atendemos rápido</h3>
-            <p>
-              Te atendemos de lunes a sábados de 9 a 20 hs con información oficial y actualizada.
-            </p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-card__num">3</div>
-            <h3>Controlá tus boletas</h3>
-            <p>
-              ¿Tenés dudas con una boleta? Te ayudamos a controlarla y te esperamos en Alvear 1395 para cobrar seguro.
-            </p>
-          </article>
-        </div>
-
-        <div class="trust-banner">
-          <div>
-            <h3>🏛️ Respaldo de Agencia Oficial</h3>
-            <p>
-              Respaldo de <strong>Lotería de la Provincia de Buenos Aires</strong>. Más de 30 años
-              atendiendo a los vecinos de Ituzaingó con seriedad y confianza.
-            </p>
-          </div>
-          <a
-            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20controlar%20una%20boleta"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--whatsapp btn--lg"
-          >
-            Controlar boleta
           </a>
         </div>
       </div>
@@ -1618,7 +1676,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

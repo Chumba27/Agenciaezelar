@@ -16,6 +16,7 @@
   --radius-lg: 20px;
   --shadow-sm: 0 4px 14px rgba(0, 0, 150, 0.06);
   --shadow-md: 0 12px 32px rgba(0, 0, 150, 0.12);
+  --countdown-bar-h: 34px;
 }
 
 *,
@@ -43,10 +44,15 @@ body {
 .hero__grid > *,
 .results-grid > *,
 .favoritos-grid > *,
+.tools-grid > *,
 .location-grid > *,
 .promo-navidad__card > *,
 .quiniela-table-card {
   min-width: 0;
+}
+
+section[id] {
+  scroll-margin-top: 108px;
 }
 
 h1, h2, h3, .brand__name {
@@ -79,6 +85,48 @@ a {
 .container {
   width: min(1140px, 92%);
   margin-inline: auto;
+}
+
+/* Barra fija de cuenta regresiva al próximo sorteo */
+.draw-countdown-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--countdown-bar-h);
+  background: var(--azul-oscuro);
+  color: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(255, 205, 0, 0.28);
+  display: flex;
+  align-items: center;
+}
+
+.draw-countdown-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.draw-countdown-bar__text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.draw-countdown__time {
+  color: var(--amarillo);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-day-short {
+  display: none;
 }
 
 /* Top bar */
@@ -130,7 +178,7 @@ a {
 /* Header */
 .header {
   position: sticky;
-  top: 0;
+  top: var(--countdown-bar-h);
   z-index: 40;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -1201,6 +1249,434 @@ a {
   white-space: nowrap;
 }
 
+/* Herramientas Diarias: Tabla de los Sueños + Generador al Azar */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.tool-card {
+  background: var(--blanco);
+  border: 1.5px solid var(--gris-borde);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tool-card__head h3 {
+  font-size: 1.24rem;
+  color: var(--azul-loteria);
+  margin: 0.45rem 0 0.3rem;
+}
+
+.tool-card__head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--gris-texto);
+}
+
+.tool-card__badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 150, 0.08);
+  color: var(--azul-loteria);
+}
+
+.tool-card__badge--green {
+  background: rgba(80, 190, 0, 0.16);
+  color: #214e00;
+}
+
+/* Buscador de Sueños */
+.suenos-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.suenos-search__box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--gris-borde);
+  background: var(--blanco);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.suenos-search__box:focus-within {
+  border-color: var(--azul-loteria);
+  box-shadow: 0 0 0 3px rgba(0, 0, 150, 0.1);
+}
+
+.suenos-search__icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.suenos-search__box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--texto-oscuro);
+  padding: 0.28rem 0;
+}
+
+.suenos-search__clear {
+  border: 0;
+  background: var(--gris-fondo);
+  color: var(--gris-texto);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.suenos-search__clear:hover {
+  background: var(--gris-borde);
+  color: var(--texto-oscuro);
+}
+
+.suenos-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.suenos-chip {
+  border: 1px solid rgba(0, 0, 150, 0.18);
+  background: var(--gris-fondo);
+  color: var(--azul-oscuro);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.suenos-chip:hover {
+  background: var(--azul-loteria);
+  border-color: var(--azul-loteria);
+  color: var(--blanco);
+}
+
+.suenos-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.suenos-empty {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: var(--gris-fondo);
+  color: var(--gris-texto);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sueno-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  background: var(--gris-fondo);
+  border: 1px solid var(--gris-borde);
+}
+
+.sueno-row__left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.sueno-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 0.45rem;
+  border-radius: 9px;
+  background: var(--azul-loteria);
+  color: var(--amarillo);
+  font-size: 0.96rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.sueno-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sueno-info strong {
+  font-size: 0.94rem;
+  color: var(--texto-oscuro);
+  line-height: 1.25;
+}
+
+.sueno-info small {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gris-texto);
+}
+
+.sueno-calc-btn {
+  border: 1.5px solid rgba(0, 110, 50, 0.28);
+  background: rgba(80, 190, 0, 0.14);
+  color: #163d00;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.38rem 0.68rem;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.sueno-calc-btn:hover {
+  background: var(--verde-loteria-hover);
+  border-color: var(--verde-loteria-hover);
+  color: var(--blanco);
+}
+
+.suenos-full-wrap {
+  border-top: 1px dashed var(--gris-borde);
+  padding-top: 0.85rem;
+}
+
+.suenos-toggle-btn {
+  width: 100%;
+  border: 1.5px solid rgba(0, 0, 150, 0.22);
+  background: var(--gris-fondo);
+  color: var(--azul-loteria);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.58rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.suenos-toggle-btn:hover {
+  background: var(--azul-loteria);
+  border-color: var(--azul-loteria);
+  color: var(--blanco);
+}
+
+.suenos-full-table {
+  margin-top: 0.75rem;
+  max-height: 320px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding-right: 0.2rem;
+}
+
+.suenos-full-table[hidden] {
+  display: none;
+}
+
+.sueno-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 9px;
+  background: var(--gris-fondo);
+  border: 1px solid var(--gris-borde);
+  min-width: 0;
+}
+
+.sueno-mini__left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.sueno-mini__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--azul-loteria);
+  color: var(--amarillo);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.sueno-mini__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sueno-mini__btn {
+  border: 1px solid rgba(0, 110, 50, 0.28);
+  background: rgba(80, 190, 0, 0.15);
+  color: #163d00;
+  border-radius: 7px;
+  padding: 0.22rem 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sueno-mini__btn:hover {
+  background: var(--verde-loteria-hover);
+  color: var(--blanco);
+}
+
+/* Generador al Azar */
+.azar-display {
+  padding: 1.3rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--azul-loteria) 0%, var(--azul-oscuro) 100%);
+  color: var(--blanco);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 158px;
+  justify-content: center;
+}
+
+.azar-display__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.azar-display__number {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(2.5rem, 6.5vw, 3.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  line-height: 1.08;
+  color: var(--blanco);
+  min-height: 1.15em;
+}
+
+.azar-digits__added {
+  color: var(--amarillo);
+  text-shadow: 0 0 18px rgba(255, 205, 0, 0.42);
+  border-bottom: 3px solid rgba(255, 205, 0, 0.78);
+  padding-bottom: 1px;
+}
+
+.azar-digits__base {
+  color: var(--blanco);
+}
+
+.azar-display__sueno {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--blanco);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.azar-display__feedback {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fef08a;
+  line-height: 1.35;
+  max-width: 38ch;
+}
+
+.azar-cifras-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.azar-cifra-btn {
+  min-height: 48px;
+  padding: 0.6rem 0.45rem;
+  border-radius: 11px;
+  border: 2px solid rgba(0, 0, 150, 0.2);
+  background: var(--gris-fondo);
+  color: var(--azul-oscuro);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.azar-cifra-btn:hover {
+  border-color: var(--azul-loteria);
+  background: rgba(0, 0, 150, 0.08);
+}
+
+.azar-cifra-btn:active {
+  transform: scale(0.97);
+}
+
+.azar-cifra-btn.is-active {
+  background: var(--azul-loteria);
+  border-color: var(--azul-loteria);
+  color: var(--blanco);
+  box-shadow: 0 6px 14px rgba(0, 0, 150, 0.2);
+}
+
+.azar-calc-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Favoritos y Chances */
 .favoritos-showcase {
   display: flex;
@@ -2196,6 +2672,7 @@ a {
   .results-grid,
   .promo-navidad__card,
   .favoritos-grid,
+  .tools-grid,
   .calc-grid {
     grid-template-columns: 1fr;
   }
@@ -2345,7 +2822,8 @@ a {
   }
 
   .calc-card,
-  .calc-ref-card {
+  .calc-ref-card,
+  .tool-card {
     padding: 1rem;
   }
 
@@ -2531,7 +3009,31 @@ a {
   }
 }
 
+@media (max-width: 480px) {
+  .cd-day-full,
+  .cd-hs {
+    display: none;
+  }
+
+  .cd-day-short {
+    display: inline;
+  }
+
+  .draw-countdown-bar__text {
+    font-size: clamp(0.68rem, 3.05vw, 0.79rem);
+    letter-spacing: -0.012em;
+  }
+}
+
 @media (max-width: 420px) {
+  .azar-cifras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .suenos-full-table {
+    grid-template-columns: 1fr;
+  }
+
   .calc-ref-table--directa thead {
     display: none;
   }

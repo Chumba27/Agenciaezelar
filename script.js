@@ -298,6 +298,7 @@ const FERIADOS_MOTIVOS_DEFAULT = {
 
 let feriadosSinQuinielaSet = new Set(FERIADOS_SIN_QUINIELA_DEFAULT);
 let feriadosMotivosMap = { ...FERIADOS_MOTIVOS_DEFAULT };
+let feriadosLoadPromise = null;
 
 function normalizarFechaStr(fechaStr) {
   const m = String(fechaStr || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
@@ -318,23 +319,157 @@ function esDiaSinQuiniela(fechaStr) {
   return esDomingoAR(norm) || feriadosSinQuinielaSet.has(norm);
 }
 
-async function cargarFeriadosConfig() {
-  try {
-    const res = await fetch(`feriados.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) return;
-    const cfg = await res.json();
-    if (Array.isArray(cfg?.feriadosSinQuiniela)) {
-      feriadosSinQuinielaSet = new Set(cfg.feriadosSinQuiniela.map(normalizarFechaStr));
+async function cargarFeriadosConfig(forceRefresh = false) {
+  if (!forceRefresh && feriadosLoadPromise) {
+    return feriadosLoadPromise;
+  }
+  const run = (async () => {
+    try {
+      const res = await fetch(`feriados.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (Array.isArray(cfg?.feriadosSinQuiniela)) {
+        feriadosSinQuinielaSet = new Set(cfg.feriadosSinQuiniela.map(normalizarFechaStr));
+      }
+      if (cfg?.motivos && typeof cfg.motivos === 'object') {
+        feriadosMotivosMap = {};
+        Object.entries(cfg.motivos).forEach(([k, v]) => {
+          feriadosMotivosMap[normalizarFechaStr(k)] = String(v);
+        });
+      }
+    } catch {
+      // Mantiene la lista por defecto si no hay conexión o se abre local.
     }
-    if (cfg?.motivos && typeof cfg.motivos === 'object') {
-      feriadosMotivosMap = {};
-      Object.entries(cfg.motivos).forEach(([k, v]) => {
-        feriadosMotivosMap[normalizarFechaStr(k)] = String(v);
-      });
+  })();
+  feriadosLoadPromise = run;
+  return run;
+}
+
+function getSimulatedHoraParam() {
+  try {
+    const val = new URLSearchParams(window.location.search).get('simularHora');
+    if (!val) return null;
+    const m = val.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (!m) return null;
+    const h = Number(m[1]);
+    const mi = Number(m[2]);
+    const s = Number(m[3] || 0);
+    if (h >= 0 && h <= 23 && mi >= 0 && mi <= 59 && s >= 0 && s <= 59) {
+      return { h, mi, s };
     }
   } catch {
-    // Mantiene la lista por defecto si no hay conexión o se abre local.
+    // Ignorar
   }
+  return null;
+}
+
+function initDrawCountdown() {
+  const textEl = document.getElementById('drawCountdownText');
+  if (!textEl) return;
+
+  const TURNOS_QUINIELA = [
+    { nombre: 'La Previa', hora: 10, min: 15, label: '10:15' },
+    { nombre: 'Primera', hora: 12, min: 0, label: '12:00' },
+    { nombre: 'Matutina', hora: 15, min: 0, label: '15:00' },
+    { nombre: 'Vespertina', hora: 18, min: 0, label: '18:00' },
+    { nombre: 'Nocturna', hora: 21, min: 0, label: '21:00' },
+  ];
+  const DIAS_FULL = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const DIAS_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const simFecha = getSimulatedFechaParam();
+  const simHora = getSimulatedHoraParam();
+  const simBaseRealMs = Date.now();
+
+  const getNowARClock = () => {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(now);
+
+    let year = Number(parts.find((p) => p.type === 'year')?.value);
+    let month = Number(parts.find((p) => p.type === 'month')?.value);
+    let day = Number(parts.find((p) => p.type === 'day')?.value);
+    let hour = Number(parts.find((p) => p.type === 'hour')?.value) % 24;
+    let min = Number(parts.find((p) => p.type === 'minute')?.value) || 0;
+    let sec = Number(parts.find((p) => p.type === 'second')?.value) || 0;
+
+    if (simFecha) {
+      const [sd, sm, sy] = simFecha.split('/').map(Number);
+      day = sd;
+      month = sm;
+      year = sy;
+    }
+
+    let nowMs = Date.UTC(year, month - 1, day, hour, min, sec);
+    if (simHora) {
+      const elapsedSec = Math.floor((Date.now() - simBaseRealMs) / 1000);
+      nowMs = Date.UTC(year, month - 1, day, simHora.h, simHora.mi, simHora.s) + elapsedSec * 1000;
+    }
+
+    const dt = new Date(nowMs);
+    return {
+      nowMs,
+      year: dt.getUTCFullYear(),
+      month: dt.getUTCMonth() + 1,
+      day: dt.getUTCDate(),
+    };
+  };
+
+  const formatCountdown = (diffSec) => {
+    const safe = Math.max(0, diffSec);
+    const hrs = Math.floor(safe / 3600);
+    const mins = Math.floor((safe % 3600) / 60);
+    const secs = safe % 60;
+    if (hrs > 0) {
+      return `${hrs}h ${pad2(mins)}m ${pad2(secs)}s`;
+    }
+    return `${pad2(mins)}m ${pad2(secs)}s`;
+  };
+
+  const renderCountdown = () => {
+    const { nowMs, year, month, day } = getNowARClock();
+    const todayStr = `${pad2(day)}/${pad2(month)}/${year}`;
+
+    if (!esDiaSinQuiniela(todayStr)) {
+      for (const turno of TURNOS_QUINIELA) {
+        const targetMs = Date.UTC(year, month - 1, day, turno.hora, turno.min, 0);
+        if (targetMs > nowMs) {
+          const diffSec = Math.floor((targetMs - nowMs) / 1000);
+          textEl.innerHTML = `⏱️ Próx. sorteo: ${turno.nombre} (${turno.label}<span class="cd-hs"> hs</span>) · en <strong class="draw-countdown__time">${formatCountdown(diffSec)}</strong>`;
+          return;
+        }
+      }
+    }
+
+    // Ya pasó la Nocturna (21:00 hs) o hoy es domingo/feriado sin Quiniela: buscar próxima jornada hábil
+    for (let offset = 1; offset <= 15; offset += 1) {
+      const cand = new Date(Date.UTC(year, month - 1, day + offset, 10, 15, 0));
+      const cDay = pad2(cand.getUTCDate());
+      const cMonth = pad2(cand.getUTCMonth() + 1);
+      const cYear = cand.getUTCFullYear();
+      const candStr = `${cDay}/${cMonth}/${cYear}`;
+      if (!esDiaSinQuiniela(candStr)) {
+        const dow = cand.getUTCDay();
+        const diffSec = Math.floor((cand.getTime() - nowMs) / 1000);
+        textEl.innerHTML = `⏱️ Próx. sorteo: <span class="cd-day-full">${DIAS_FULL[dow]}</span><span class="cd-day-short">${DIAS_SHORT[dow]}</span> ${cDay}/${cMonth} · La Previa (10:15<span class="cd-hs"> hs</span>) · en <strong class="draw-countdown__time">${formatCountdown(diffSec)}</strong>`;
+        return;
+      }
+    }
+  };
+
+  cargarFeriadosConfig().finally(() => {
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  });
 }
 
 function getSimulatedFechaParam() {
@@ -1615,6 +1750,417 @@ function initCalculadora() {
   };
 }
 
+const TABLA_SUENOS = [
+  { num: '00', nombre: 'Huevos', sinonimos: 'huevo' },
+  { num: '01', nombre: 'Agua', sinonimos: 'rio mar' },
+  { num: '02', nombre: 'Niño', sinonimos: 'bebe chico nene criatura' },
+  { num: '03', nombre: 'San Cono', sinonimos: 'santo' },
+  { num: '04', nombre: 'La Cama', sinonimos: 'dormir colchon' },
+  { num: '05', nombre: 'Gato', sinonimos: 'felino michi' },
+  { num: '06', nombre: 'Perro', sinonimos: 'cachorro mascota' },
+  { num: '07', nombre: 'Revólver', sinonimos: 'arma pistola tiro' },
+  { num: '08', nombre: 'Incendio', sinonimos: 'fuego quemar' },
+  { num: '09', nombre: 'Arroyo', sinonimos: 'riacho corriente' },
+  { num: '10', nombre: 'La Leche', sinonimos: 'canon cañon lacteo' },
+  { num: '11', nombre: 'Minero', sinonimos: 'palito mina' },
+  { num: '12', nombre: 'Soldado', sinonimos: 'militar ejercito' },
+  { num: '13', nombre: 'La Yeta', sinonimos: 'mala suerte' },
+  { num: '14', nombre: 'Borracho', sinonimos: 'ebrio alcohol' },
+  { num: '15', nombre: 'Niña Bonita', sinonimos: 'chica joven quince' },
+  { num: '16', nombre: 'Anillo', sinonimos: 'alianza compromiso' },
+  { num: '17', nombre: 'Desgracia', sinonimos: 'accidente tragedia' },
+  { num: '18', nombre: 'Sangre', sinonimos: 'herida rojo' },
+  { num: '19', nombre: 'Pescado', sinonimos: 'pez pesca' },
+  { num: '20', nombre: 'La Fiesta', sinonimos: 'festejo baile cumpleanos' },
+  { num: '21', nombre: 'La Mujer', sinonimos: 'dama esposa senora' },
+  { num: '22', nombre: 'El Loco', sinonimos: 'locura demente' },
+  { num: '23', nombre: 'Cocinero', sinonimos: 'mariposa cocina chef' },
+  { num: '24', nombre: 'Caballo', sinonimos: 'yegua potro' },
+  { num: '25', nombre: 'Gallina', sinonimos: 'pollo ave' },
+  { num: '26', nombre: 'La Misa', sinonimos: 'iglesia rezar' },
+  { num: '27', nombre: 'El Peine', sinonimos: 'pelo cabello cepillo' },
+  { num: '28', nombre: 'El Cerro', sinonimos: 'montana sierra' },
+  { num: '29', nombre: 'San Pedro', sinonimos: 'santo llave cielo' },
+  { num: '30', nombre: 'Santa Rosa', sinonimos: 'tormenta santa' },
+  { num: '31', nombre: 'La Luz', sinonimos: 'sol lampara brillo' },
+  { num: '32', nombre: 'Dinero', sinonimos: 'plata billete moneda guita efectivo sueldo' },
+  { num: '33', nombre: 'Cristo', sinonimos: 'jesus cruz dios' },
+  { num: '34', nombre: 'Cabeza', sinonimos: 'craneo mente' },
+  { num: '35', nombre: 'Pajarito', sinonimos: 'pajaro ave volar' },
+  { num: '36', nombre: 'Manteca', sinonimos: 'mantequilla' },
+  { num: '37', nombre: 'Dentista', sinonimos: 'dientes muela eucaliptus' },
+  { num: '38', nombre: 'Piedras', sinonimos: 'aceite roca' },
+  { num: '39', nombre: 'Lluvia', sinonimos: 'tormenta agua paraguas' },
+  { num: '40', nombre: 'Cura', sinonimos: 'sacerdote padre' },
+  { num: '41', nombre: 'Cucho', sinonimos: 'cuchillo faca puñal' },
+  { num: '42', nombre: 'Zapatilla', sinonimos: 'zapatos calzado joyas' },
+  { num: '43', nombre: 'Balcón', sinonimos: 'ventana terraza' },
+  { num: '44', nombre: 'La Cárcel', sinonimos: 'preso prision rejas' },
+  { num: '45', nombre: 'El Vino', sinonimos: 'bebida copa uva' },
+  { num: '46', nombre: 'Tomates', sinonimos: 'tomate verdura' },
+  { num: '47', nombre: 'Muerto', sinonimos: 'fallecido difunto muerte' },
+  { num: '48', nombre: 'Muerto que habla', sinonimos: 'difunto fantasma espiritu' },
+  { num: '49', nombre: 'La Carne', sinonimos: 'asado bife' },
+  { num: '50', nombre: 'El Pan', sinonimos: 'panaderia comida' },
+  { num: '51', nombre: 'Serrucho', sinonimos: 'sierra herramienta carpintero' },
+  { num: '52', nombre: 'Madre e Hijo', sinonimos: 'mama madre hijo familia' },
+  { num: '53', nombre: 'El Barco', sinonimos: 'buque nave mar' },
+  { num: '54', nombre: 'La Vaca', sinonimos: 'vaca ganado campo' },
+  { num: '55', nombre: 'La Música', sinonimos: 'gallegos cancion instrumento' },
+  { num: '56', nombre: 'La Caída', sinonimos: 'caer tropiezo golpe' },
+  { num: '57', nombre: 'El Jorobado', sinonimos: 'joroba espalda' },
+  { num: '58', nombre: 'Ahogado', sinonimos: 'ahogarse agua' },
+  { num: '59', nombre: 'Las Plantas', sinonimos: 'planta arbol jardin hojas' },
+  { num: '60', nombre: 'La Virgen', sinonimos: 'maria santa' },
+  { num: '61', nombre: 'Escopeta', sinonimos: 'rifle arma caza' },
+  { num: '62', nombre: 'Inundación', sinonimos: 'agua lluvia desborde' },
+  { num: '63', nombre: 'Casamiento', sinonimos: 'boda novios matrimonio' },
+  { num: '64', nombre: 'Llanto', sinonimos: 'llorar lagrimas tristeza' },
+  { num: '65', nombre: 'El Cazador', sinonimos: 'caza' },
+  { num: '66', nombre: 'Lombrices', sinonimos: 'gusano lombriz' },
+  { num: '67', nombre: 'Mordida', sinonimos: 'vibora serpiente morder' },
+  { num: '68', nombre: 'Sobrinos', sinonimos: 'sobrino familia' },
+  { num: '69', nombre: 'Vicios', sinonimos: 'vicio' },
+  { num: '70', nombre: 'Muerto Sueño', sinonimos: 'dormir sueno muerto' },
+  { num: '71', nombre: 'Excremento', sinonimos: 'caca bosta' },
+  { num: '72', nombre: 'Sorpresa', sinonimos: 'regalo asombro' },
+  { num: '73', nombre: 'Hospital', sinonimos: 'clinica sanatorio enfermo' },
+  { num: '74', nombre: 'Gente Negra', sinonimos: 'negro personas' },
+  { num: '75', nombre: 'Los Besos', sinonimos: 'beso payaso amor' },
+  { num: '76', nombre: 'Las Llamas', sinonimos: 'fuego incendio llama' },
+  { num: '77', nombre: 'Piernas de Mujer', sinonimos: 'piernas pierna' },
+  { num: '78', nombre: 'Ramera', sinonimos: 'prostituta' },
+  { num: '79', nombre: 'Ladrón', sinonimos: 'robo chorro asalto' },
+  { num: '80', nombre: 'La Bocha', sinonimos: 'pelota bochas bola' },
+  { num: '81', nombre: 'Las Flores', sinonimos: 'flor ramo rosa' },
+  { num: '82', nombre: 'La Pelea', sinonimos: 'discusion lucha golpe' },
+  { num: '83', nombre: 'Mal Tiempo', sinonimos: 'tormenta viento clima' },
+  { num: '84', nombre: 'La Iglesia', sinonimos: 'templo capilla' },
+  { num: '85', nombre: 'Linterna', sinonimos: 'luz foco' },
+  { num: '86', nombre: 'El Humo', sinonimos: 'cigarrillo fuego nube' },
+  { num: '87', nombre: 'Los Piojos', sinonimos: 'piojo insectos' },
+  { num: '88', nombre: 'El Papa', sinonimos: 'vaticano iglesia' },
+  { num: '89', nombre: 'La Rata', sinonimos: 'raton roedor' },
+  { num: '90', nombre: 'El Miedo', sinonimos: 'susto terror temor' },
+  { num: '91', nombre: 'Excusado', sinonimos: 'bano baño inodoro pintor' },
+  { num: '92', nombre: 'El Médico', sinonimos: 'doctor medicina salud' },
+  { num: '93', nombre: 'Enamorado', sinonimos: 'amor pareja novio novia' },
+  { num: '94', nombre: 'Cementerio', sinonimos: 'tumba sepultura' },
+  { num: '95', nombre: 'Anteojos', sinonimos: 'lentes gafas vista' },
+  { num: '96', nombre: 'Marido', sinonimos: 'esposo pareja' },
+  { num: '97', nombre: 'La Mesa', sinonimos: 'comedor mueble' },
+  { num: '98', nombre: 'Lavandera', sinonimos: 'lavandero lavar ropa' },
+  { num: '99', nombre: 'Hermanos', sinonimos: 'hermano hermana familia' },
+];
+
+function normalizeSearchText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function getSuenoByLastTwo(numStr) {
+  const digits = String(numStr || '').replace(/\D/g, '');
+  if (digits.length < 2) return null;
+  const last2 = digits.slice(-2);
+  return TABLA_SUENOS.find((item) => item.num === last2) || null;
+}
+
+function initBuscadorSuenos() {
+  const input = document.getElementById('suenosInput');
+  const clearBtn = document.getElementById('suenosClearBtn');
+  const resultsEl = document.getElementById('suenosResults');
+  const toggleAllBtn = document.getElementById('suenosToggleAllBtn');
+  const fullTableEl = document.getElementById('suenosFullTable');
+  const quickChips = document.querySelectorAll('[data-sueno-query]');
+
+  if (!input || !resultsEl) return;
+
+  const renderRows = (items, extraNoteByNum = null) => {
+    if (!items.length) {
+      resultsEl.innerHTML =
+        '<p class="suenos-empty">No encontramos coincidencias. Probá otra palabra o un número del 00 al 99.</p>';
+      return;
+    }
+
+    resultsEl.innerHTML = items
+      .map((item) => {
+        const note = extraNoteByNum ? extraNoteByNum(item) : '';
+        return `
+          <div class="sueno-row">
+            <div class="sueno-row__left">
+              <span class="sueno-badge">${item.num}</span>
+              <div class="sueno-info">
+                <strong>${item.nombre}</strong>
+                ${note ? `<small>${note}</small>` : ''}
+              </div>
+            </div>
+            <button
+              type="button"
+              class="sueno-calc-btn"
+              data-sueno-calc="${item.num}"
+              data-sueno-label="${item.nombre}"
+            >
+              🧮 Calcular
+            </button>
+          </div>
+        `;
+      })
+      .join('');
+
+    resultsEl.querySelectorAll('[data-sueno-calc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const num = btn.getAttribute('data-sueno-calc');
+        const label = btn.getAttribute('data-sueno-label');
+        if (typeof window.__ezelarLoadCalculo === 'function') {
+          window.__ezelarLoadCalculo(num, label);
+        }
+      });
+    });
+  };
+
+  const renderSearch = () => {
+    const raw = input.value.trim();
+    if (clearBtn) clearBtn.hidden = raw.length === 0;
+
+    if (!raw) {
+      resultsEl.innerHTML =
+        '<p class="suenos-empty">Escribí una palabra (ej. vaca, perro, plata) o un número (ej. 54, 754) para ver su significado.</p>';
+      return;
+    }
+
+    if (/^\d+$/.test(raw)) {
+      if (raw.length >= 3) {
+        const last2 = raw.slice(-2);
+        const match = TABLA_SUENOS.find((s) => s.num === last2);
+        renderRows(match ? [match] : [], () => `Últimas 2 cifras de ${raw}`);
+        return;
+      }
+      if (raw.length === 2) {
+        const match = TABLA_SUENOS.find((s) => s.num === raw);
+        renderRows(match ? [match] : []);
+        return;
+      }
+      const padded = raw.padStart(2, '0');
+      const exact = TABLA_SUENOS.find((s) => s.num === padded);
+      const others = TABLA_SUENOS.filter((s) => s.num !== padded && s.num.endsWith(raw)).slice(0, 5);
+      renderRows(exact ? [exact, ...others] : others);
+      return;
+    }
+
+    const q = normalizeSearchText(raw);
+    const matches = TABLA_SUENOS.filter((item) => {
+      const nameNorm = normalizeSearchText(item.nombre);
+      const sinNorm = normalizeSearchText(item.sinonimos || '');
+      return nameNorm.includes(q) || sinNorm.includes(q);
+    }).sort((a, b) => {
+      const aName = normalizeSearchText(a.nombre);
+      const bName = normalizeSearchText(b.nombre);
+      const aStarts = aName.startsWith(q) || aName.includes(` ${q}`);
+      const bStarts = bName.startsWith(q) || bName.includes(` ${q}`);
+      if (aStarts && !bStarts) return -1;
+      if (!aStarts && bStarts) return 1;
+      return Number(a.num) - Number(b.num);
+    });
+
+    renderRows(matches.slice(0, 8));
+  };
+
+  input.addEventListener('input', renderSearch);
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      renderSearch();
+      input.focus();
+    });
+  }
+
+  quickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      input.value = chip.getAttribute('data-sueno-query') || '';
+      renderSearch();
+    });
+  });
+
+  let fullTableRendered = false;
+  if (toggleAllBtn && fullTableEl) {
+    toggleAllBtn.addEventListener('click', () => {
+      const willShow = fullTableEl.hidden;
+      if (willShow && !fullTableRendered) {
+        fullTableEl.innerHTML = TABLA_SUENOS.map(
+          (item) => `
+            <div class="sueno-mini">
+              <div class="sueno-mini__left">
+                <span class="sueno-mini__num">${item.num}</span>
+                <span class="sueno-mini__name">${item.nombre}</span>
+              </div>
+              <button
+                type="button"
+                class="sueno-mini__btn"
+                data-sueno-full-calc="${item.num}"
+                data-sueno-full-label="${item.nombre}"
+                title="Calcular el ${item.num} (${item.nombre})"
+                aria-label="Calcular ${item.num} ${item.nombre}"
+              >
+                🧮
+              </button>
+            </div>
+          `
+        ).join('');
+
+        fullTableEl.querySelectorAll('[data-sueno-full-calc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const num = btn.getAttribute('data-sueno-full-calc');
+            const label = btn.getAttribute('data-sueno-full-label');
+            if (typeof window.__ezelarLoadCalculo === 'function') {
+              window.__ezelarLoadCalculo(num, label);
+            }
+          });
+        });
+        fullTableRendered = true;
+      }
+
+      fullTableEl.hidden = !willShow;
+      toggleAllBtn.setAttribute('aria-expanded', String(willShow));
+      toggleAllBtn.textContent = willShow
+        ? '🔼 Ocultar tabla completa (00 al 99)'
+        : '📖 Ver tabla completa (00 al 99)';
+    });
+  }
+
+  renderSearch();
+}
+
+function initGeneradorAzar() {
+  const numberEl = document.getElementById('azarNumber');
+  const labelEl = document.getElementById('azarLabel');
+  const suenoEl = document.getElementById('azarSueno');
+  const feedbackEl = document.getElementById('azarFeedback');
+  const calcBtn = document.getElementById('azarCalcBtn');
+  const cifraBtns = document.querySelectorAll('[data-azar-cifras]');
+
+  if (!numberEl || !cifraBtns.length) return;
+
+  let currentNum = '';
+  let addedPrefixLen = 0;
+
+  const randomDigits = (count) => {
+    let out = '';
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      const buf = new Uint32Array(count);
+      window.crypto.getRandomValues(buf);
+      for (let i = 0; i < count; i += 1) {
+        out += String(buf[i] % 10);
+      }
+      return out;
+    }
+    for (let i = 0; i < count; i += 1) {
+      out += String(Math.floor(Math.random() * 10));
+    }
+    return out;
+  };
+
+  const renderAzar = (feedbackMsg = '') => {
+    if (!currentNum) {
+      numberEl.textContent = '—';
+      if (labelEl) labelEl.textContent = 'Tocá una opción para tirar';
+      if (suenoEl) suenoEl.hidden = true;
+      if (feedbackEl) feedbackEl.hidden = true;
+      if (calcBtn) calcBtn.disabled = true;
+      return;
+    }
+
+    if (addedPrefixLen > 0) {
+      const addedPart = currentNum.slice(0, addedPrefixLen);
+      const basePart = currentNum.slice(addedPrefixLen);
+      numberEl.innerHTML = `<span class="azar-digits__added">${addedPart}</span><span class="azar-digits__base">${basePart}</span>`;
+    } else {
+      numberEl.textContent = currentNum;
+    }
+
+    const len = currentNum.length;
+    if (labelEl) {
+      labelEl.textContent =
+        len === 1 ? 'Número generado · 1 cifra' : `Número generado · ${len} cifras`;
+    }
+
+    cifraBtns.forEach((btn) => {
+      const n = Number(btn.getAttribute('data-azar-cifras'));
+      btn.classList.toggle('is-active', n === len);
+    });
+
+    const sueno = getSuenoByLastTwo(currentNum);
+    if (suenoEl) {
+      if (sueno) {
+        suenoEl.textContent = `🌙 ${sueno.num} — ${sueno.nombre}`;
+        suenoEl.hidden = false;
+      } else {
+        suenoEl.hidden = true;
+      }
+    }
+
+    if (feedbackEl) {
+      if (feedbackMsg) {
+        feedbackEl.textContent = feedbackMsg;
+        feedbackEl.hidden = false;
+      } else {
+        feedbackEl.hidden = true;
+      }
+    }
+
+    if (calcBtn) calcBtn.disabled = false;
+  };
+
+  cifraBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const n = Number(btn.getAttribute('data-azar-cifras'));
+      if (!Number.isInteger(n) || n < 1 || n > 4) return;
+
+      if (currentNum === '') {
+        currentNum = randomDigits(n);
+        addedPrefixLen = 0;
+        renderAzar('');
+        return;
+      }
+
+      if (n <= currentNum.length) {
+        const prev = currentNum;
+        let next = randomDigits(n);
+        if (next === prev) {
+          next = randomDigits(n);
+        }
+        currentNum = next;
+        addedPrefixLen = 0;
+        renderAzar('');
+        return;
+      }
+
+      // n > currentNum.length: completar adelante agregando (n - currentNum.length) dígitos al azar
+      const prev = currentNum;
+      const prefix = randomDigits(n - currentNum.length);
+      currentNum = prefix + prev;
+      addedPrefixLen = prefix.length;
+      renderAzar(`✨ Completamos tu ${prev} a ${n} cifras · Tocá de nuevo para tirar otro`);
+    });
+  });
+
+  if (calcBtn) {
+    calcBtn.addEventListener('click', () => {
+      if (!currentNum) return;
+      const sueno = getSuenoByLastTwo(currentNum);
+      const label = sueno ? `${sueno.nombre} · Azar` : 'Número al azar';
+      if (typeof window.__ezelarLoadCalculo === 'function') {
+        window.__ezelarLoadCalculo(currentNum, label);
+      }
+    });
+  }
+
+  renderAzar();
+}
+
 function initBackToTop() {
   const btn = document.getElementById('backToTopBtn');
   if (!btn) return;
@@ -1633,12 +2179,15 @@ function initBackToTop() {
 document.addEventListener('DOMContentLoaded', () => {
   initAppSplash();
   initBadgeFitCheck();
+  initDrawCountdown();
   initQuickGameSelector();
   initOpenStatus();
   initCopyAddress();
   initPozos();
   initResultados();
   initCalculadora();
+  initBuscadorSuenos();
+  initGeneradorAzar();
   initNavidadCountdown();
   initFavoritos();
   initModalDismissHandlers();
