@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -921,76 +922,106 @@ async function actualizarResultados() {
   }
 }
 
-async function actualizarHoroscopo() {
-  const FUENTE_URL = 'https://www.lachance.com.ar/Horoscopo.aspx';
+function calcularSemanaLunesAR(dateObj = new Date()) {
+  // Corte lunes 07:00 hs AR: restar 7 horas garantiza que lunes 06:59 aún pertenezca a la semana anterior
+  const shifted = new Date(dateObj.getTime() - CORTE_DIA_HORA * 60 * 60 * 1000);
+  const fechaAR = formatearFechaAR(shifted);
+  const [d, m, y] = fechaAR.split('/').map(Number);
+  const utcDay = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const dow = utcDay.getUTCDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
+  const daysSinceMonday = (dow + 6) % 7;
+  const monday = new Date(Date.UTC(y, m - 1, d - daysSinceMonday, 12, 0, 0));
+  const dd = String(monday.getUTCDate()).padStart(2, '0');
+  const mm = String(monday.getUTCMonth() + 1).padStart(2, '0');
+  const yyyy = monday.getUTCFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+
+function horoscopoEsValido(data) {
+  if (!data || !Array.isArray(data.signos) || data.signos.length !== 12) return false;
+  const todos = [];
+  for (const s of data.signos) {
+    if (!s || typeof s.signo !== 'string' || !Array.isArray(s.numeros) || s.numeros.length !== 3) {
+      return false;
+    }
+    for (const n of s.numeros) {
+      if (typeof n !== 'string' || !/^\d{2}$/.test(n)) return false;
+      todos.push(n);
+    }
+  }
+  return todos.length === 36 && new Set(todos).size === 36;
+}
+
+function generarSignosHoroscopoUnicos() {
   const SIGNOS_ORDEN = [
-    { idx: '01', signo: 'Aries', simbolo: '♈' },
-    { idx: '02', signo: 'Tauro', simbolo: '♉' },
-    { idx: '03', signo: 'Géminis', simbolo: '♊' },
-    { idx: '04', signo: 'Cáncer', simbolo: '♋' },
-    { idx: '05', signo: 'Leo', simbolo: '♌' },
-    { idx: '06', signo: 'Virgo', simbolo: '♍' },
-    { idx: '07', signo: 'Libra', simbolo: '♎' },
-    { idx: '08', signo: 'Escorpio', simbolo: '♏' },
-    { idx: '09', signo: 'Sagitario', simbolo: '♐' },
-    { idx: '10', signo: 'Capricornio', simbolo: '♑' },
-    { idx: '11', signo: 'Acuario', simbolo: '♒' },
-    { idx: '12', signo: 'Piscis', simbolo: '♓' },
+    { signo: 'Aries', simbolo: '♈' },
+    { signo: 'Tauro', simbolo: '♉' },
+    { signo: 'Géminis', simbolo: '♊' },
+    { signo: 'Cáncer', simbolo: '♋' },
+    { signo: 'Leo', simbolo: '♌' },
+    { signo: 'Virgo', simbolo: '♍' },
+    { signo: 'Libra', simbolo: '♎' },
+    { signo: 'Escorpio', simbolo: '♏' },
+    { signo: 'Sagitario', simbolo: '♐' },
+    { signo: 'Capricornio', simbolo: '♑' },
+    { signo: 'Acuario', simbolo: '♒' },
+    { signo: 'Piscis', simbolo: '♓' },
   ];
 
-  const html = await fetchHtml(FUENTE_URL);
-  if (!html) {
-    console.log('No se pudo consultar Horóscopo en La Chance; se conserva horoscopo.json actual.');
-    return;
+  const mazo = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
+  for (let i = mazo.length - 1; i > 0; i -= 1) {
+    const j = randomInt(0, i + 1);
+    [mazo[i], mazo[j]] = [mazo[j], mazo[i]];
   }
 
-  const nuevosSignos = [];
-  for (const s of SIGNOS_ORDEN) {
-    const numeros = [];
-    for (let slot = 1; slot <= 3; slot += 1) {
-      const id = `ContentPlaceHolder1_L${s.idx}${slot}`;
-      const re = new RegExp(`id=["']${id}["'][^>]*>\\s*([^<]+?)\\s*<`, 'i');
-      const m = html.match(re);
-      const val = m ? m[1].trim() : '';
-      if (!/^\d{2}$/.test(val)) {
-        console.log(`Horóscopo incompleto o inválido en ${id}; se conserva horoscopo.json actual.`);
-        return;
-      }
-      numeros.push(val);
-    }
-    nuevosSignos.push({
-      signo: s.signo,
-      simbolo: s.simbolo,
-      numeros,
-    });
+  const seleccionados = mazo.slice(0, 36);
+  if (
+    seleccionados.length !== 36 ||
+    !seleccionados.every((n) => /^\d{2}$/.test(n)) ||
+    new Set(seleccionados).size !== 36
+  ) {
+    throw new Error('Error de validación: los 36 números generados del horóscopo no son únicos.');
   }
 
-  if (nuevosSignos.length !== 12) {
-    return;
-  }
+  return SIGNOS_ORDEN.map((s, idx) => ({
+    signo: s.signo,
+    simbolo: s.simbolo,
+    numeros: seleccionados.slice(idx * 3, idx * 3 + 3),
+  }));
+}
 
-  let prevSignosJson = null;
+async function actualizarHoroscopo(nowDate = new Date()) {
+  const semanaActual = calcularSemanaLunesAR(nowDate);
+
+  let prevData = null;
   try {
     const prevRaw = await readFile(HOROSCOPO_PATH, 'utf8');
-    const prevData = JSON.parse(prevRaw);
-    prevSignosJson = JSON.stringify(prevData?.signos || null);
+    prevData = JSON.parse(prevRaw);
   } catch {
-    // Si horoscopo.json aún no existe, se crea con los datos nuevos.
+    // Si horoscopo.json no existe o está corrupto, se regenera.
   }
 
-  if (prevSignosJson === JSON.stringify(nuevosSignos)) {
-    console.log('horoscopo.json sin cambios nuevos en esta ejecución.');
+  const prevValido = horoscopoEsValido(prevData);
+  const prevSemana = prevData?.semanaLunes ? normalizarFechaStr(prevData.semanaLunes) : null;
+
+  if (prevValido && prevSemana === semanaActual) {
+    console.log('horoscopo.json vigente para la semana del lunes', semanaActual, '— sin cambios.');
     return;
   }
 
-  const { fecha, hora } = fechaArgentina();
+  const nuevosSignos = generarSignosHoroscopoUnicos();
   const payload = {
-    actualizado: `${fecha} · ${hora} hs`,
-    fuente: FUENTE_URL,
+    semanaLunes: semanaActual,
+    fuente: 'Generación semanal automática EZE-LAR',
     signos: nuevosSignos,
   };
+
+  if (!horoscopoEsValido(payload)) {
+    throw new Error('Error interno: horoscopo.json generado no superó la validación de 36 únicos.');
+  }
+
   await writeFile(HOROSCOPO_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log('horoscopo.json actualizado con datos nuevos:', payload.actualizado);
+  console.log('horoscopo.json regenerado para la semana del lunes:', semanaActual);
 }
 
 await actualizarPozos();
