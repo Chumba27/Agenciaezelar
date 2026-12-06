@@ -813,7 +813,7 @@ async function actualizarResultados() {
   }
 
   // Sincroniza el día de pizarra dentro del historial SOLO si es una jornada con sorteos de Quiniela,
-  // y conserva los últimos 14 días reales.
+  // y conserva los últimos 30 días reales.
   if (data.quinielaTabla?.fecha && !esDiaSinQuiniela(data.quinielaTabla.fecha, feriadosSet)) {
     data.historial[data.quinielaTabla.fecha] = {
       filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
@@ -827,8 +827,8 @@ async function actualizarResultados() {
       const [db, mb, yb] = b.split('/').map(Number);
       return new Date(ya, ma - 1, da) - new Date(yb, mb - 1, db);
     });
-  if (keys.length > 14) {
-    for (const oldKey of keys.slice(0, keys.length - 14)) {
+  if (keys.length > 30) {
+    for (const oldKey of keys.slice(0, keys.length - 30)) {
       delete data.historial[oldKey];
     }
   }
