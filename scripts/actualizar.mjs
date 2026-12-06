@@ -4,8 +4,101 @@ import { resolve } from 'node:path';
 const ROOT = process.cwd();
 const POZOS_PATH = resolve(ROOT, 'pozos.json');
 const RESULTADOS_PATH = resolve(ROOT, 'resultados.json');
+const FERIADOS_PATH = resolve(ROOT, 'feriados.json');
 
 const CORTE_DIA_HORA = 7; // La pizarra cambia al nuevo día recién a las 07:00 hs (Argentina)
+
+const FERIADOS_SIN_QUINIELA_DEFAULT = [
+  '08/12/2026',
+  '25/12/2026',
+  '01/01/2027',
+  '24/03/2027',
+  '02/04/2027',
+  '01/05/2027',
+  '25/05/2027',
+  '09/07/2027',
+  '08/12/2027',
+  '25/12/2027',
+];
+
+function normalizarFechaStr(fechaStr) {
+  const m = String(fechaStr || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return String(fechaStr || '').trim();
+  return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3]}`;
+}
+
+function esDomingoAR(fechaStr) {
+  const m = normalizarFechaStr(fechaStr).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return false;
+  // Mediodía en Argentina (-03:00) = 15:00 UTC del mismo día, sin ambigüedad horaria
+  const dt = new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00-03:00`);
+  return !Number.isNaN(dt.getTime()) && dt.getUTCDay() === 0;
+}
+
+async function cargarFeriadosSinQuiniela() {
+  try {
+    const raw = await readFile(FERIADOS_PATH, 'utf8');
+    const json = JSON.parse(raw);
+    if (Array.isArray(json?.feriadosSinQuiniela)) {
+      return new Set(json.feriadosSinQuiniela.map(normalizarFechaStr));
+    }
+  } catch {
+    // Si feriados.json no existe o falla al leer, usa la lista por defecto.
+  }
+  return new Set(FERIADOS_SIN_QUINIELA_DEFAULT);
+}
+
+function esDiaSinQuiniela(fechaStr, feriadosSet) {
+  const norm = normalizarFechaStr(fechaStr);
+  if (!norm) return false;
+  return esDomingoAR(norm) || Boolean(feriadosSet && feriadosSet.has(norm));
+}
+
+function tieneAlgunResultado(filas) {
+  if (!Array.isArray(filas)) return false;
+  return filas.some((f) =>
+    ['previa', 'primera', 'matutina', 'vespertina', 'nocturna'].some(
+      (t) => f[t] && f[t] !== '—' && f[t] !== '-'
+    )
+  );
+}
+
+function textoContieneFechaExacta(cleanText, fechaPizarra) {
+  const norm = normalizarFechaStr(fechaPizarra);
+  const mFecha = norm.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!mFecha) return false;
+  const targetDay = Number(mFecha[1]);
+  const targetMonth = Number(mFecha[2]);
+  const targetYear = Number(mFecha[3]);
+
+  const numRegex = /\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/g;
+  let nm;
+  while ((nm = numRegex.exec(cleanText)) !== null) {
+    if (
+      Number(nm[1]) === targetDay &&
+      Number(nm[2]) === targetMonth &&
+      Number(nm[3]) === targetYear
+    ) {
+      return true;
+    }
+  }
+
+  const txtRegex = /\b(\d{1,2})\s+de\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+)(?:\s+(?:de|del)\s+(\d{4}))?/gi;
+  let tm;
+  while ((tm = txtRegex.exec(cleanText)) !== null) {
+    const mesNorm = tm[2]
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const mesNum = MESES_ES[mesNorm];
+    const anioOk = !tm[3] || Number(tm[3]) === targetYear;
+    if (Number(tm[1]) === targetDay && mesNum === targetMonth && anioOk) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 const MESES_ES = {
   enero: 1,
@@ -361,7 +454,7 @@ async function fetchIplycProvinciaOficial(fechaPizarra) {
   return count > 0 ? { turnos, extractos } : null;
 }
 
-async function fetchQuinielasYaMap(filasBase, horaNum, minNum) {
+async function fetchQuinielasYaMap(filasBase, horaNum, minNum, fechaPizarra) {
   const htmlBackup = await fetchHtml('https://www.quinielasya.com.ar/quiniela-hoy.asp');
   if (!htmlBackup) return null;
   const cleanB = stripTags(
@@ -369,6 +462,11 @@ async function fetchQuinielasYaMap(filasBase, horaNum, minNum) {
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
   );
+  // Exigir verificación explícita de fecha de hoy antes de aceptar cualquier resultado de QuinielasYa
+  if (!fechaPizarra || !textoContieneFechaExacta(cleanB, fechaPizarra)) {
+    console.log('QuinielasYa no pudo verificar fecha exacta para', fechaPizarra, '— se descarta respaldo.');
+    return null;
+  }
   const aliasMap = {
     Ciudad: 'Ciudad',
     Provincia: 'Quiniela\\s+de\\s+Buenos\\s+Aires',
@@ -415,6 +513,8 @@ async function actualizarResultados() {
   const raw = await readFile(RESULTADOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha, hora, horaNum, minNum, fechaPizarra } = fechaArgentina();
+  const feriadosSet = await cargarFeriadosSinQuiniela();
+  const sinQuinielaHoy = esDiaSinQuiniela(fechaPizarra, feriadosSet);
   const snapshotAntes = JSON.stringify({
     quinielaTabla: data.quinielaTabla,
     historial: data.historial,
@@ -431,9 +531,10 @@ async function actualizarResultados() {
   };
   const pizarraMs = parseFechaMs(fechaPizarra);
 
-  // Elimina del historial cualquier fecha futura que se haya creado antes de las 07:00 hs
+  // Elimina del historial cualquier fecha futura (creada antes de las 07:00 hs)
+  // o cualquier domingo / feriado sin sorteos de Quiniela.
   for (const k of Object.keys(data.historial)) {
-    if (parseFechaMs(k) > pizarraMs) {
+    if (parseFechaMs(k) > pizarraMs || esDiaSinQuiniela(k, feriadosSet)) {
       delete data.historial[k];
       updated = true;
     }
@@ -446,7 +547,7 @@ async function actualizarResultados() {
     data.quinielaTabla.fecha &&
     data.quinielaTabla.fecha !== fechaPizarra
   ) {
-    if (horaNum < CORTE_DIA_HORA && data.historial[fechaPizarra]) {
+    if (horaNum < CORTE_DIA_HORA && !sinQuinielaHoy && data.historial[fechaPizarra]) {
       data.quinielaTabla.filas = JSON.parse(JSON.stringify(data.historial[fechaPizarra].filas));
       data.quinielaTabla.extractos = JSON.parse(
         JSON.stringify(data.historial[fechaPizarra].extractos || {})
@@ -454,37 +555,47 @@ async function actualizarResultados() {
       data.quinielaTabla.fecha = fechaPizarra;
       updated = true;
     } else if (horaNum >= CORTE_DIA_HORA) {
-      if (parseFechaMs(data.quinielaTabla.fecha) < pizarraMs) {
+      if (
+        parseFechaMs(data.quinielaTabla.fecha) < pizarraMs &&
+        !esDiaSinQuiniela(data.quinielaTabla.fecha, feriadosSet) &&
+        tieneAlgunResultado(data.quinielaTabla.filas)
+      ) {
         data.historial[data.quinielaTabla.fecha] = {
           filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
           extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
         };
       }
-      for (const fila of data.quinielaTabla.filas) {
-        fila.previa = '—';
-        fila.primera = '—';
-        fila.matutina = '—';
-        fila.vespertina = '—';
-        fila.nocturna = '—';
-      }
-      data.quinielaTabla.extractos = {};
+      blanquearTabla(data.quinielaTabla);
       data.quinielaTabla.fecha = fechaPizarra;
       updated = true;
     }
   }
 
-  // Solo consulta resultados de Quiniela a partir de las 10:15 hs (inicio de La Previa),
+  // En domingos y feriados sin Quiniela (desde las 07:00 hs), asegura placa limpia y omite consulta de Quiniela.
+  if (sinQuinielaHoy && horaNum >= CORTE_DIA_HORA) {
+    if (blanquearTabla(data.quinielaTabla)) {
+      updated = true;
+    }
+    if (data.quinielaTabla && data.quinielaTabla.fecha !== fechaPizarra) {
+      data.quinielaTabla.fecha = fechaPizarra;
+      updated = true;
+    }
+    console.log(`Hoy (${fechaPizarra}) es domingo o feriado sin sorteos de Quiniela; se omite consulta de Quiniela.`);
+  }
+
+  // Solo consulta resultados de Quiniela en jornadas con sorteo a partir de las 10:15 hs (inicio de La Previa),
   // así entre las 07:00 y las 10:15 hs la placa nueva queda limpia y de madrugada no pisa el día anterior.
-  const enFranjaQuiniela = horaNum > 10 || (horaNum === 10 && minNum >= 15);
+  const enFranjaQuiniela = !sinQuinielaHoy && (horaNum > 10 || (horaNum === 10 && minNum >= 15));
 
   // Busca el día anterior más reciente en historial para evitar copiar resultados viejos por error
   const prevKey = Object.keys(data.historial)
-    .filter((k) => parseFechaMs(k) < pizarraMs)
+    .filter((k) => parseFechaMs(k) < pizarraMs && !esDiaSinQuiniela(k, feriadosSet))
     .sort((a, b) => parseFechaMs(b) - parseFechaMs(a))[0];
   const prevFilas = prevKey ? data.historial[prevKey]?.filas : null;
 
   // Si la placa de hoy tenía números duplicados del día anterior (por una corrida vieja), la limpia
   if (
+    !sinQuinielaHoy &&
     horaNum >= CORTE_DIA_HORA &&
     data.quinielaTabla?.fecha === fechaPizarra &&
     prevFilas &&
@@ -496,7 +607,7 @@ async function actualizarResultados() {
   }
 
   // Entre 07:00 y 10:14 hs asegura que la placa del nuevo día esté limpia (por si tenía datos arrastrados)
-  if (!enFranjaQuiniela && horaNum >= CORTE_DIA_HORA && data.quinielaTabla?.filas) {
+  if (!sinQuinielaHoy && !enFranjaQuiniela && horaNum >= CORTE_DIA_HORA && data.quinielaTabla?.filas) {
     if (blanquearTabla(data.quinielaTabla)) {
       updated = true;
     }
@@ -622,7 +733,7 @@ async function actualizarResultados() {
           }
 
           if (celdasSospechosas.length > 0) {
-            const qyaMap = await fetchQuinielasYaMap(candidatas, horaNum, minNum);
+            const qyaMap = await fetchQuinielasYaMap(candidatas, horaNum, minNum, fechaPizarra);
             for (const item of celdasSospechosas) {
               const altVal = qyaMap?.[item.fila.loteria]?.[item.turno] || '—';
               if (altVal === item.valor) {
@@ -646,7 +757,7 @@ async function actualizarResultados() {
 
     // 1-respaldo. Si ni las fuentes oficiales ni Jugando Online trajeron resultados, consulta QuinielasYa.
     if (!oficialOk && !quinielaOk && data.quinielaTabla?.filas) {
-      const qyaMap = await fetchQuinielasYaMap(data.quinielaTabla.filas, horaNum, minNum);
+      const qyaMap = await fetchQuinielasYaMap(data.quinielaTabla.filas, horaNum, minNum, fechaPizarra);
       if (qyaMap) {
         const candidatasB = JSON.parse(JSON.stringify(data.quinielaTabla.filas));
         let nuevosCount = 0;
@@ -699,21 +810,24 @@ async function actualizarResultados() {
     }
   }
 
-  // Sincroniza el día de pizarra dentro del historial y conserva los últimos 14 días.
-  if (data.quinielaTabla?.fecha) {
+  // Sincroniza el día de pizarra dentro del historial SOLO si es una jornada con sorteos de Quiniela,
+  // y conserva los últimos 14 días reales.
+  if (data.quinielaTabla?.fecha && !esDiaSinQuiniela(data.quinielaTabla.fecha, feriadosSet)) {
     data.historial[data.quinielaTabla.fecha] = {
       filas: JSON.parse(JSON.stringify(data.quinielaTabla.filas)),
       extractos: JSON.parse(JSON.stringify(data.quinielaTabla.extractos || {})),
     };
-    const keys = Object.keys(data.historial).sort((a, b) => {
+  }
+  const keys = Object.keys(data.historial)
+    .filter((k) => !esDiaSinQuiniela(k, feriadosSet))
+    .sort((a, b) => {
       const [da, ma, ya] = a.split('/').map(Number);
       const [db, mb, yb] = b.split('/').map(Number);
       return new Date(ya, ma - 1, da) - new Date(yb, mb - 1, db);
     });
-    if (keys.length > 14) {
-      for (const oldKey of keys.slice(0, keys.length - 14)) {
-        delete data.historial[oldKey];
-      }
+  if (keys.length > 14) {
+    for (const oldKey of keys.slice(0, keys.length - 14)) {
+      delete data.historial[oldKey];
     }
   }
 
