@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-05",
+  "chances_invertidas": [
+    { "numero": "505", "significado": "EL GATO" },
+    { "numero": "055", "significado": "LA MÚSICA" },
+    { "numero": "550", "significado": "EL PAN" }
+  ],
+  "elegidos": [
+    { "numero": "06", "significado": "EL PERRO" },
+    { "numero": "25", "significado": "GALLINAS" },
+    { "numero": "98", "significado": "LAVANDERO" }
+  ],
+  "rescate": { "numero": "4576", "significado": "LAS LLAMAS" },
+  "fija": { "numero": "4756", "significado": "LA CAÍDA" },
+  "consejos": [
+    { "numero": "04", "significado": "LA CAMA" },
+    { "numero": "66", "significado": "LOMBRICES" },
+    { "numero": "86", "significado": "EL HUMO" }
+  ],
+  "unidad": "6",
+  "extra": [
+    { "numero": "16", "significado": "EL ANILLO" },
+    { "numero": "36", "significado": "MANTECA" },
+    { "numero": "96", "significado": "EL MARIDO" }
+  ]
+}
