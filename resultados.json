@@ -1,5 +1,5 @@
 {
-  "actualizado": "05/12/2026 · 21:48 hs",
+  "actualizado": "05/12/2026 · 23:02 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3431 · 2/12/2026",
     "modalidades": [
@@ -54,54 +54,54 @@
     ]
   },
   "lotoplus": {
-    "sorteo": "Sorteo N° 3940 · 02/12/2026",
-    "numeroPlus": "01",
+    "sorteo": "Sorteo N° 3941 · 05/12/2026",
+    "numeroPlus": "00",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
-          "06",
+          "00",
+          "08",
           "11",
-          "14",
-          "24",
-          "31",
-          "32"
+          "12",
+          "19",
+          "36"
         ],
         "estado": "Resultados oficiales"
       },
       {
         "nombre": "Match",
         "numeros": [
-          "00",
-          "15",
-          "17",
-          "27",
-          "38",
-          "43"
+          "05",
+          "10",
+          "11",
+          "25",
+          "31",
+          "44"
         ],
         "estado": "Resultados oficiales"
       },
       {
         "nombre": "Desquite",
         "numeros": [
-          "08",
-          "12",
-          "19",
-          "21",
-          "25",
-          "42"
+          "09",
+          "17",
+          "32",
+          "38",
+          "39",
+          "40"
         ],
         "estado": "Resultados oficiales"
       },
       {
         "nombre": "Sale o Sale",
         "numeros": [
-          "06",
-          "12",
-          "14",
+          "07",
+          "10",
+          "17",
+          "25",
           "31",
-          "36",
-          "39"
+          "36"
         ],
         "estado": "Resultados oficiales"
       }
