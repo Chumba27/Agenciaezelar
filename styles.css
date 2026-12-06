@@ -1160,7 +1160,6 @@ a {
   padding: 0;
   overflow: hidden;
   background: var(--azul-oscuro);
-  cursor: zoom-in;
   box-shadow: var(--shadow-md);
   max-width: 400px;
   width: 100%;
@@ -1168,7 +1167,7 @@ a {
 }
 
 .favoritos-zoom-btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .favoritos-zoom-btn img {
@@ -1177,17 +1176,112 @@ a {
   display: block;
 }
 
-.zoom-badge {
+.favoritos-hotspots {
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  background: rgba(6, 33, 92, 0.88);
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fav-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease,
+    transform 0.14s ease;
+  -webkit-tap-highlight-color: rgba(255, 205, 0, 0.25);
+}
+
+.fav-hotspot:hover,
+.fav-hotspot:focus-visible {
+  background: rgba(255, 205, 0, 0.14);
+  border-color: var(--amarillo);
+  box-shadow: 0 0 0 2px rgba(255, 205, 0, 0.45), inset 0 0 16px rgba(255, 205, 0, 0.22);
+  outline: none;
+}
+
+.fav-hotspot:active {
+  background: rgba(80, 190, 0, 0.24);
+  border-color: var(--verde-loteria);
+  transform: scale(0.985);
+}
+
+.fav-hotspot__tip {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%) translateY(4px);
+  background: rgba(6, 33, 92, 0.94);
   color: var(--amarillo);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 205, 0, 0.7);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  padding: 2px 7px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 205, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.fav-hotspot:hover .fav-hotspot__tip,
+.fav-hotspot:focus-visible .fav-hotspot__tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.favoritos-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--azul-oscuro);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.favoritos-bar__hint {
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.favoritos-stage {
+  position: relative;
+  line-height: 0;
+}
+
+.zoom-badge {
+  background: rgba(0, 0, 150, 0.9);
+  color: var(--amarillo);
+  border: 1px solid rgba(255, 205, 0, 0.65);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.zoom-badge:hover {
+  background: var(--verde-loteria-hover);
+  color: var(--blanco);
+  transform: scale(1.03);
+}
+
+.calc-card.is-highlighted {
+  box-shadow: 0 0 0 4px rgba(80, 190, 0, 0.45), 0 18px 36px rgba(0, 0, 150, 0.18);
+  transition: box-shadow 0.25s ease;
 }
 
 /* Lightbox Modal */
@@ -1206,9 +1300,18 @@ a {
   display: none;
 }
 
-.lightbox img {
-  max-width: min(94vw, 620px);
+.lightbox__stage {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.lightbox__stage img {
+  display: block;
+  max-width: min(94vw, 540px);
   max-height: 88vh;
+  width: auto;
+  height: auto;
   border-radius: 14px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
