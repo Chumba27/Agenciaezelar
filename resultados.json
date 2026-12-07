@@ -1,5 +1,5 @@
 {
-  "actualizado": "06/12/2026 · 21:33 hs",
+  "actualizado": "07/12/2026 · 08:51 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3432 · 6/12/2026",
     "modalidades": [
@@ -108,7 +108,7 @@
     ]
   },
   "quinielaTabla": {
-    "fecha": "06/12/2026",
+    "fecha": "07/12/2026",
     "fuente": "Lotería de la Ciudad / Lotería de la Provincia (oficial)",
     "filas": [
       {
@@ -1489,6 +1489,59 @@
           "7069"
         ]
       }
+    },
+    "07/12/2026": {
+      "filas": [
+        {
+          "loteria": "Ciudad",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Provincia",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Santa Fe",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Córdoba",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Entre Ríos",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Montevideo",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        }
+      ],
+      "extractos": {}
     }
   }
 }
