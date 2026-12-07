@@ -1170,6 +1170,9 @@ function extractFavoritoItem(data, slot) {
     : { numero: String(entry), significado: '' };
 }
 
+// Pegá acá la URL /exec de tu Google Apps Script apuntando a G:\Mi unidad\Quiniela\favoritos:
+const FAVORITOS_API_URL = '';
+
 function initFavoritos() {
   const btn = document.getElementById('favoritosZoomBtn');
   const lightbox = document.getElementById('favoritosLightbox');
@@ -1183,6 +1186,17 @@ function initFavoritos() {
     const freshSrc = `assets/favoritos-hoy.jpg?v=${Date.now()}`;
     mainImg.src = freshSrc;
     modalImg.src = freshSrc;
+    if (FAVORITOS_API_URL) {
+      fetch(`${FAVORITOS_API_URL}?t=${Date.now()}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.url) {
+            mainImg.src = d.url;
+            modalImg.src = d.url;
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   const close = () => {
