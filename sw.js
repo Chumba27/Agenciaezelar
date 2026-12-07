@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v32';
+const CACHE_NAME = 'ezelar-pwa-v33';
 
 const PRECACHE_URLS = [
   './',
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   './assets/logo-loteria-provincia.png',
   './assets/bg-quini6.jpg',
   './assets/bg-lotoplus.jpg',
+  './assets/horoscopo-bg.jpg',
 ];
 
 const NETWORK_FIRST_FILES = [
@@ -35,6 +36,7 @@ const NETWORK_FIRST_FILES = [
   '/estadisticas.json',
   '/manifest.webmanifest',
   '/assets/favoritos-hoy.jpg',
+  '/assets/horoscopo-bg.jpg',
 ];
 
 function isNetworkFirstPath(pathname) {

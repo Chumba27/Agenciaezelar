@@ -2534,44 +2534,41 @@ function initHoroscopo() {
     syncBodyScrollLock();
   };
 
-  const getZodiacSlug = (signo) =>
-    normalizeSearchText(signo).replace(/[^a-z0-9]/g, '');
+  const HP_ROW_TOPS = [22.65, 33.98, 45.31, 56.64, 67.97, 79.3];
+  const HP_LEFT_COLS = [4.45, 19.15, 33.85];
+  const HP_RIGHT_COLS = [53.3, 68.05, 82.8];
+  const HP_SLOT_W = 13.0;
+  const HP_SLOT_H = 4.0;
 
   const renderGrid = (container, signos) => {
     if (!container || !Array.isArray(signos)) return;
     container.innerHTML = signos
-      .map((item) => {
-        const slug = getZodiacSlug(item.signo);
-        return `
-          <div class="hp-card" style="background-image: url('assets/zodiaco/${slug}.jpg');">
-            <div class="hp-card__content">
-              <div class="hp-sign-head">
-                <span class="hp-sign-sym" aria-hidden="true">${item.simbolo || '✨'}</span>
-                <span class="hp-sign-name">${item.signo}</span>
-              </div>
-              <div class="hp-nums">
-                ${(item.numeros || [])
-                  .map(
-                    (num) => `
-                      <button
-                        type="button"
-                        class="hp-num-btn"
-                        data-horoscopo-num="${num}"
-                        data-horoscopo-signo="${item.signo}"
-                        data-base-title="Calcular el ${num} (${item.signo})"
-                        data-base-aria="Calcular el ${num} de ${item.signo}"
-                        title="Calcular el ${num} (${item.signo})"
-                        aria-label="Calcular el ${num} de ${item.signo}"
-                      >
-                        ${num}
-                      </button>
-                    `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          </div>
-        `;
+      .map((item, idx) => {
+        const row = Math.floor(idx / 2);
+        const side = idx % 2;
+        const topPct = HP_ROW_TOPS[row] ?? 22.65;
+        const cols = side === 0 ? HP_LEFT_COLS : HP_RIGHT_COLS;
+        return (item.numeros || [])
+          .slice(0, 3)
+          .map((num, numIdx) => {
+            const leftPct = cols[numIdx] ?? cols[0];
+            return `
+              <button
+                type="button"
+                class="hp-num-btn hp-num-btn--slot"
+                style="top:${topPct}%;left:${leftPct}%;width:${HP_SLOT_W}%;height:${HP_SLOT_H}%;"
+                data-horoscopo-num="${num}"
+                data-horoscopo-signo="${item.signo}"
+                data-base-title="Calcular el ${num} (${item.signo})"
+                data-base-aria="Calcular el ${num} de ${item.signo}"
+                title="Calcular el ${num} (${item.signo})"
+                aria-label="Calcular el ${num} de ${item.signo}"
+              >
+                ${num}
+              </button>
+            `;
+          })
+          .join('');
       })
       .join('');
 

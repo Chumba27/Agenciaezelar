@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
   <script>
     (function () {
       try {
@@ -1093,140 +1093,45 @@
                     🔍 Ampliar
                   </button>
                 </div>
-                <div class="horoscopo-stage" id="horoscopoStage">
-                  <div class="hp-hero">
-                    <h3 class="sr-only">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
-                    <svg
-                      class="hp-hero__svg"
-                      viewBox="0 0 768 232"
-                      preserveAspectRatio="xMidYMid meet"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="hpTailGrad1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#19963a" />
-                          <stop offset="100%" stop-color="#07501c" />
-                        </linearGradient>
-                        <linearGradient id="hpGreenGrad1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#2ac04b" />
-                          <stop offset="56%" stop-color="#168d35" />
-                          <stop offset="100%" stop-color="#0a6625" />
-                        </linearGradient>
-                        <linearGradient id="hpWhiteGrad1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#ffffff" />
-                          <stop offset="100%" stop-color="#e5effb" />
-                        </linearGradient>
-                        <filter id="hpRibbonShadow1" x="-10%" y="-12%" width="120%" height="135%">
-                          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
-                        </filter>
-                        <filter id="hpTextShadow1" x="-10%" y="-20%" width="120%" height="160%">
-                          <feDropShadow dx="0" dy="3.5" stdDeviation="3.2" flood-color="#001a0a" flood-opacity="0.65" />
-                        </filter>
-                        <path id="hpArcTitle1_1" d="M 94,112 Q 384,78 674,112" />
-                        <path id="hpArcTitle2_1" d="M 94,161 Q 384,127 674,161" />
-                        <path id="hpArcSub_1" d="M 176,205 Q 384,180 592,205" />
-                      </defs>
-                      <!-- Colas laterales de la cinta verde -->
-                      <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad1)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
-                      <path d="M 694,158 L 588,144 L 580,210 L 686,224 L 662,190 Z" fill="url(#hpTailGrad1)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
-                      <!-- Cinta verde curva principal -->
-                      <path
-                        d="M 94,52 Q 384,18 674,52 L 656,192 Q 384,158 112,192 Z"
-                        fill="url(#hpGreenGrad1)"
-                        filter="url(#hpRibbonShadow1)"
-                      />
-                      <path
-                        d="M 96,54 Q 384,21 672,54"
-                        fill="none"
-                        stroke="#a6f7b5"
-                        stroke-opacity="0.72"
-                        stroke-width="3"
-                      />
-                      <path
-                        d="M 114,190 Q 384,157 654,190"
-                        fill="none"
-                        stroke="#053d15"
-                        stroke-opacity="0.8"
-                        stroke-width="3"
-                      />
-                      <!-- Títulos curvos siguiendo la cinta verde -->
-                      <text class="hp-svg-title hp-svg-title--l1" filter="url(#hpTextShadow1)">
-                        <textPath href="#hpArcTitle1_1" startOffset="50%" text-anchor="middle">HORÓSCOPO</textPath>
-                      </text>
-                      <text class="hp-svg-title hp-svg-title--l2" filter="url(#hpTextShadow1)">
-                        <textPath href="#hpArcTitle2_1" startOffset="50%" text-anchor="middle">DE LA SUERTE</textPath>
-                      </text>
-                      <!-- Subcinta blanca curva -->
-                      <path
-                        d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
-                        fill="url(#hpWhiteGrad1)"
-                        filter="url(#hpRibbonShadow1)"
-                      />
-                      <text class="hp-svg-sub">
-                        <textPath href="#hpArcSub_1" startOffset="50%" text-anchor="middle">★ 12 SIGNOS DEL ZODÍACO ★</textPath>
-                      </text>
-                    </svg>
-
-                    <div class="hp-logo-circle hp-logo-circle--left">
-                      <img
-                        src="assets/logo-ezelar-circular.png"
-                        alt="Agencia Oficial EZE-LAR"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="hp-logo-circle hp-logo-circle--right">
-                      <img
-                        src="assets/logo-loteria-provincia.png"
-                        alt="Lotería de la Provincia"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
+                <div class="horoscopo-stage horoscopo-stage--art" id="horoscopoStage">
+                  <h3 class="sr-only">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
+                  <img
+                    src="assets/horoscopo-bg.jpg"
+                    alt="Horóscopo de la Suerte — 12 Signos del Zodíaco · Agencia Oficial EZE-LAR"
+                    class="hp-bg-img"
+                    loading="lazy"
+                  />
 
                   <div
-                    class="hp-grid"
+                    class="hp-slots-layer"
                     id="horoscopoGrid"
                     aria-label="Números de la suerte por signo zodiacal"
                   ></div>
 
-                  <div class="hp-footer">
-                    <div class="hp-wa-row">
-                      <a
-                        href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="hp-wa-link"
-                      >
-                        <span class="hp-wa-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
-                        </span>
-                        1157044221
-                      </a>
-                      <span class="hp-wa-dot" aria-hidden="true">•</span>
-                      <a
-                        href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="hp-wa-link"
-                      >
-                        <span class="hp-wa-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
-                        </span>
-                        1139551160
-                      </a>
-                    </div>
-                    <div class="hp-luck-banner">
-                      <span class="hp-luck-flare hp-luck-flare--l" aria-hidden="true"></span>
-                      <span class="hp-luck-text">¡QUE LA SUERTE TE ACOMPAÑE!</span>
-                      <span class="hp-luck-flare hp-luck-flare--r" aria-hidden="true"></span>
-                    </div>
-                    <div class="hp-legal">
-                      <span class="hp-plus18" aria-hidden="true">+18</span>
-                      <div class="hp-legal__copy">
-                        <strong>SOLO PARA MAYORES DE 18 AÑOS • JUEGO RESPONSABLE</strong>
-                        <span>El juego compulsivo es perjudicial para la salud • Línea gratuita: 0800-444-4000</span>
-                      </div>
-                    </div>
+                  <div class="hp-wa-row hp-wa-row--overlay">
+                    <a
+                      href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hp-wa-link"
+                    >
+                      <span class="hp-wa-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+                      </span>
+                      1157044221
+                    </a>
+                    <span class="hp-wa-dot" aria-hidden="true">•</span>
+                    <a
+                      href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hp-wa-link"
+                    >
+                      <span class="hp-wa-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+                      </span>
+                      1139551160
+                    </a>
                   </div>
                 </div>
               </div>
@@ -1741,128 +1646,44 @@
       ✕ Cerrar
     </button>
     <div class="horoscopo-modal-card">
-      <div class="horoscopo-stage horoscopo-stage--modal">
-        <div class="hp-hero">
-          <h3 class="sr-only" id="horoscopoModalTitle">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
-          <svg
-            class="hp-hero__svg"
-            viewBox="0 0 768 232"
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="hpTailGrad2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#19963a" />
-                <stop offset="100%" stop-color="#07501c" />
-              </linearGradient>
-              <linearGradient id="hpGreenGrad2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2ac04b" />
-                <stop offset="56%" stop-color="#168d35" />
-                <stop offset="100%" stop-color="#0a6625" />
-              </linearGradient>
-              <linearGradient id="hpWhiteGrad2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#e5effb" />
-              </linearGradient>
-              <filter id="hpRibbonShadow2" x="-10%" y="-12%" width="120%" height="135%">
-                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000b24" flood-opacity="0.5" />
-              </filter>
-              <filter id="hpTextShadow2" x="-10%" y="-20%" width="120%" height="160%">
-                <feDropShadow dx="0" dy="3.5" stdDeviation="3.2" flood-color="#001a0a" flood-opacity="0.65" />
-              </filter>
-              <path id="hpArcTitle1_2" d="M 94,112 Q 384,78 674,112" />
-              <path id="hpArcTitle2_2" d="M 94,161 Q 384,127 674,161" />
-              <path id="hpArcSub_2" d="M 176,205 Q 384,180 592,205" />
-            </defs>
-            <path d="M 74,158 L 180,144 L 188,210 L 82,224 L 106,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
-            <path d="M 694,158 L 588,144 L 580,210 L 686,224 L 662,190 Z" fill="url(#hpTailGrad2)" stroke="#68d885" stroke-opacity="0.45" stroke-width="2" />
-            <path
-              d="M 94,52 Q 384,18 674,52 L 656,192 Q 384,158 112,192 Z"
-              fill="url(#hpGreenGrad2)"
-              filter="url(#hpRibbonShadow2)"
-            />
-            <path
-              d="M 96,54 Q 384,21 672,54"
-              fill="none"
-              stroke="#a6f7b5"
-              stroke-opacity="0.72"
-              stroke-width="3"
-            />
-            <path
-              d="M 114,190 Q 384,157 654,190"
-              fill="none"
-              stroke="#053d15"
-              stroke-opacity="0.8"
-              stroke-width="3"
-            />
-            <text class="hp-svg-title hp-svg-title--l1" filter="url(#hpTextShadow2)">
-              <textPath href="#hpArcTitle1_2" startOffset="50%" text-anchor="middle">HORÓSCOPO</textPath>
-            </text>
-            <text class="hp-svg-title hp-svg-title--l2" filter="url(#hpTextShadow2)">
-              <textPath href="#hpArcTitle2_2" startOffset="50%" text-anchor="middle">DE LA SUERTE</textPath>
-            </text>
-            <path
-              d="M 170,174 Q 384,148 598,174 L 586,220 Q 384,196 182,220 Z"
-              fill="url(#hpWhiteGrad2)"
-              filter="url(#hpRibbonShadow2)"
-            />
-            <text class="hp-svg-sub">
-              <textPath href="#hpArcSub_2" startOffset="50%" text-anchor="middle">★ 12 SIGNOS DEL ZODÍACO ★</textPath>
-            </text>
-          </svg>
-
-          <div class="hp-logo-circle hp-logo-circle--left">
-            <img src="assets/logo-ezelar-circular.png" alt="Agencia Oficial EZE-LAR" />
-          </div>
-          <div class="hp-logo-circle hp-logo-circle--right">
-            <img src="assets/logo-loteria-provincia.png" alt="Lotería de la Provincia" />
-          </div>
-        </div>
+      <div class="horoscopo-stage horoscopo-stage--art horoscopo-stage--modal">
+        <h3 class="sr-only" id="horoscopoModalTitle">Horóscopo de la Suerte — 12 Signos del Zodíaco</h3>
+        <img
+          src="assets/horoscopo-bg.jpg"
+          alt="Horóscopo de la Suerte — 12 Signos del Zodíaco · Agencia Oficial EZE-LAR"
+          class="hp-bg-img"
+        />
 
         <div
-          class="hp-grid"
+          class="hp-slots-layer"
           id="horoscopoModalGrid"
           aria-label="Números de la suerte por signo zodiacal (vista ampliada)"
         ></div>
 
-        <div class="hp-footer">
-          <div class="hp-wa-row">
-            <a
-              href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hp-wa-link"
-            >
-              <span class="hp-wa-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
-              </span>
-              1157044221
-            </a>
-            <span class="hp-wa-dot" aria-hidden="true">•</span>
-            <a
-              href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hp-wa-link"
-            >
-              <span class="hp-wa-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
-              </span>
-              1139551160
-            </a>
-          </div>
-          <div class="hp-luck-banner">
-            <span class="hp-luck-flare hp-luck-flare--l" aria-hidden="true"></span>
-            <span class="hp-luck-text">¡QUE LA SUERTE TE ACOMPAÑE!</span>
-            <span class="hp-luck-flare hp-luck-flare--r" aria-hidden="true"></span>
-          </div>
-          <div class="hp-legal">
-            <span class="hp-plus18" aria-hidden="true">+18</span>
-            <div class="hp-legal__copy">
-              <strong>SOLO PARA MAYORES DE 18 AÑOS • JUEGO RESPONSABLE</strong>
-              <span>El juego compulsivo es perjudicial para la salud • Línea gratuita: 0800-444-4000</span>
-            </div>
-          </div>
+        <div class="hp-wa-row hp-wa-row--overlay">
+          <a
+            href="https://wa.me/541157044221?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hp-wa-link"
+          >
+            <span class="hp-wa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+            </span>
+            1157044221
+          </a>
+          <span class="hp-wa-dot" aria-hidden="true">•</span>
+          <a
+            href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20te%20consulto%20por%20el%20Hor%C3%B3scopo%20de%20la%20Suerte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hp-wa-link"
+          >
+            <span class="hp-wa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.72.81 2.01.96.29.14.48.22.55.34.07.12.07.7-.17 1.38"/></svg>
+            </span>
+            1139551160
+          </a>
         </div>
       </div>
     </div>
@@ -2146,7 +1967,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=28"></script>
+  <script src="script.js?v=29"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->
