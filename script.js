@@ -826,6 +826,28 @@ function isDuplicateOfPreviousDay(filasHoy, filasPrev) {
   return total >= 3 && matches >= 3 && matches / total >= 0.7;
 }
 
+const LIVE_RESULTS_API_URL = 'https://ezelar-live.ezequielbaldrich.workers.dev/';
+
+async function fetchResultadosData() {
+  if (LIVE_RESULTS_API_URL) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const res = await fetch(`${LIVE_RESULTS_API_URL}?t=${Date.now()}`, {
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) return await res.json();
+    } catch {
+      // Si el Worker falla, cae automáticamente al archivo estático resultados.json
+    }
+  }
+  const res = await fetch(`resultados.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) return null;
+  return await res.json();
+}
+
 async function initResultados() {
   const closeBtn = document.getElementById('extractoClose');
   const panel = document.getElementById('extractoPanel');
@@ -898,9 +920,8 @@ async function initResultados() {
   const loadResultados = async () => {
     try {
       await cargarFeriadosConfig();
-      const res = await fetch(`resultados.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await fetchResultadosData();
+      if (!data) return;
       latestResultadosRaw = data;
 
       const updatedEl = document.getElementById('resultadosUpdated');
@@ -1071,10 +1092,12 @@ async function initResultados() {
 
   await loadResultados();
 
-  // Refresca resultados automáticamente al volver a la app/pestaña o cada 5 minutos
+  // Refresca resultados automáticamente al volver a la app/pestaña o cada 30 seg (tiempo real)
   let lastRefreshAt = Date.now();
+  const minVisibilityGap = LIVE_RESULTS_API_URL ? 15000 : 45000;
+  const pollMs = LIVE_RESULTS_API_URL ? 30000 : 5 * 60 * 1000;
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - lastRefreshAt > 45000) {
+    if (document.visibilityState === 'visible' && Date.now() - lastRefreshAt > minVisibilityGap) {
       lastRefreshAt = Date.now();
       loadResultados();
     }
@@ -1084,7 +1107,7 @@ async function initResultados() {
       lastRefreshAt = Date.now();
       loadResultados();
     }
-  }, 5 * 60 * 1000);
+  }, pollMs);
 }
 
 function initNavidadCountdown() {
