@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "07/12/2026 · 21:12 hs",
+  "actualizado": "07/12/2026 · 21:18 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -150,7 +150,8 @@
         "previa": "6481",
         "primera": "2211",
         "matutina": "0618",
-        "vespertina": "0092"
+        "vespertina": "0092",
+        "nocturna": "8550"
       },
       "Santa Fe": {
         "previa": "3981",
