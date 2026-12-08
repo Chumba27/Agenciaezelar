@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "07/12/2026 · 21:06 hs",
+  "actualizado": "07/12/2026 · 21:12 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -129,7 +129,8 @@
         "previa": "2171",
         "primera": "3176",
         "matutina": "2624",
-        "vespertina": "8041"
+        "vespertina": "8041",
+        "nocturna": "6249"
       },
       "Provincia": {
         "previa": "6051",
@@ -142,7 +143,8 @@
         "previa": "5764",
         "primera": "4012",
         "matutina": "3010",
-        "vespertina": "3388"
+        "vespertina": "3388",
+        "nocturna": "5796"
       },
       "Entre Ríos": {
         "previa": "6481",
