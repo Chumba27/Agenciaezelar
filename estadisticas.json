@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "09/12/2026 · 21:15 hs",
+  "actualizado": "10/12/2026 · 10:24 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -199,6 +199,11 @@
         "matutina": "4341",
         "vespertina": "0910",
         "nocturna": "8805"
+      }
+    },
+    "10/12/2026": {
+      "Ciudad": {
+        "previa": "2694"
       }
     }
   }
