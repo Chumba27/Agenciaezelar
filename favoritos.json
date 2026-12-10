@@ -1,26 +1,26 @@
 {
   "fecha": "2026-12-10",
   "chances_invertidas": [
-    { "numero": "110", "significado": "EL ARROYO" },
-    { "numero": "101", "significado": "HERMANOS" },
-    { "numero": "011", "significado": "EL MIEDO" }
+    { "numero": "110", "significado": "LA LECHE" },
+    { "numero": "101", "significado": "EL AGUA" },
+    { "numero": "011", "significado": "EL MINERO" }
   ],
   "elegidos": [
-    { "numero": "12", "significado": "LA LECHE" },
-    { "numero": "03", "significado": "GALLINAS" },
+    { "numero": "12", "significado": "EL SOLDADO" },
+    { "numero": "03", "significado": "SAN CONO" },
     { "numero": "70", "significado": "EL MENDIGO" }
   ],
-  "rescate": { "numero": "0713", "significado": "LADRONES" },
-  "fija": { "numero": "0371", "significado": "COCINERO" },
+  "rescate": { "numero": "0713", "significado": "LA YETA" },
+  "fija": { "numero": "0371", "significado": "EXCREMENTO" },
   "consejos": [
-    { "numero": "09", "significado": "EL INCENDIO" },
-    { "numero": "32", "significado": "CASAMIENTO" },
-    { "numero": "82", "significado": "ENAMORADOS" }
+    { "numero": "09", "significado": "EL ARROYO" },
+    { "numero": "32", "significado": "EL DINERO" },
+    { "numero": "82", "significado": "LA PELEA" }
   ],
   "unidad": "2",
   "extra": [
-    { "numero": "02", "significado": "SAN CONO" },
-    { "numero": "22", "significado": "LA YETA" },
-    { "numero": "92", "significado": "MAL TIEMPO" }
+    { "numero": "02", "significado": "EL NIÑO" },
+    { "numero": "22", "significado": "EL LOCO" },
+    { "numero": "92", "significado": "EL MEDICO" }
   ]
 }
