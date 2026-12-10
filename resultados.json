@@ -1,5 +1,5 @@
 {
-  "actualizado": "09/12/2026 · 21:12 hs",
+  "actualizado": "09/12/2026 · 21:15 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3432 · 6/12/2026",
     "modalidades": [
@@ -117,7 +117,7 @@
         "primera": "3352",
         "matutina": "6659",
         "vespertina": "8499",
-        "nocturna": "—"
+        "nocturna": "2146"
       },
       {
         "loteria": "Provincia",
@@ -149,7 +149,7 @@
         "primera": "5865",
         "matutina": "4341",
         "vespertina": "0910",
-        "nocturna": "—"
+        "nocturna": "8805"
       },
       {
         "loteria": "Montevideo",
@@ -2609,7 +2609,7 @@
           "primera": "3352",
           "matutina": "6659",
           "vespertina": "8499",
-          "nocturna": "—"
+          "nocturna": "2146"
         },
         {
           "loteria": "Provincia",
@@ -2641,7 +2641,7 @@
           "primera": "5865",
           "matutina": "4341",
           "vespertina": "0910",
-          "nocturna": "—"
+          "nocturna": "8805"
         },
         {
           "loteria": "Montevideo",
