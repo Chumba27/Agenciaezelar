@@ -1,28 +1,28 @@
 {
-  "actualizado": "09/12/2026 · 21:18 hs",
+  "actualizado": "09/12/2026 · 21:42 hs",
   "quini6": {
-    "sorteo": "Sorteo N° 3432 · 6/12/2026",
+    "sorteo": "Sorteo N° 3433 · 9/12/2026",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
           "05",
-          "18",
-          "26",
+          "16",
           "31",
-          "43",
-          "44"
+          "35",
+          "38",
+          "45"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "La Segunda",
         "numeros": [
-          "03",
-          "06",
+          "02",
+          "13",
           "21",
-          "40",
-          "41",
+          "23",
+          "34",
           "45"
         ],
         "estado": "Vacante"
@@ -30,24 +30,24 @@
       {
         "nombre": "Revancha",
         "numeros": [
-          "00",
-          "04",
-          "09",
-          "12",
-          "20",
-          "28"
+          "07",
+          "15",
+          "21",
+          "26",
+          "33",
+          "42"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Siempre Sale",
         "numeros": [
-          "12",
-          "14",
-          "18",
-          "22",
-          "28",
-          "34"
+          "00",
+          "05",
+          "08",
+          "19",
+          "24",
+          "45"
         ],
         "estado": "Con ganadores (5 aciertos)"
       }
