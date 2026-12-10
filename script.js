@@ -2162,7 +2162,7 @@ const TABLA_SUENOS = [
   { num: '38', nombre: 'Piedras', sinonimos: 'aceite roca' },
   { num: '39', nombre: 'Lluvia', sinonimos: 'tormenta agua paraguas' },
   { num: '40', nombre: 'Cura', sinonimos: 'sacerdote padre' },
-  { num: '41', nombre: 'Cucho', sinonimos: 'cuchillo faca puñal' },
+  { num: '41', nombre: 'Cuchillo', sinonimos: 'cuchillo faca puñal' },
   { num: '42', nombre: 'Zapatilla', sinonimos: 'zapatos calzado joyas' },
   { num: '43', nombre: 'Balcón', sinonimos: 'ventana terraza' },
   { num: '44', nombre: 'La Cárcel', sinonimos: 'preso prision rejas' },
