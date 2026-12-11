@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "11/12/2026 · 18:06 hs",
+  "actualizado": "11/12/2026 · 18:09 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -246,7 +246,8 @@
       "Ciudad": {
         "previa": "7768",
         "primera": "0614",
-        "matutina": "8362"
+        "matutina": "8362",
+        "vespertina": "6856"
       },
       "Provincia": {
         "previa": "6813",
@@ -267,7 +268,8 @@
       "Entre Ríos": {
         "previa": "8305",
         "primera": "8232",
-        "matutina": "5397"
+        "matutina": "5397",
+        "vespertina": "5009"
       },
       "Montevideo": {
         "matutina": "8478"
