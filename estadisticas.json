@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "11/12/2026 · 10:42 hs",
+  "actualizado": "11/12/2026 · 12:09 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -244,7 +244,8 @@
     },
     "11/12/2026": {
       "Ciudad": {
-        "previa": "7768"
+        "previa": "7768",
+        "primera": "0614"
       },
       "Provincia": {
         "previa": "6813"
