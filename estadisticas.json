@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "11/12/2026 · 15:06 hs",
+  "actualizado": "11/12/2026 · 15:09 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -249,11 +249,13 @@
       },
       "Provincia": {
         "previa": "6813",
-        "primera": "5130"
+        "primera": "5130",
+        "matutina": "3194"
       },
       "Santa Fe": {
         "previa": "2932",
-        "primera": "5493"
+        "primera": "5493",
+        "matutina": "3856"
       },
       "Córdoba": {
         "previa": "5959",

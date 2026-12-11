@@ -1,5 +1,5 @@
 {
-  "actualizado": "11/12/2026 · 15:06 hs",
+  "actualizado": "11/12/2026 · 15:09 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3433 · 9/12/2026",
     "modalidades": [
@@ -123,7 +123,7 @@
         "loteria": "Provincia",
         "previa": "6813",
         "primera": "5130",
-        "matutina": "—",
+        "matutina": "3194",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -131,7 +131,7 @@
         "loteria": "Santa Fe",
         "previa": "2932",
         "primera": "5493",
-        "matutina": "—",
+        "matutina": "3856",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -3603,7 +3603,7 @@
           "loteria": "Provincia",
           "previa": "6813",
           "primera": "5130",
-          "matutina": "—",
+          "matutina": "3194",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -3611,7 +3611,7 @@
           "loteria": "Santa Fe",
           "previa": "2932",
           "primera": "5493",
-          "matutina": "—",
+          "matutina": "3856",
           "vespertina": "—",
           "nocturna": "—"
         },
