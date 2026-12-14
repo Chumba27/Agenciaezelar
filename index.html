@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=40" />
   <script>
     (function () {
       try {
@@ -1087,32 +1087,61 @@
         <!-- Tarjeta 3: Salidores y Atrasados (Estadística propia con historial) -->
         <article class="tool-card stats-card" id="estadisticasCard">
           <div class="stats-card__head">
-            <div class="tool-card__head">
-              <span class="tool-card__badge">📊 Estadística propia</span>
-              <h3>📊 Salidores y Atrasados (Cabezas)</h3>
-              <p id="statsMeta">Calculando sobre el historial de jornadas registradas...</p>
+            <div class="stats-card__title-block">
+              <span class="stats-badge-pill">
+                <svg class="stats-badge-pill__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="10" width="3.2" height="7.5" rx="1" fill="#10B981"/>
+                  <rect x="8.4" y="5.5" width="3.2" height="12" rx="1" fill="#2563EB"/>
+                  <rect x="14.3" y="8" width="3.2" height="9.5" rx="1" fill="#F59E0B"/>
+                </svg>
+                Estadística propia
+              </span>
+              <h3 class="stats-card__heading">
+                <svg class="stats-heading__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="12" width="4.5" height="9" rx="1.2" fill="#10B981"/>
+                  <rect x="9.75" y="6" width="4.5" height="15" rx="1.2" fill="#2563EB"/>
+                  <rect x="16.5" y="9" width="4.5" height="12" rx="1.2" fill="#F59E0B"/>
+                </svg>
+                Salidores y Atrasados (Cabezas)
+              </h3>
+              <p class="stats-card__meta" id="statsMeta">Calculando sobre el historial de jornadas registradas...</p>
             </div>
             <div class="stats-filter">
               <label for="statsLoteriaSelect">Lotería</label>
-              <select id="statsLoteriaSelect" aria-label="Filtrar estadística por lotería">
-                <option value="todas">Todas las loterías</option>
-                <option value="Ciudad">Ciudad</option>
-                <option value="Provincia">Provincia</option>
-                <option value="Santa Fe">Santa Fe</option>
-                <option value="Córdoba">Córdoba</option>
-                <option value="Entre Ríos">Entre Ríos</option>
-                <option value="Montevideo">Montevideo</option>
-              </select>
+              <div class="stats-select-wrap">
+                <svg class="stats-select-wrap__globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <select id="statsLoteriaSelect" aria-label="Filtrar estadística por lotería">
+                  <option value="todas">Todas las loterías</option>
+                  <option value="Ciudad">Ciudad</option>
+                  <option value="Provincia">Provincia</option>
+                  <option value="Santa Fe">Santa Fe</option>
+                  <option value="Córdoba">Córdoba</option>
+                  <option value="Entre Ríos">Entre Ríos</option>
+                  <option value="Montevideo">Montevideo</option>
+                </select>
+                <svg class="stats-select-wrap__chev" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
             </div>
           </div>
 
           <div class="stats-grid">
-            <div class="stats-col">
-              <h4 class="stats-col__title">🔥 Más Salidores (2 cifras)</h4>
+            <div class="stats-col stats-col--hot">
+              <div class="stats-col__bar stats-col__bar--hot">
+                <h4 class="stats-col__tab stats-col__tab--hot">🔥 Más Salidores (2 cifras)</h4>
+                <span class="stats-col__caption">Más frecuentes</span>
+              </div>
               <div class="stats-list" id="statsSalidoresList"></div>
             </div>
-            <div class="stats-col">
-              <h4 class="stats-col__title">⏳ Más Atrasados (2 cifras)</h4>
+            <div class="stats-col stats-col--cold">
+              <div class="stats-col__bar stats-col__bar--cold">
+                <h4 class="stats-col__tab stats-col__tab--cold">⏳ Más Atrasados (2 cifras)</h4>
+                <span class="stats-col__caption stats-col__caption--cold">Mayor racha sin salir</span>
+              </div>
               <div class="stats-list" id="statsAtrasadosList"></div>
             </div>
           </div>
@@ -2010,7 +2039,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=35"></script>
+  <script src="script.js?v=36"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

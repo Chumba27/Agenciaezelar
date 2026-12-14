@@ -2898,18 +2898,32 @@ function renderSalidoresYAtrasados() {
     });
   };
 
+  const maxSalidorCount = topSalidores.length ? Math.max(1, counts[topSalidores[0]]) : 1;
+
   salidoresEl.innerHTML = topSalidores
     .map((num) => {
       const sueno = getSuenoByLastTwo(num);
       const nombre = sueno ? sueno.nombre : '';
-      const veces = counts[num] === 1 ? '1 vez' : `${counts[num]} veces`;
+      const c = counts[num];
+      const veces = c === 1 ? '1 vez' : `${c} veces`;
+      const filledBars = Math.max(1, Math.min(5, Math.round((c / maxSalidorCount) * 5)));
+      const barsHtml = Array.from(
+        { length: 5 },
+        (_, i) => `<span class="${i < filledBars ? 'is-on' : ''}"></span>`
+      ).join('');
       return `
-        <button type="button" class="stats-item" data-stat-num="${num}" data-stat-label="${nombre}">
+        <button type="button" class="stats-item stats-item--hot" data-stat-num="${num}" data-stat-label="${nombre}">
           <span class="stats-item__left">
             <span class="stats-item__num">${num}</span>
             <span class="stats-item__name">${nombre}</span>
           </span>
-          <span class="stats-item__metric stats-item__metric--hot">${veces}</span>
+          <span class="stats-item__metric stats-item__metric--hot">
+            <span class="stats-hot__top">
+              <span>${veces}</span>
+              <span class="stats-hot__signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="stats-hot__bars" aria-hidden="true">${barsHtml}</span>
+          </span>
         </button>
       `;
     })
@@ -2929,12 +2943,18 @@ function renderSalidoresYAtrasados() {
         atrasoTxt = `Hace ${idx} ${idx === 1 ? 'jornada' : 'jornadas'}`;
       }
       return `
-        <button type="button" class="stats-item" data-stat-num="${num}" data-stat-label="${nombre}">
+        <button type="button" class="stats-item stats-item--cold" data-stat-num="${num}" data-stat-label="${nombre}">
           <span class="stats-item__left">
             <span class="stats-item__num">${num}</span>
             <span class="stats-item__name">${nombre}</span>
           </span>
-          <span class="stats-item__metric stats-item__metric--cold">${atrasoTxt}</span>
+          <span class="stats-item__metric stats-item__metric--cold">
+            <svg class="stats-cold__clock" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10 6v4.2l2.8 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>${atrasoTxt}</span>
+          </span>
         </button>
       `;
     })
