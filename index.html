@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=35" />
   <script>
     (function () {
       try {
@@ -184,6 +184,64 @@
   </header>
 
   <main id="inicio">
+    <!-- Promo Gordo de Navidad (destacada arriba de todo hasta el sorteo del 23/12) -->
+    <section id="gordo-navidad" class="promo-navidad promo-navidad--top">
+      <div class="container">
+        <div class="promo-navidad__card">
+          <div class="promo-navidad__content">
+            <div class="promo-navidad__badges">
+              <span class="promo-badge">🎄 Especial Fiestas · Lotería de la Provincia</span>
+              <span class="promo-countdown" id="navidadCountdown">Sorteo: 23 de diciembre</span>
+            </div>
+            <h2>¡Consultá por tu billete del Gordo de Navidad!</h2>
+            <p>
+              No te quedes sin tu terminación favorita para el gran sorteo del
+              <strong>23 de diciembre</strong>. Consultá disponibilidad por WhatsApp
+              o pasá por <strong>Alvear 1395, Ituzaingó</strong>.
+            </p>
+            <div class="promo-navidad__actions">
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20d%C3%A9cimo%20del%20Gordo%20de%20Navidad%20(%248.000)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--lg"
+              >
+                Consultar Décimo ($8.000) →
+              </a>
+              <a
+                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20entero%20del%20Gordo%20de%20Navidad%20(%2480.000)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-light btn--lg"
+              >
+                Consultar Entero ($80.000)
+              </a>
+            </div>
+          </div>
+
+          <div class="promo-navidad__side">
+            <img
+              src="assets/gordo-navidad.webp"
+              alt="Logo oficial Gordo de Navidad - Lotería de la Provincia"
+              class="promo-navidad__logo"
+            />
+            <div class="promo-navidad__prices">
+              <div class="price-box">
+                <span class="price-box__label">Décimo (1 fracción)</span>
+                <strong class="price-box__value">$8.000</strong>
+                <span class="price-box__sub">Ideal para regalar o compartir</span>
+              </div>
+              <div class="price-box price-box--highlight">
+                <span class="price-box__label">Billete Entero</span>
+                <strong class="price-box__value">$80.000</strong>
+                <span class="price-box__sub">10 décimos · Premio completo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero -->
     <section class="hero">
       <div class="container hero__grid">
@@ -474,6 +532,15 @@
                 </div>
                 <div class="balls">
                   <span>03</span><span>22</span><span>39</span><span>40</span><span>41</span><span>44</span>
+                </div>
+              </div>
+              <div class="quini-row quini-row--extra">
+                <div class="quini-row__info">
+                  <strong>Premio Extra</strong>
+                  <span>6 aciertos (Tradicional + La Segunda + Revancha)</span>
+                </div>
+                <div class="balls balls--extra">
+                  <span>07</span><span>09</span><span>11</span><span>14</span><span>17</span><span>20</span><span>21</span><span>27</span><span>28</span><span>30</span><span>35</span><span>39</span><span>40</span><span>43</span><span>45</span>
                 </div>
               </div>
             </div>
@@ -1153,64 +1220,6 @@
                   <span class="aciertos-card__count" id="horoscopoAciertosCount">0</span>
                 </div>
                 <ul class="aciertos-list" id="horoscopoAciertosList"></ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Promo Gordo de Navidad -->
-    <section id="gordo-navidad" class="promo-navidad">
-      <div class="container">
-        <div class="promo-navidad__card">
-          <div class="promo-navidad__content">
-            <div class="promo-navidad__badges">
-              <span class="promo-badge">🎄 Especial Fiestas · Lotería de la Provincia</span>
-              <span class="promo-countdown" id="navidadCountdown">Sorteo: 23 de diciembre</span>
-            </div>
-            <h2>¡Consultá por tu billete del Gordo de Navidad!</h2>
-            <p>
-              No te quedes sin tu terminación favorita para el gran sorteo del
-              <strong>23 de diciembre</strong>. Consultá disponibilidad por WhatsApp
-              o pasá por <strong>Alvear 1395, Ituzaingó</strong>.
-            </p>
-            <div class="promo-navidad__actions">
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20d%C3%A9cimo%20del%20Gordo%20de%20Navidad%20(%248.000)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--lg"
-              >
-                Consultar Décimo ($8.000) →
-              </a>
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20entero%20del%20Gordo%20de%20Navidad%20(%2480.000)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--outline-light btn--lg"
-              >
-                Consultar Entero ($80.000)
-              </a>
-            </div>
-          </div>
-
-          <div class="promo-navidad__side">
-            <img
-              src="assets/gordo-navidad.webp"
-              alt="Logo oficial Gordo de Navidad - Lotería de la Provincia"
-              class="promo-navidad__logo"
-            />
-            <div class="promo-navidad__prices">
-              <div class="price-box">
-                <span class="price-box__label">Décimo (1 fracción)</span>
-                <strong class="price-box__value">$8.000</strong>
-                <span class="price-box__sub">Ideal para regalar o compartir</span>
-              </div>
-              <div class="price-box price-box--highlight">
-                <span class="price-box__label">Billete Entero</span>
-                <strong class="price-box__value">$80.000</strong>
-                <span class="price-box__sub">10 décimos · Premio completo</span>
               </div>
             </div>
           </div>
@@ -1973,7 +1982,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=31"></script>
+  <script src="script.js?v=33"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

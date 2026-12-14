@@ -125,23 +125,63 @@ function formatSorteoLabel(rawText) {
   return formattedDate;
 }
 
+function buildQuini6ModalidadesConExtra(modalidades) {
+  if (!Array.isArray(modalidades) || modalidades.length === 0) return [];
+  const list = modalidades.slice();
+  const hasExtra = list.some((m) => /premio\s*extra/i.test(String(m?.nombre || '')));
+  if (hasExtra) return list;
+
+  const findByPattern = (re, fallbackIdx) =>
+    list.find((m) => re.test(String(m?.nombre || ''))) || list[fallbackIdx] || null;
+
+  const firstThree = [
+    findByPattern(/tradicional/i, 0),
+    findByPattern(/segunda/i, 1),
+    findByPattern(/revancha/i, 2),
+  ].filter(Boolean);
+
+  const uniqueNums = Array.from(
+    new Set(
+      firstThree.flatMap((m) =>
+        (Array.isArray(m.numeros) ? m.numeros : [])
+          .map((n) => String(n).replace(/\D/g, ''))
+          .filter(Boolean)
+          .map((n) => n.padStart(2, '0'))
+      )
+    )
+  ).sort((a, b) => Number(a) - Number(b));
+
+  if (uniqueNums.length > 0) {
+    list.push({
+      nombre: 'Premio Extra',
+      numeros: uniqueNums,
+      estado: '6 aciertos (Tradicional + La Segunda + Revancha)',
+      isExtra: true,
+    });
+  }
+  return list;
+}
+
 function renderModalidades(containerId, modalidades) {
   const listEl = document.getElementById(containerId);
   if (!listEl || !Array.isArray(modalidades) || modalidades.length === 0) return;
   listEl.innerHTML = modalidades
-    .map(
-      (m) => `
-        <div class="quini-row">
+    .map((m) => {
+      const isExtra = Boolean(m.isExtra) || /premio\s*extra/i.test(String(m?.nombre || ''));
+      const rowCls = isExtra ? 'quini-row quini-row--extra' : 'quini-row';
+      const ballsCls = isExtra ? 'balls balls--extra' : 'balls';
+      return `
+        <div class="${rowCls}">
           <div class="quini-row__info">
             <strong>${m.nombre}</strong>
             <span>${m.estado || ''}</span>
           </div>
-          <div class="balls">
+          <div class="${ballsCls}">
             ${(m.numeros || []).map((n) => `<span>${n}</span>`).join('')}
           </div>
         </div>
-      `
-    )
+      `;
+    })
     .join('');
 }
 
@@ -916,7 +956,10 @@ async function initResultados() {
         if (sorteoEl && data.quini6.sorteo) {
           sorteoEl.textContent = formatSorteoLabel(data.quini6.sorteo);
         }
-        renderModalidades('quini6Modalidades', data.quini6.modalidades);
+        renderModalidades(
+          'quini6Modalidades',
+          buildQuini6ModalidadesConExtra(data.quini6.modalidades)
+        );
       }
 
       if (data.lotoplus) {
@@ -1093,17 +1136,32 @@ async function initResultados() {
 
 function initNavidadCountdown() {
   const el = document.getElementById('navidadCountdown');
-  if (!el) return;
+  const section = document.getElementById('gordo-navidad');
+  const juegosSection = document.getElementById('juegos');
 
   const target = new Date('2026-12-23T21:00:00-03:00');
   const now = new Date();
   const diffMs = target.getTime() - now.getTime();
+
+  // Después del sorteo (23/12 21:00 hs AR), devuelve automáticamente la sección a su posición habitual
   if (diffMs <= 0) {
-    el.textContent = 'Sorteo: 23 de diciembre';
+    if (el) el.textContent = 'Sorteo realizado: 23 de diciembre';
+    if (section && juegosSection && juegosSection.parentNode) {
+      section.classList.remove('promo-navidad--top');
+      juegosSection.parentNode.insertBefore(section, juegosSection);
+    }
     return;
   }
+
+  if (!el) return;
   const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  el.textContent = days === 1 ? '¡Sorteo mañana 23/12!' : `Faltan ${days} días · Sorteo 23/12`;
+  if (days <= 0) {
+    el.textContent = '¡Hoy sortea · 23/12 a las 21 hs!';
+  } else if (days === 1) {
+    el.textContent = '¡Sorteo mañana 23/12!';
+  } else {
+    el.textContent = `Faltan ${days} días · Sorteo 23/12`;
+  }
 }
 
 // Placa de Favoritos interactiva servida directo desde el repositorio (sin exponer Google Drive)
@@ -2987,17 +3045,34 @@ function initBoletaChecker() {
       return;
     }
 
+    const modalidadesToCheck =
+      activeGame === 'quini6'
+        ? buildQuini6ModalidadesConExtra(gameData.modalidades)
+        : gameData.modalidades;
+
     const userSet = new Set(userNums);
-    let html = gameData.modalidades
+    let html = modalidadesToCheck
       .map((mod) => {
+        const isExtra = Boolean(mod.isExtra) || /premio\s*extra/i.test(String(mod?.nombre || ''));
         const oficiales = (mod.numeros || []).map((n) => String(n).padStart(2, '0'));
         const matches = oficiales.filter((n) => userSet.has(n));
         const hitCount = matches.length;
-        const hitLabel = hitCount === 1 ? '1 acierto' : `${hitCount} aciertos`;
-        const matchesTxt = hitCount > 0 ? `Coinciden: ${matches.join(', ')}` : 'Sin coincidencias';
+        const isPremioExtraWinner = isExtra && hitCount >= 6;
+        const hitLabel = isPremioExtraWinner
+          ? '🏆 ¡6 aciertos · Ganás Premio Extra!'
+          : hitCount === 1
+            ? '1 acierto'
+            : `${hitCount} aciertos`;
+        const matchesTxt = isExtra
+          ? hitCount > 0
+            ? `Suma Trad. + 2da + Rev. · Coinciden: ${matches.join(', ')}`
+            : 'Suma Tradicional + La Segunda + Revancha · Sin coincidencias'
+          : hitCount > 0
+            ? `Coinciden: ${matches.join(', ')}`
+            : 'Sin coincidencias';
 
         return `
-          <div class="checker-row ${hitCount > 0 ? 'has-hits' : ''}">
+          <div class="checker-row ${isExtra ? 'checker-row--extra' : ''} ${hitCount > 0 ? 'has-hits' : ''}">
             <div class="checker-row__info">
               <div class="checker-row__title">
                 <strong>${mod.nombre}</strong>
@@ -3005,7 +3080,7 @@ function initBoletaChecker() {
               </div>
               <span class="checker-row__matches">${matchesTxt}</span>
             </div>
-            <div class="balls">
+            <div class="balls ${isExtra ? 'balls--extra' : ''}">
               ${oficiales
                 .map((n) => `<span class="${userSet.has(n) ? 'ball--hit' : ''}">${n}</span>`)
                 .join('')}
