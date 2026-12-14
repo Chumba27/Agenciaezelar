@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
   <script>
     (function () {
       try {
@@ -531,70 +531,76 @@
         <!-- Controlador rápido de Quini 6 y Loto Plus -->
         <div class="boleta-checker-card" id="boletaCheckerCard">
           <div class="boleta-checker__head">
-            <div>
+            <div class="boleta-checker__title">
               <span class="tool-card__badge">🎟️ Control instantáneo</span>
               <h3>Controlá tu boleta de Quini 6 y Loto Plus</h3>
             </div>
             <span class="result-badge" id="checkerSorteoBadge">Cargando sorteo...</span>
           </div>
 
-          <div class="calc-tabs checker-tabs" role="tablist" aria-label="Elegir juego a controlar">
-            <button
-              type="button"
-              id="checkerTabQuini"
-              class="calc-tab is-active"
-              role="tab"
-              aria-selected="true"
-            >
-              🎱 Quini 6
-            </button>
-            <button
-              type="button"
-              id="checkerTabLoto"
-              class="calc-tab"
-              role="tab"
-              aria-selected="false"
-            >
-              🍀 Loto Plus
-            </button>
+          <div class="boleta-checker__body">
+            <div class="checker-panel checker-panel--inputs">
+              <div class="calc-tabs checker-tabs" role="tablist" aria-label="Elegir juego a controlar">
+                <button
+                  type="button"
+                  id="checkerTabQuini"
+                  class="calc-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  🎱 Quini 6
+                </button>
+                <button
+                  type="button"
+                  id="checkerTabLoto"
+                  class="calc-tab"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  🍀 Loto Plus
+                </button>
+              </div>
+
+              <div class="checker-form">
+                <p class="checker-form__label">Ingresá tus 6 números (del 00 al 45):</p>
+                <div class="checker-inputs-grid" role="group" aria-label="Tus 6 números de la boleta">
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="0" placeholder="01" aria-label="Número 1" autocomplete="off" />
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="1" placeholder="02" aria-label="Número 2" autocomplete="off" />
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="2" placeholder="03" aria-label="Número 3" autocomplete="off" />
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="3" placeholder="04" aria-label="Número 4" autocomplete="off" />
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="4" placeholder="05" aria-label="Número 5" autocomplete="off" />
+                  <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="5" placeholder="06" aria-label="Número 6" autocomplete="off" />
+                </div>
+
+                <div class="checker-plus-row" id="checkerPlusWrap" hidden>
+                  <label for="checkerPlusInput">Número Plus (0 al 9, opcional):</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    id="checkerPlusInput"
+                    class="checker-plus-input"
+                    placeholder="0-9"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="checker-actions">
+                  <button type="button" id="checkerSaveBtn" class="btn btn--primary btn--sm">
+                    💾 Guardar mi jugada
+                  </button>
+                  <button type="button" id="checkerClearBtn" class="btn btn--secondary btn--sm">
+                    ✕ Limpiar
+                  </button>
+                  <span class="checker-save-status" id="checkerSaveStatus" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="checker-panel checker-panel--results">
+              <div class="checker-results" id="checkerResults" aria-live="polite"></div>
+            </div>
           </div>
-
-          <div class="checker-form">
-            <p class="checker-form__label">Ingresá tus 6 números (del 00 al 45):</p>
-            <div class="checker-inputs-grid" role="group" aria-label="Tus 6 números de la boleta">
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="0" placeholder="01" aria-label="Número 1" autocomplete="off" />
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="1" placeholder="02" aria-label="Número 2" autocomplete="off" />
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="2" placeholder="03" aria-label="Número 3" autocomplete="off" />
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="3" placeholder="04" aria-label="Número 4" autocomplete="off" />
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="4" placeholder="05" aria-label="Número 5" autocomplete="off" />
-              <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="5" placeholder="06" aria-label="Número 6" autocomplete="off" />
-            </div>
-
-            <div class="checker-plus-row" id="checkerPlusWrap" hidden>
-              <label for="checkerPlusInput">Número Plus (0 al 9, opcional):</label>
-              <input
-                type="text"
-                inputmode="numeric"
-                maxlength="1"
-                id="checkerPlusInput"
-                class="checker-plus-input"
-                placeholder="0-9"
-                autocomplete="off"
-              />
-            </div>
-
-            <div class="checker-actions">
-              <button type="button" id="checkerSaveBtn" class="btn btn--primary btn--sm">
-                💾 Guardar mi jugada
-              </button>
-              <button type="button" id="checkerClearBtn" class="btn btn--secondary btn--sm">
-                ✕ Limpiar
-              </button>
-              <span class="checker-save-status" id="checkerSaveStatus" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="checker-results" id="checkerResults" aria-live="polite"></div>
         </div>
 
         <p class="results-disclaimer">
@@ -1967,7 +1973,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

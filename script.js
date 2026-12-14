@@ -266,34 +266,15 @@ function evaluarYRenderizarAciertos() {
       const slotHits = [];
 
       cabezas.forEach((c) => {
-        if (digits.length === 2) {
-          if (c.cabeza.endsWith(digits)) {
-            slotHits.push({
-              ...c,
-              num: digits,
-              seccion: slot.seccion,
-              significado: item.significado || '',
-              detalleMatch: '',
-            });
-          }
-        } else if (digits.length === 3 || digits.length === 4) {
-          if (c.cabeza.endsWith(digits)) {
-            slotHits.push({
-              ...c,
-              num: digits,
-              seccion: slot.seccion,
-              significado: item.significado || '',
-              detalleMatch: `exacto a ${digits.length} cifras`,
-            });
-          } else if (c.cabeza.endsWith(digits.slice(-2))) {
-            slotHits.push({
-              ...c,
-              num: digits,
-              seccion: slot.seccion,
-              significado: item.significado || '',
-              detalleMatch: 'a las 2 cifras',
-            });
-          }
+        // Solo cuenta si coincide el número completo publicado (2, 3 o 4 cifras exactas)
+        if (c.cabeza.endsWith(digits)) {
+          slotHits.push({
+            ...c,
+            num: digits,
+            seccion: slot.seccion,
+            significado: item.significado || '',
+            detalleMatch: digits.length >= 3 ? `exacto a ${digits.length} cifras` : '',
+          });
         }
       });
 
@@ -339,7 +320,7 @@ function evaluarYRenderizarAciertos() {
     false
   );
 
-  // 2. Evaluar Horóscopo (todos de 2 cifras: cabeza.endsWith(num))
+  // 2. Evaluar Horóscopo (número completo exacto: cabeza.endsWith(num))
   const horoHitsByKey = new Map();
   const horoHitsAll = [];
   const signos = Array.isArray(aciertosState.horoscopoSignos)
@@ -348,8 +329,8 @@ function evaluarYRenderizarAciertos() {
 
   signos.forEach((item) => {
     (item.numeros || []).forEach((rawNum) => {
-      const num = String(rawNum || '').trim();
-      if (!/^\d{2}$/.test(num)) return;
+      const num = String(rawNum || '').replace(/\D/g, '');
+      if (num.length < 2 || num.length > 4) return;
       const key = `${item.signo}__${num}`;
       const numHits = [];
       cabezas.forEach((c) => {
@@ -359,7 +340,7 @@ function evaluarYRenderizarAciertos() {
             num,
             signo: item.signo,
             simbolo: item.simbolo || '',
-            detalleMatch: '',
+            detalleMatch: num.length >= 3 ? `exacto a ${num.length} cifras` : '',
           });
         }
       });
@@ -2162,7 +2143,7 @@ const TABLA_SUENOS = [
   { num: '38', nombre: 'Piedras', sinonimos: 'aceite roca' },
   { num: '39', nombre: 'Lluvia', sinonimos: 'tormenta agua paraguas' },
   { num: '40', nombre: 'Cura', sinonimos: 'sacerdote padre' },
-  { num: '41', nombre: 'Cuchillo', sinonimos: 'cuchillo faca puñal' },
+  { num: '41', nombre: 'Cucho', sinonimos: 'cuchillo faca puñal' },
   { num: '42', nombre: 'Zapatilla', sinonimos: 'zapatos calzado joyas' },
   { num: '43', nombre: 'Balcón', sinonimos: 'ventana terraza' },
   { num: '44', nombre: 'La Cárcel', sinonimos: 'preso prision rejas' },
@@ -2996,8 +2977,13 @@ function initBoletaChecker() {
     }
 
     if (userNums.length === 0 && (activeGame !== 'lotoplus' || !userPlusRaw)) {
-      resultsEl.innerHTML =
-        '<p class="checker-empty">Ingresá tus números arriba para controlar al instante cuántos aciertos tuviste en cada modalidad.</p>';
+      resultsEl.innerHTML = `
+        <div class="checker-empty">
+          <span class="checker-empty__icon" aria-hidden="true">🎟️</span>
+          <strong>Listo para controlar tu boleta</strong>
+          <p>Ingresá tus 6 números para comparar al instante contra todas las modalidades del último sorteo oficial.</p>
+        </div>
+      `;
       return;
     }
 
