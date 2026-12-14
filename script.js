@@ -3065,9 +3065,31 @@ function initBoletaChecker() {
     if (userNums.length === 0 && (activeGame !== 'lotoplus' || !userPlusRaw)) {
       resultsEl.innerHTML = `
         <div class="checker-empty">
-          <span class="checker-empty__icon" aria-hidden="true">🎟️</span>
+          <div class="checker-empty__art" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none">
+              <defs>
+                <linearGradient id="chkTicketGrad" x1="16" y1="12" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF6BA9"/>
+                  <stop offset="100%" stop-color="#E11D74"/>
+                </linearGradient>
+              </defs>
+              <circle cx="15" cy="17" r="2.2" fill="#FBBF24"/>
+              <circle cx="66" cy="24" r="2" fill="#38BDF8"/>
+              <circle cx="58" cy="49" r="2" fill="#F472B6"/>
+              <path d="M22 45l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5 1.5-3Z" fill="#38BDF8"/>
+              <path d="M57 9l1.2 2.4 2.4 1.2-2.4 1.2L57 16.2l-1.2-2.4-2.4-1.2 2.4-1.2L57 9Z" fill="#F59E0B"/>
+              <g transform="rotate(-24 40 32)">
+                <rect x="16" y="18" width="48" height="28" rx="6" fill="url(#chkTicketGrad)"/>
+                <circle cx="16" cy="32" r="4.5" fill="#EFF5FF"/>
+                <circle cx="64" cy="32" r="4.5" fill="#EFF5FF"/>
+                <rect x="23" y="22.5" width="34" height="19" rx="3" stroke="#FFF0F7" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+                <path d="M40 25.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L40 35.2l-3.8 2.1.7-4.3-3.1-3 4.3-.6L40 25.5Z" fill="#FFF0F7"/>
+              </g>
+            </svg>
+          </div>
           <strong>Listo para controlar tu boleta</strong>
           <p>Ingresá tus 6 números para comparar al instante contra todas las modalidades del último sorteo oficial.</p>
+          <span class="checker-empty__wait"><span class="checker-empty__spinner" aria-hidden="true"></span>Esperando tus números</span>
         </div>
       `;
       return;

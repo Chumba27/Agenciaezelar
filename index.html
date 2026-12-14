@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
   <script>
     (function () {
       try {
@@ -601,10 +601,22 @@
         <div class="boleta-checker-card" id="boletaCheckerCard">
           <div class="boleta-checker__head">
             <div class="boleta-checker__title">
-              <span class="tool-card__badge">🎟️ Control instantáneo</span>
+              <span class="checker-badge-pill">
+                <svg class="checker-badge-pill__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5V10a2 2 0 1 0 0 4v1.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15.5V14a2 2 0 1 0 0-4V8.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M9.5 6.5v11" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.4 2.4"/>
+                </svg>
+                Control instantáneo
+              </span>
               <h3>Controlá tu boleta de Quini 6 y Loto Plus</h3>
             </div>
-            <span class="result-badge" id="checkerSorteoBadge">Cargando sorteo...</span>
+            <span class="checker-sorteo-pill">
+              <svg class="checker-sorteo-pill__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 2.5v4M16 2.5v4M3 9.5h18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <span id="checkerSorteoBadge">Cargando sorteo...</span>
+            </span>
           </div>
 
           <div class="boleta-checker__body">
@@ -635,7 +647,10 @@
               </div>
 
               <div class="checker-form">
-                <p class="checker-form__label">Ingresá tus 6 números (del 00 al 45):</p>
+                <p class="checker-form__label">
+                  <span>Ingresá tus 6 números (del 00 al 45):</span>
+                  <span class="checker-info-dot" title="Ingresá 6 números distintos entre 00 y 45" aria-hidden="true">i</span>
+                </p>
                 <div class="checker-inputs-grid" role="group" aria-label="Tus 6 números de la boleta">
                   <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="0" placeholder="01" aria-label="Número 1" autocomplete="off" />
                   <input type="text" inputmode="numeric" maxlength="2" class="checker-num-input" data-checker-idx="1" placeholder="02" aria-label="Número 2" autocomplete="off" />
@@ -659,10 +674,14 @@
                 </div>
 
                 <div class="checker-actions">
-                  <button type="button" id="checkerSaveBtn" class="btn btn--primary btn--sm">
-                    💾 Guardar mi jugada
+                  <button type="button" id="checkerSaveBtn" class="checker-btn checker-btn--save">
+                    <svg class="checker-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 4.5h11l3.5 3.5V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V6A1.5 1.5 0 0 1 6 4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                      <path d="M8 4.5v5h7v-5M8 20.5v-6h8v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    Guardar mi jugada
                   </button>
-                  <button type="button" id="checkerClearBtn" class="btn btn--secondary btn--sm">
+                  <button type="button" id="checkerClearBtn" class="checker-btn checker-btn--clear">
                     ✕ Limpiar
                   </button>
                   <span class="checker-save-status" id="checkerSaveStatus" aria-live="polite"></span>
@@ -676,9 +695,12 @@
           </div>
         </div>
 
-        <p class="results-disclaimer">
-          ℹ️ Resultados de carácter informativo. Únicamente tienen validez oficial los extractos publicados por cada Lotería.
-        </p>
+        <div class="results-disclaimer-wrap">
+          <p class="results-disclaimer">
+            <span class="results-disclaimer__icon" aria-hidden="true">i</span>
+            <span>Resultados de carácter informativo. Únicamente tienen validez oficial los extractos publicados por cada Lotería.</span>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1988,7 +2010,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=34"></script>
+  <script src="script.js?v=35"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->

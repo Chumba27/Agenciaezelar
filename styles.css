@@ -1175,13 +1175,42 @@ a {
   margin-top: 1.75rem;
 }
 
+.results-disclaimer-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
 .results-disclaimer {
-  margin: 1.35rem auto 0;
-  max-width: 72ch;
+  margin: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1.15rem;
+  border-radius: 10px;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--gris-texto);
+  color: #334155;
+}
+
+.results-disclaimer__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .table-share-row {
@@ -1213,14 +1242,14 @@ a {
 /* Controlador rápido de boletas Quini 6 y Loto Plus */
 .boleta-checker-card {
   margin-top: 1.5rem;
-  background: var(--blanco);
-  border: 1.5px solid rgba(0, 62, 200, 0.22);
-  border-radius: var(--radius-md);
-  padding: 1.45rem 1.55rem;
-  box-shadow: var(--shadow-md);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
 .boleta-checker__head {
@@ -1228,55 +1257,98 @@ a {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1.5px solid var(--gris-borde);
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E8EEF7;
 }
 
 .boleta-checker__title {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.35rem;
+  gap: 0.42rem;
+}
+
+.checker-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  background: #FCE7F3;
+  border: 1px solid #FBCFE8;
+  color: #BE185D;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.checker-badge-pill__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .boleta-checker__head h3 {
   margin: 0;
-  font-size: 1.22rem;
-  color: var(--azul-loteria);
+  font-size: 1.26rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+.checker-sorteo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.92rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #21407A 0%, #173161 100%);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(23, 49, 97, 0.24);
+  white-space: nowrap;
+}
+
+.checker-sorteo-pill__icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+  flex-shrink: 0;
 }
 
 .boleta-checker__body {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 1.15rem;
   align-items: stretch;
 }
 
 .checker-panel {
   min-width: 0;
   border-radius: 14px;
-  border: 1.5px solid var(--gris-borde);
-  padding: 1.15rem 1.2rem;
+  border: 1px solid #E5ECF6;
+  padding: 1.2rem 1.25rem;
   display: flex;
   flex-direction: column;
 }
 
 .checker-panel--inputs {
-  background: linear-gradient(180deg, #F6FAFF 0%, #EBF3FF 100%);
-  gap: 1.15rem;
+  background: #FBFDFF;
+  gap: 1.1rem;
   justify-content: center;
 }
 
 .checker-panel--results {
-  background: var(--blanco);
+  background: #FBFDFF;
   justify-content: center;
 }
 
 .checker-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.75rem;
   margin-bottom: 0;
   width: 100%;
   max-width: none;
@@ -1291,27 +1363,24 @@ a {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 1;
-  max-height: 68px;
+  max-height: 66px;
   padding: 0;
-  border-radius: 14px;
-  border: 2.5px solid rgba(15, 23, 42, 0.14);
-  border-bottom-width: 4px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
   cursor: pointer;
-  opacity: 0.56;
-  filter: saturate(0.72);
-  transform: scale(0.97);
+  opacity: 0.48;
+  filter: saturate(0.55);
+  transform: scale(0.985);
   transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .checker-game-btn--quini {
   background: #F4DB15;
-  border-bottom-color: #B89600;
 }
 
 .checker-game-btn--loto {
   background: #A50202;
-  border-bottom-color: #630000;
 }
 
 .checker-game-btn img {
@@ -1325,61 +1394,82 @@ a {
 .checker-game-btn::before {
   content: '';
   position: absolute;
-  inset: 2px 6px auto 6px;
-  height: 40%;
-  border-radius: 10px 10px 18px 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.02) 100%);
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 48%);
   pointer-events: none;
   z-index: 1;
 }
 
 .checker-game-btn:hover {
-  opacity: 0.9;
-  filter: saturate(1);
+  opacity: 0.85;
+  filter: saturate(0.95);
   transform: translateY(-1px) scale(1);
 }
 
 .checker-game-btn.is-active {
   opacity: 1;
   filter: none;
-  transform: translateY(-1px) scale(1.015);
-  border-color: var(--azul-brillante);
-  box-shadow:
-    0 0 0 3px rgba(0, 87, 255, 0.28),
-    0 8px 20px rgba(0, 42, 168, 0.28);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.checker-game-btn--quini.is-active {
+  border-color: #EAB308;
+  box-shadow: 0 6px 18px rgba(234, 179, 8, 0.42);
+}
+
+.checker-game-btn--loto.is-active {
+  border-color: #DC2626;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.36);
 }
 
 .checker-game-btn.is-active::after {
   content: '✓';
   position: absolute;
-  top: 5px;
-  right: 6px;
+  top: 6px;
+  right: 7px;
   z-index: 2;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--azul-brillante);
-  color: var(--blanco);
-  border: 2px solid var(--blanco);
+  background: #2563EB;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
   font-family: 'Montserrat', 'Inter', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 900;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
 }
 
 .checker-form {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 .checker-form__label {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--azul-oscuro);
+  color: #1E293B;
+}
+
+.checker-info-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.4px solid #94A3B8;
+  color: #64748B;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: help;
 }
 
 .checker-inputs-grid {
@@ -1393,25 +1483,30 @@ a {
 .checker-num-input {
   width: 100%;
   min-width: 0;
-  padding: 0.68rem 0.2rem;
-  border-radius: 12px;
-  border: 1.5px solid #BCD4FA;
-  background: var(--blanco);
+  padding: 0.6rem 0.2rem;
+  border-radius: 10px;
+  border: 1.5px solid #D5DFEE;
+  background: #FFFFFF;
   font-family: 'Montserrat', 'Inter', sans-serif;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  color: var(--azul-oscuro);
-  box-shadow: inset 0 2px 4px rgba(0, 42, 160, 0.05);
+  color: #1E293B;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.checker-num-input::placeholder {
+  color: #475569;
+  opacity: 0.78;
 }
 
 .checker-num-input:focus {
   outline: none;
-  border-color: var(--azul-brillante);
-  background: var(--blanco);
-  box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.16);
+  border-color: #2563EB;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .checker-num-input.is-invalid,
@@ -1427,10 +1522,10 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 12px;
-  background: rgba(56, 217, 0, 0.09);
-  border: 1px solid rgba(56, 217, 0, 0.35);
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
 }
 
 .checker-plus-row[hidden] {
@@ -1440,45 +1535,98 @@ a {
 .checker-plus-row label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--azul-oscuro);
+  color: #166534;
 }
 
 .checker-plus-input {
-  width: 66px;
-  padding: 0.45rem 0.4rem;
-  border-radius: 10px;
-  border: 1.5px solid rgba(0, 138, 46, 0.55);
-  background: var(--blanco);
+  width: 64px;
+  padding: 0.42rem 0.4rem;
+  border-radius: 9px;
+  border: 1.5px solid #22C55E;
+  background: #FFFFFF;
   font-family: 'Montserrat', 'Inter', sans-serif;
   font-size: 1rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  color: #0e4a1c;
+  color: #14532D;
 }
 
 .checker-plus-input:focus {
   outline: none;
-  border-color: var(--verde-loteria-hover);
-  box-shadow: 0 0 0 3px rgba(56, 217, 0, 0.2);
+  border-color: #16A34A;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
 }
 
 .checker-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   margin-top: 0.15rem;
+}
+
+.checker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.2rem;
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.checker-btn:hover {
+  transform: translateY(-1px);
+}
+
+.checker-btn:active {
+  transform: translateY(0);
+}
+
+.checker-btn__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.checker-btn--save {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border: 1px solid #2563EB;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+}
+
+.checker-btn--save:hover {
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.42);
+}
+
+.checker-btn--clear {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.checker-btn--clear:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
 }
 
 .checker-save-status {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--verde-loteria-hover);
+  color: #15803D;
 }
 
 .checker-save-status.is-error {
-  color: #b91c1c;
+  color: #B91C1C;
 }
 
 .checker-results {
@@ -1491,38 +1639,72 @@ a {
 
 .checker-empty {
   margin: 0;
-  padding: 1.25rem 1.15rem;
+  padding: 1.45rem 1.25rem;
   border-radius: 12px;
-  background: linear-gradient(180deg, #F7FAFF 0%, #EFF5FF 100%);
-  border: 1.5px dashed #BDD4FA;
+  background: linear-gradient(180deg, #F4F8FF 0%, #EDF3FF 100%);
+  border: 1.5px dashed #C7D9F8;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.38rem;
-  min-height: 168px;
+  gap: 0.4rem;
+  min-height: 205px;
 }
 
-.checker-empty__icon {
-  font-size: 1.65rem;
-  line-height: 1;
+.checker-empty__art {
+  width: 66px;
+  height: 54px;
+  margin-bottom: 0.15rem;
+  display: grid;
+  place-items: center;
+}
+
+.checker-empty__art svg {
+  width: 66px;
+  height: 54px;
+  display: block;
 }
 
 .checker-empty strong {
   font-family: 'Montserrat', 'Inter', sans-serif;
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 800;
-  color: var(--azul-loteria);
+  color: #0F172A;
 }
 
 .checker-empty p {
   margin: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--gris-texto);
-  max-width: 38ch;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #64748B;
+  max-width: 39ch;
   line-height: 1.45;
+}
+
+.checker-empty__wait {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.checker-empty__spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.8px dashed #94A3B8;
+  display: inline-block;
+  animation: checkerSpin 8s linear infinite;
+}
+
+@keyframes checkerSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .checker-row {
