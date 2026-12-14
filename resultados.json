@@ -1,53 +1,53 @@
 {
-  "actualizado": "13/12/2026 · 07:33 hs",
+  "actualizado": "13/12/2026 · 21:30 hs",
   "quini6": {
-    "sorteo": "Sorteo N° 3433 · 9/12/2026",
+    "sorteo": "Sorteo N° 3434 · 13/12/2026",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
-          "05",
-          "16",
+          "08",
+          "21",
+          "23",
+          "30",
           "31",
-          "35",
-          "38",
-          "45"
+          "34"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "La Segunda",
         "numeros": [
-          "02",
-          "13",
-          "21",
-          "23",
-          "34",
-          "45"
+          "00",
+          "04",
+          "15",
+          "20",
+          "30",
+          "43"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Revancha",
         "numeros": [
-          "07",
-          "15",
-          "21",
-          "26",
-          "33",
-          "42"
+          "03",
+          "04",
+          "19",
+          "31",
+          "35",
+          "44"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Siempre Sale",
         "numeros": [
-          "00",
-          "05",
-          "08",
-          "19",
-          "24",
-          "45"
+          "10",
+          "11",
+          "17",
+          "25",
+          "39",
+          "41"
         ],
         "estado": "Con ganadores (5 aciertos)"
       }
