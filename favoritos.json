@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-14",
   "chances_invertidas": [
-    { "numero": "110", "significado": "LA LECHE" },
-    { "numero": "101", "significado": "EL AGUA" },
-    { "numero": "011", "significado": "EL MINERO" }
+    { "numero": "114", "significado": "BORRACHO" },
+    { "numero": "141", "significado": "CUCHILLO" },
+    { "numero": "411", "significado": "EL MINERO" }
   ],
   "elegidos": [
-    { "numero": "12", "significado": "EL SOLDADO" },
+    { "numero": "15", "significado": "LA NIÑA" },
     { "numero": "03", "significado": "SAN CONO" },
-    { "numero": "70", "significado": "EL MENDIGO" }
+    { "numero": "63", "significado": "CASAMIENTO" }
   ],
-  "rescate": { "numero": "0713", "significado": "LA YETA" },
-  "fija": { "numero": "0371", "significado": "EXCREMENTO" },
+  "rescate": { "numero": "3212", "significado": "EL SOLDADO" },
+  "fija": { "numero": "1322", "significado": "EL LOCO" },
   "consejos": [
-    { "numero": "09", "significado": "EL ARROYO" },
-    { "numero": "32", "significado": "EL DINERO" },
-    { "numero": "82", "significado": "LA PELEA" }
+    { "numero": "36", "significado": "MANTECA" },
+    { "numero": "66", "significado": "LOMBRICES" },
+    { "numero": "86", "significado": "EL HUMO" }
   ],
-  "unidad": "2",
+  "unidad": "6",
   "extra": [
-    { "numero": "02", "significado": "EL NIÑO" },
-    { "numero": "22", "significado": "EL LOCO" },
-    { "numero": "92", "significado": "EL MEDICO" }
+    { "numero": "06", "significado": "EL PERRO" },
+    { "numero": "16", "significado": "EL ANILLO" },
+    { "numero": "96", "significado": "EL MARIDO" }
   ]
 }
