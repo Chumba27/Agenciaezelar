@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v40';
+const CACHE_NAME = 'ezelar-pwa-v42';
 
 const PRECACHE_URLS = [
   './',
@@ -23,6 +23,8 @@ const PRECACHE_URLS = [
   './assets/bg-hero.jpg',
   './assets/bg-navidad.jpg',
   './assets/horoscopo-bg.jpg',
+  './assets/btn-quini6.png',
+  './assets/btn-lotoplus.png',
 ];
 
 const NETWORK_FIRST_FILES = [

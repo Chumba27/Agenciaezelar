@@ -2996,13 +2996,41 @@ function initBoletaChecker() {
     }
   };
 
+  const setCheckerStatus = (msg, isError = false) => {
+    if (!saveStatus) return;
+    saveStatus.textContent = msg || '';
+    saveStatus.classList.toggle('is-error', Boolean(isError && msg));
+  };
+
+  const flashInvalidInput = (el) => {
+    if (!el) return;
+    el.classList.remove('is-invalid');
+    void el.offsetWidth;
+    el.classList.add('is-invalid');
+    setTimeout(() => el.classList.remove('is-invalid'), 900);
+  };
+
+  const isDuplicateInOtherInput = (currentIdx, normVal) => {
+    if (!normVal) return false;
+    return numInputs.some((other, otherIdx) => {
+      if (otherIdx === currentIdx) return false;
+      const otherNorm = normalizeBall(other.value);
+      return otherNorm !== '' && otherNorm === normVal;
+    });
+  };
+
   const applySavedToInputs = () => {
     const saved = loadSavedForGame(activeGame);
+    const seen = new Set();
     numInputs.forEach((inp, i) => {
-      inp.value = saved.numeros[i] || '';
+      let val = saved.numeros[i] || '';
+      if (val && seen.has(val)) val = '';
+      if (val) seen.add(val);
+      inp.value = val;
+      inp.dataset.prevValid = val;
     });
     if (plusInput) plusInput.value = saved.plus || '';
-    if (saveStatus) saveStatus.textContent = '';
+    setCheckerStatus('');
   };
 
   const getUserNumbers = () => {
@@ -3107,7 +3135,7 @@ function initBoletaChecker() {
       } else {
         html += `
           <div class="checker-plus-status">
-            Número Plus oficial del sorteo: <strong>${plusOficialPad}</strong> (dígitos 0 al 9: ${plusOficialDigit})
+            Ingresá tu Número Plus (0 al 9) para completar el control · Oficial: <strong>${plusOficialPad}</strong>
           </div>
         `;
       }
@@ -3132,48 +3160,143 @@ function initBoletaChecker() {
   tabLoto.addEventListener('click', () => setActiveGame('lotoplus'));
 
   numInputs.forEach((inp, idx) => {
-    inp.addEventListener('input', () => {
-      let digits = inp.value.replace(/\D/g, '').slice(0, 2);
-      if (digits.length === 2 && Number(digits) > 45) {
-        digits = '45';
+    inp.dataset.prevValid = inp.value || '';
+
+    inp.addEventListener('keydown', (e) => {
+      if (['-', '+', 'e', 'E', '.', ','].includes(e.key)) {
+        e.preventDefault();
+        flashInvalidInput(inp);
+        setCheckerStatus('Solo se permiten números del 00 al 45.', true);
       }
+    });
+
+    inp.addEventListener('input', () => {
+      const raw = inp.value;
+      const hadInvalidChar = /[^\d]/.test(raw);
+      const digits = raw.replace(/\D/g, '').slice(0, 2);
+
+      if (digits === '') {
+        inp.value = '';
+        inp.dataset.prevValid = '';
+        if (hadInvalidChar) {
+          flashInvalidInput(inp);
+          setCheckerStatus('Solo se permiten números del 00 al 45.', true);
+        } else {
+          setCheckerStatus('');
+        }
+        renderCheck();
+        return;
+      }
+
+      const numVal = Number(digits);
+      if (digits.length === 2 && (!Number.isFinite(numVal) || numVal < 0 || numVal > 45)) {
+        const fallback = inp.dataset.prevValid || '';
+        inp.value = fallback;
+        flashInvalidInput(inp);
+        setCheckerStatus('Solo se permiten números del 00 al 45.', true);
+        renderCheck();
+        return;
+      }
+
+      if (digits.length === 2) {
+        const norm = String(numVal).padStart(2, '0');
+        if (isDuplicateInOtherInput(idx, norm)) {
+          inp.value = '';
+          inp.dataset.prevValid = '';
+          flashInvalidInput(inp);
+          setCheckerStatus(`El número ${norm} ya está ingresado. Elegí otro.`, true);
+          renderCheck();
+          return;
+        }
+      }
+
       if (inp.value !== digits) inp.value = digits;
-      if (saveStatus) saveStatus.textContent = '';
+      inp.dataset.prevValid = digits;
+      setCheckerStatus('');
       renderCheck();
       if (digits.length === 2 && idx < numInputs.length - 1) {
         numInputs[idx + 1].focus();
       }
     });
+
     inp.addEventListener('blur', () => {
+      if (!inp.value.trim()) {
+        inp.value = '';
+        inp.dataset.prevValid = '';
+        renderCheck();
+        return;
+      }
       const norm = normalizeBall(inp.value);
+      if (!norm) {
+        inp.value = '';
+        inp.dataset.prevValid = '';
+        flashInvalidInput(inp);
+        setCheckerStatus('Solo se permiten números del 00 al 45.', true);
+        renderCheck();
+        return;
+      }
+      if (isDuplicateInOtherInput(idx, norm)) {
+        inp.value = '';
+        inp.dataset.prevValid = '';
+        flashInvalidInput(inp);
+        setCheckerStatus(`El número ${norm} ya está ingresado. Elegí otro.`, true);
+        renderCheck();
+        return;
+      }
       inp.value = norm;
+      inp.dataset.prevValid = norm;
       renderCheck();
     });
   });
 
   if (plusInput) {
+    plusInput.addEventListener('keydown', (e) => {
+      if (['-', '+', 'e', 'E', '.', ','].includes(e.key)) {
+        e.preventDefault();
+        flashInvalidInput(plusInput);
+        setCheckerStatus('El Número Plus debe ser un dígito del 0 al 9.', true);
+      }
+    });
     plusInput.addEventListener('input', () => {
-      const d = plusInput.value.replace(/\D/g, '').slice(0, 1);
+      const raw = plusInput.value;
+      const hadInvalidChar = /[^\d]/.test(raw);
+      const d = raw.replace(/\D/g, '').slice(0, 1);
       if (plusInput.value !== d) plusInput.value = d;
-      if (saveStatus) saveStatus.textContent = '';
+      if (hadInvalidChar) {
+        flashInvalidInput(plusInput);
+        setCheckerStatus('El Número Plus debe ser un dígito del 0 al 9.', true);
+      } else {
+        setCheckerStatus('');
+      }
       renderCheck();
     });
   }
 
   if (saveBtn) {
     saveBtn.addEventListener('click', () => {
+      const seen = new Set();
       const formatted = numInputs.map((inp) => {
-        const norm = normalizeBall(inp.value);
+        let norm = normalizeBall(inp.value);
+        if (norm && seen.has(norm)) norm = '';
+        if (norm) seen.add(norm);
         inp.value = norm;
+        inp.dataset.prevValid = norm;
         return norm;
       });
       const plusVal = plusInput ? plusInput.value.replace(/\D/g, '').slice(0, 1) : '';
+      if (activeGame === 'lotoplus' && plusVal === '') {
+        flashInvalidInput(plusInput);
+        setCheckerStatus('Ingresá tu Número Plus (0 al 9) para guardar tu jugada de Loto Plus.', true);
+        if (plusInput) plusInput.focus();
+        renderCheck();
+        return;
+      }
       try {
         window.localStorage.setItem(
           STORAGE_KEYS[activeGame],
           JSON.stringify({ numeros: formatted, plus: plusVal })
         );
-        if (saveStatus) saveStatus.textContent = '✓ Jugada guardada en este dispositivo';
+        setCheckerStatus('✓ Jugada guardada en este dispositivo', false);
         showPwaToast(
           activeGame === 'quini6'
             ? '💾 Jugada de Quini 6 guardada'
@@ -3190,6 +3313,7 @@ function initBoletaChecker() {
     clearBtn.addEventListener('click', () => {
       numInputs.forEach((inp) => {
         inp.value = '';
+        inp.dataset.prevValid = '';
       });
       if (plusInput) plusInput.value = '';
       try {
@@ -3197,7 +3321,7 @@ function initBoletaChecker() {
       } catch {
         // Ignorar
       }
-      if (saveStatus) saveStatus.textContent = '';
+      setCheckerStatus('');
       renderCheck();
     });
   }

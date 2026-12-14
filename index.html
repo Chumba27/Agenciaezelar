@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=38" />
   <script>
     (function () {
       try {
@@ -609,24 +609,28 @@
 
           <div class="boleta-checker__body">
             <div class="checker-panel checker-panel--inputs">
-              <div class="calc-tabs checker-tabs" role="tablist" aria-label="Elegir juego a controlar">
+              <div class="checker-tabs" role="tablist" aria-label="Elegir juego a controlar">
                 <button
                   type="button"
                   id="checkerTabQuini"
-                  class="calc-tab is-active"
+                  class="checker-game-btn checker-game-btn--quini is-active"
                   role="tab"
                   aria-selected="true"
+                  aria-label="Quini 6"
                 >
-                  🎱 Quini 6
+                  <img src="assets/btn-quini6.png" alt="Quini 6" loading="lazy" />
+                  <span class="sr-only">Quini 6</span>
                 </button>
                 <button
                   type="button"
                   id="checkerTabLoto"
-                  class="calc-tab"
+                  class="checker-game-btn checker-game-btn--loto"
                   role="tab"
                   aria-selected="false"
+                  aria-label="Loto Plus"
                 >
-                  🍀 Loto Plus
+                  <img src="assets/btn-lotoplus.png" alt="Loto Plus" loading="lazy" />
+                  <span class="sr-only">Loto Plus</span>
                 </button>
               </div>
 
@@ -642,7 +646,7 @@
                 </div>
 
                 <div class="checker-plus-row" id="checkerPlusWrap" hidden>
-                  <label for="checkerPlusInput">Número Plus (0 al 9, opcional):</label>
+                  <label for="checkerPlusInput">Número Plus (0 al 9):</label>
                   <input
                     type="text"
                     inputmode="numeric"
@@ -1984,7 +1988,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=33"></script>
+  <script src="script.js?v=34"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->
