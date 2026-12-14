@@ -1,5 +1,5 @@
 {
-  "actualizado": "14/12/2026 · 08:17 hs",
+  "actualizado": "14/12/2026 · 10:27 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3434 · 13/12/2026",
     "modalidades": [
@@ -113,7 +113,7 @@
     "filas": [
       {
         "loteria": "Ciudad",
-        "previa": "—",
+        "previa": "3533",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -121,7 +121,7 @@
       },
       {
         "loteria": "Provincia",
-        "previa": "—",
+        "previa": "2480",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -129,7 +129,7 @@
       },
       {
         "loteria": "Santa Fe",
-        "previa": "—",
+        "previa": "3800",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -160,7 +160,30 @@
         "nocturna": "—"
       }
     ],
-    "extractos": {}
+    "extractos": {
+      "Ciudad_previa": [
+        "3533",
+        "0515",
+        "0775",
+        "5472",
+        "5535",
+        "2419",
+        "9839",
+        "1639",
+        "8750",
+        "8690",
+        "4986",
+        "6524",
+        "3866",
+        "9626",
+        "6904",
+        "8894",
+        "5471",
+        "1404",
+        "8209",
+        "2568"
+      ]
+    }
   },
   "historial": {
     "04/12/2026": {
@@ -4646,7 +4669,7 @@
       "filas": [
         {
           "loteria": "Ciudad",
-          "previa": "—",
+          "previa": "3533",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -4654,7 +4677,7 @@
         },
         {
           "loteria": "Provincia",
-          "previa": "—",
+          "previa": "2480",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -4662,7 +4685,7 @@
         },
         {
           "loteria": "Santa Fe",
-          "previa": "—",
+          "previa": "3800",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -4693,7 +4716,30 @@
           "nocturna": "—"
         }
       ],
-      "extractos": {}
+      "extractos": {
+        "Ciudad_previa": [
+          "3533",
+          "0515",
+          "0775",
+          "5472",
+          "5535",
+          "2419",
+          "9839",
+          "1639",
+          "8750",
+          "8690",
+          "4986",
+          "6524",
+          "3866",
+          "9626",
+          "6904",
+          "8894",
+          "5471",
+          "1404",
+          "8209",
+          "2568"
+        ]
+      }
     }
   }
 }
