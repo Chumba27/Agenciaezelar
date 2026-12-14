@@ -251,85 +251,14 @@ function formatMillones(rawAmount) {
   return `$${num.toLocaleString('es-AR')}`;
 }
 
-function diaSemanaCorto(dd, mm, yyyy) {
-  const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-  const dt = new Date(Date.UTC(yyyy, mm - 1, dd, 12, 0, 0));
-  return dias[dt.getUTCDay()];
-}
-
-function calcularProximoSorteo(allowedDays, cutoffHour, cutoffMin) {
-  const { fecha, hora } = fechaArgentina();
-  const [dd, mm, yyyy] = fecha.split('/').map(Number);
-  const [hh, min] = hora.split(':').map(Number);
-  const base = new Date(Date.UTC(yyyy, mm - 1, dd, 12, 0, 0));
-  const afterCutoff = hh > cutoffHour || (hh === cutoffHour && min >= cutoffMin);
-  for (let offset = afterCutoff ? 1 : 0; offset <= 7; offset++) {
-    const cand = new Date(base.getTime() + offset * 86400000);
-    if (allowedDays.includes(cand.getUTCDay())) {
-      const cdd = String(cand.getUTCDate()).padStart(2, '0');
-      const cmm = String(cand.getUTCMonth() + 1).padStart(2, '0');
-      const dia = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][cand.getUTCDay()];
-      return `${dia} ${cdd}/${cmm}`;
-    }
-  }
-  return '';
-}
-
-function formatMillonesDesdeValor(rawMillones) {
-  const digits = rawMillones.replace(/[^\d]/g, '');
-  const num = Number(digits);
-  if (!Number.isFinite(num) || num <= 0) return null;
-  return `$${num.toLocaleString('es-AR')} millones`;
-}
-
 async function actualizarPozos() {
   const raw = await readFile(POZOS_PATH, 'utf8');
   const data = JSON.parse(raw);
   const { fecha } = fechaArgentina();
-  const anioActual = Number(fecha.split('/')[2]);
   const pozosAntes = JSON.stringify(data.pozos);
   let updated = false;
 
-  // 0. Lotería de Santa Fe oficial (Quini 6 + Brinco: monto + próxima fecha)
-  const htmlLsf = await fetchHtml('https://www.loteriasantafe.gov.ar/');
-  if (htmlLsf) {
-    const textLsf = stripTags(
-      htmlLsf
-        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    );
-    const lsfMatches = [...textLsf.matchAll(/PR[ÓO]XIMO\s+POZO\s*\$\s*([\d.,]+)\s*MILLONES\s*Sortea\s*(\d{1,2})\/(\d{1,2})/gi)];
-    if (lsfMatches[0]) {
-      const m = formatMillonesDesdeValor(lsfMatches[0][1]);
-      const dd = Number(lsfMatches[0][2]);
-      const mm = Number(lsfMatches[0][3]);
-      const dia = diaSemanaCorto(dd, mm, anioActual);
-      if (dia === 'Mié' || dia === 'Dom') {
-        if (m) {
-          data.pozos.quini6.monto = m;
-          updated = true;
-        }
-        data.pozos.quini6.detalle = `Próx. sorteo: ${dia} ${String(dd).padStart(2, '0')}/${String(mm).padStart(2, '0')} · 21:15 hs`;
-        updated = true;
-      }
-    }
-    if (lsfMatches[1] && data.pozos.brinco) {
-      const m = formatMillonesDesdeValor(lsfMatches[1][1]);
-      const dd = Number(lsfMatches[1][2]);
-      const mm = Number(lsfMatches[1][3]);
-      const dia = diaSemanaCorto(dd, mm, anioActual);
-      if (dia === 'Dom') {
-        if (m) {
-          data.pozos.brinco.monto = m;
-          updated = true;
-        }
-        data.pozos.brinco.detalle = `Próx. sorteo: ${dia} ${String(dd).padStart(2, '0')}/${String(mm).padStart(2, '0')} · 21:00 hs`;
-        updated = true;
-      }
-    }
-  }
-
-  // 1. Quini 6 respaldo (QuinielasYa) + cálculo de fecha si faltó
+  // 1. Quini 6 (QuinielasYa)
   const htmlQuini = await fetchHtml('https://www.quinielasya.com.ar/quini6.asp');
   if (htmlQuini) {
     const text = stripTags(
@@ -340,33 +269,6 @@ async function actualizarPozos() {
     const match = text.match(/PROX\.\s*POZO\s*QUINI\s*6\s*\$\s*([\d.,]+)/i);
     if (match?.[1]) {
       data.pozos.quini6.monto = formatMillones(match[1]);
-      updated = true;
-    }
-  }
-  const proxQuini = calcularProximoSorteo([0, 3], 21, 15);
-  if (proxQuini && (!data.pozos.quini6.detalle || !data.pozos.quini6.detalle.includes(proxQuini))) {
-    data.pozos.quini6.detalle = `Próx. sorteo: ${proxQuini} · 21:15 hs`;
-    updated = true;
-  }
-
-  // 1b. Brinco respaldo (QuinielasYa) + cálculo de fecha si faltó
-  if (data.pozos.brinco) {
-    const htmlBrinco = await fetchHtml('https://www.quinielasya.com.ar/brinco.asp');
-    if (htmlBrinco) {
-      const text = stripTags(
-        htmlBrinco
-          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      );
-      const match = text.match(/PROX\.\s*POZO\s*(?:DE\s*)?BRINCO\s*\$\s*([\d.,]+)/i);
-      if (match?.[1]) {
-        data.pozos.brinco.monto = formatMillones(match[1]);
-        updated = true;
-      }
-    }
-    const proxBrinco = calcularProximoSorteo([0], 21, 0);
-    if (proxBrinco && (!data.pozos.brinco.detalle || !data.pozos.brinco.detalle.includes(proxBrinco))) {
-      data.pozos.brinco.detalle = `Próx. sorteo: ${proxBrinco} · 21:00 hs`;
       updated = true;
     }
   }
@@ -401,35 +303,13 @@ async function actualizarPozos() {
     }
   }
 
-  // 4. Loto 5 (Lotería de la Ciudad oficial) + próxima fecha (sábados 22:30)
+  // 4. Loto 5 (Lotería de la Ciudad oficial)
   const htmlLoto5 = await fetchHtml('https://loto5.loteriadelaciudad.gob.ar/');
   if (htmlLoto5) {
     const matchPozo5 = htmlLoto5.match(/og-image\.php\?pozo=(\d+)/i);
     if (matchPozo5?.[1]) {
       data.pozos.loto5.monto = formatMillones(matchPozo5[1]);
       updated = true;
-    }
-  }
-  const proxLoto5 = calcularProximoSorteo([6], 22, 30);
-  if (proxLoto5 && data.pozos.loto5) {
-    data.pozos.loto5.detalle = `Próx. sorteo: ${proxLoto5} · 22:30 hs`;
-    updated = true;
-  }
-
-  // 5. Quiniela Plus (QuinielasYa)
-  if (data.pozos.quinielaplus) {
-    const htmlQPlus = await fetchHtml('https://www.quinielasya.com.ar/quiniela-plus.asp');
-    if (htmlQPlus) {
-      const text = stripTags(
-        htmlQPlus
-          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      );
-      const matchQp = text.match(/PR[ÓO]XIMO\s*POZO\s*ESTIMADO\s*QUINIELA\s*PLUS\s*\$\s*([\d.,]+)/i);
-      if (matchQp?.[1]) {
-        data.pozos.quinielaplus.monto = formatMillones(matchQp[1]);
-        updated = true;
-      }
     }
   }
 
@@ -975,10 +855,32 @@ async function actualizarResultados() {
     const ss = cleanQ.match(/MODALIDAD\s+SIEMPRE\s+SALE\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/i);
 
     if (trad && seg && rev && ss && Array.isArray(data.quini6.modalidades) && data.quini6.modalidades.length >= 4) {
-      data.quini6.modalidades[0].numeros = pad6(trad);
-      data.quini6.modalidades[1].numeros = pad6(seg);
-      data.quini6.modalidades[2].numeros = pad6(rev);
-      data.quini6.modalidades[3].numeros = pad6(ss);
+      const tradNums = pad6(trad);
+      const segNums = pad6(seg);
+      const revNums = pad6(rev);
+      const ssNums = pad6(ss);
+      const premioExtraNums = Array.from(new Set([...tradNums, ...segNums, ...revNums])).sort(
+        (a, b) => Number(a) - Number(b)
+      );
+
+      data.quini6.modalidades[0].numeros = tradNums;
+      data.quini6.modalidades[1].numeros = segNums;
+      data.quini6.modalidades[2].numeros = revNums;
+      data.quini6.modalidades[3].numeros = ssNums;
+
+      const premioExtraEntry = {
+        nombre: 'Premio Extra',
+        numeros: premioExtraNums,
+        estado: '6 aciertos (Tradicional + La Segunda + Revancha)',
+      };
+      const existingExtraIdx = data.quini6.modalidades.findIndex((m) =>
+        /premio\s*extra/i.test(String(m?.nombre || ''))
+      );
+      if (existingExtraIdx >= 0) {
+        data.quini6.modalidades[existingExtraIdx] = premioExtraEntry;
+      } else {
+        data.quini6.modalidades.push(premioExtraEntry);
+      }
       updated = true;
     }
   }
