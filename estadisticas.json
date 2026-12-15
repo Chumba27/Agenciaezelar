@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "15/12/2026 · 12:12 hs",
+  "actualizado": "15/12/2026 · 12:15 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -374,7 +374,8 @@
         "primera": "8807"
       },
       "Córdoba": {
-        "previa": "7931"
+        "previa": "7931",
+        "primera": "3219"
       },
       "Ciudad": {
         "previa": "0861",
