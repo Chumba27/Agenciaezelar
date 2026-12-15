@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "15/12/2026 · 18:06 hs",
+  "actualizado": "15/12/2026 · 18:09 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -379,12 +379,14 @@
       "Córdoba": {
         "previa": "7931",
         "primera": "3219",
-        "matutina": "6527"
+        "matutina": "6527",
+        "vespertina": "5693"
       },
       "Ciudad": {
         "previa": "0861",
         "primera": "1810",
-        "matutina": "8024"
+        "matutina": "8024",
+        "vespertina": "8277"
       },
       "Entre Ríos": {
         "previa": "0281",
