@@ -1,5 +1,5 @@
 {
-  "actualizado": "14/12/2026 · 18:18 hs",
+  "actualizado": "14/12/2026 · 21:00 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3434 · 13/12/2026",
     "modalidades": [
@@ -50,6 +50,27 @@
           "41"
         ],
         "estado": "Con ganadores (5 aciertos)"
+      },
+      {
+        "nombre": "Premio Extra",
+        "numeros": [
+          "00",
+          "03",
+          "04",
+          "08",
+          "15",
+          "19",
+          "20",
+          "21",
+          "23",
+          "30",
+          "31",
+          "34",
+          "35",
+          "43",
+          "44"
+        ],
+        "estado": "6 aciertos (Tradicional + La Segunda + Revancha)"
       }
     ]
   },
