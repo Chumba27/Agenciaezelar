@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-15",
   "chances_invertidas": [
-    { "numero": "114", "significado": "BORRACHO" },
-    { "numero": "141", "significado": "CUCHILLO" },
-    { "numero": "411", "significado": "EL MINERO" }
+    { "numero": "515", "significado": "LA NIÑA" },
+    { "numero": "155", "significado": "LA MÚSICA" },
+    { "numero": "551", "significado": "SERRUCHO" }
   ],
   "elegidos": [
-    { "numero": "15", "significado": "LA NIÑA" },
-    { "numero": "03", "significado": "SAN CONO" },
-    { "numero": "63", "significado": "CASAMIENTO" }
-  ],
-  "rescate": { "numero": "3212", "significado": "EL SOLDADO" },
-  "fija": { "numero": "1322", "significado": "EL LOCO" },
-  "consejos": [
-    { "numero": "36", "significado": "MANTECA" },
-    { "numero": "66", "significado": "LOMBRICES" },
-    { "numero": "86", "significado": "EL HUMO" }
-  ],
-  "unidad": "6",
-  "extra": [
-    { "numero": "06", "significado": "EL PERRO" },
     { "numero": "16", "significado": "EL ANILLO" },
-    { "numero": "96", "significado": "EL MARIDO" }
+    { "numero": "45", "significado": "EL VINO" },
+    { "numero": "83", "significado": "MAL TIEMPO" }
+  ],
+  "rescate": { "numero": "8707", "significado": "REVÓLVER" },
+  "fija": { "numero": "1870", "significado": "EL MENDIGO" },
+  "consejos": [
+    { "numero": "14", "significado": "BORRACHO" },
+    { "numero": "25", "significado": "GALLINAS" },
+    { "numero": "95", "significado": "ANTEOJOS" }
+  ],
+  "unidad": "5",
+  "extra": [
+    { "numero": "05", "significado": "EL GATO" },
+    { "numero": "15", "significado": "LA NIÑA" },
+    { "numero": "85", "significado": "LINTERNA" }
   ]
 }
