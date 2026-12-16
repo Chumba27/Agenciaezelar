@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-16",
   "chances_invertidas": [
-    { "numero": "515", "significado": "LA NIÑA" },
-    { "numero": "155", "significado": "LA MÚSICA" },
-    { "numero": "551", "significado": "SERRUCHO" }
+    {"numero": "516", "significado": "EL ANILLO"},
+    {"numero": "165", "significado": "LÁGRIMAS"},
+    {"numero": "651", "significado": "SERRUCHO"}
   ],
   "elegidos": [
-    { "numero": "16", "significado": "EL ANILLO" },
-    { "numero": "45", "significado": "EL VINO" },
-    { "numero": "83", "significado": "MAL TIEMPO" }
+    {"numero": "17", "significado": "DESGRACIA"},
+    {"numero": "45", "significado": "EL VINO"},
+    {"numero": "83", "significado": "MAL TIEMPO"}
   ],
-  "rescate": { "numero": "8707", "significado": "REVÓLVER" },
-  "fija": { "numero": "1870", "significado": "EL MENDIGO" },
+  "rescate": {"numero": "1174", "significado": "EL NEGRO"},
+  "fija": {"numero": "4711", "significado": "EL MINERO"},
   "consejos": [
-    { "numero": "14", "significado": "BORRACHO" },
-    { "numero": "25", "significado": "GALLINAS" },
-    { "numero": "95", "significado": "ANTEOJOS" }
+    {"numero": "15", "significado": "LA NIÑA"},
+    {"numero": "35", "significado": "CANTANTE"},
+    {"numero": "85", "significado": "LINTERNA"}
   ],
   "unidad": "5",
   "extra": [
-    { "numero": "05", "significado": "EL GATO" },
-    { "numero": "15", "significado": "LA NIÑA" },
-    { "numero": "85", "significado": "LINTERNA" }
+    {"numero": "05", "significado": "EL GATO"},
+    {"numero": "25", "significado": "GALLINAS"},
+    {"numero": "95", "significado": "ANTEOJOS"}
   ]
 }
