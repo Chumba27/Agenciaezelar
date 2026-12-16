@@ -1,5 +1,5 @@
 {
-  "actualizado": "15/12/2026 · 18:27 hs",
+  "actualizado": "15/12/2026 · 21:09 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3434 · 13/12/2026",
     "modalidades": [
@@ -146,7 +146,7 @@
         "primera": "3706",
         "matutina": "5071",
         "vespertina": "8610",
-        "nocturna": "—"
+        "nocturna": "5777"
       },
       {
         "loteria": "Santa Fe",
@@ -170,7 +170,7 @@
         "primera": "3919",
         "matutina": "2300",
         "vespertina": "5110",
-        "nocturna": "—"
+        "nocturna": "6213"
       },
       {
         "loteria": "Montevideo",
@@ -5790,7 +5790,7 @@
           "primera": "3706",
           "matutina": "5071",
           "vespertina": "8610",
-          "nocturna": "—"
+          "nocturna": "5777"
         },
         {
           "loteria": "Santa Fe",
@@ -5814,7 +5814,7 @@
           "primera": "3919",
           "matutina": "2300",
           "vespertina": "5110",
-          "nocturna": "—"
+          "nocturna": "6213"
         },
         {
           "loteria": "Montevideo",
