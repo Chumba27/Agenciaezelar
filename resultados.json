@@ -1,5 +1,5 @@
 {
-  "actualizado": "16/12/2026 · 07:27 hs",
+  "actualizado": "16/12/2026 · 10:24 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3434 · 13/12/2026",
     "modalidades": [
@@ -134,7 +134,7 @@
     "filas": [
       {
         "loteria": "Ciudad",
-        "previa": "—",
+        "previa": "1140",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -158,7 +158,7 @@
       },
       {
         "loteria": "Córdoba",
-        "previa": "—",
+        "previa": "3462",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -181,7 +181,30 @@
         "nocturna": "—"
       }
     ],
-    "extractos": {}
+    "extractos": {
+      "Ciudad_previa": [
+        "1140",
+        "3456",
+        "1605",
+        "6974",
+        "4033",
+        "9279",
+        "6278",
+        "4806",
+        "5672",
+        "1442",
+        "4393",
+        "2473",
+        "6052",
+        "9909",
+        "9755",
+        "7451",
+        "1643",
+        "9654",
+        "2979",
+        "4786"
+      ]
+    }
   },
   "historial": {
     "04/12/2026": {
@@ -5963,7 +5986,7 @@
       "filas": [
         {
           "loteria": "Ciudad",
-          "previa": "—",
+          "previa": "1140",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -5987,7 +6010,7 @@
         },
         {
           "loteria": "Córdoba",
-          "previa": "—",
+          "previa": "3462",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -6010,7 +6033,30 @@
           "nocturna": "—"
         }
       ],
-      "extractos": {}
+      "extractos": {
+        "Ciudad_previa": [
+          "1140",
+          "3456",
+          "1605",
+          "6974",
+          "4033",
+          "9279",
+          "6278",
+          "4806",
+          "5672",
+          "1442",
+          "4393",
+          "2473",
+          "6052",
+          "9909",
+          "9755",
+          "7451",
+          "1643",
+          "9654",
+          "2979",
+          "4786"
+        ]
+      }
     }
   }
 }
