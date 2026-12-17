@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "17/12/2026 · 15:21 hs",
+  "actualizado": "17/12/2026 · 15:24 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -471,6 +471,9 @@
         "previa": "0296",
         "primera": "5577",
         "matutina": "7953"
+      },
+      "Montevideo": {
+        "matutina": "3915"
       }
     }
   }
