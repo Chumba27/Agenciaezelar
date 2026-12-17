@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "17/12/2026 · 12:30 hs",
+  "actualizado": "17/12/2026 · 15:09 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -457,7 +457,8 @@
       },
       "Provincia": {
         "previa": "5306",
-        "primera": "9665"
+        "primera": "9665",
+        "matutina": "6370"
       },
       "Santa Fe": {
         "previa": "1604",
@@ -465,7 +466,8 @@
       },
       "Entre Ríos": {
         "previa": "0296",
-        "primera": "5577"
+        "primera": "5577",
+        "matutina": "7953"
       }
     }
   }
