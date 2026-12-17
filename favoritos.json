@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "chances_invertidas": [
-    {"numero": "516", "significado": "EL ANILLO"},
-    {"numero": "165", "significado": "LÁGRIMAS"},
-    {"numero": "651", "significado": "SERRUCHO"}
+    {"numero": "717", "significado": "DESGRACIA"},
+    {"numero": "177", "significado": "PIERNAS"},
+    {"numero": "771", "significado": "EXCREMENTO"}
   ],
   "elegidos": [
-    {"numero": "17", "significado": "DESGRACIA"},
-    {"numero": "45", "significado": "EL VINO"},
-    {"numero": "83", "significado": "MAL TIEMPO"}
+    {"numero": "18", "significado": "LA SANGRE"},
+    {"numero": "63", "significado": "CASAMIENTO"},
+    {"numero": "84", "significado": "LA IGLESIA"}
   ],
-  "rescate": {"numero": "1174", "significado": "EL NEGRO"},
-  "fija": {"numero": "4711", "significado": "EL MINERO"},
+  "rescate": {"numero": "3209", "significado": "EL ARROYO"},
+  "fija": {"numero": "0932", "significado": "EL DINERO"},
   "consejos": [
-    {"numero": "15", "significado": "LA NIÑA"},
-    {"numero": "35", "significado": "CANTANTE"},
-    {"numero": "85", "significado": "LINTERNA"}
+    {"numero": "16", "significado": "EL ANILLO"},
+    {"numero": "24", "significado": "EL CABALLO"},
+    {"numero": "44", "significado": "LA CÁRCEL"}
   ],
-  "unidad": "5",
+  "unidad": "4",
   "extra": [
-    {"numero": "05", "significado": "EL GATO"},
-    {"numero": "25", "significado": "GALLINAS"},
-    {"numero": "95", "significado": "ANTEOJOS"}
+    {"numero": "04", "significado": "LA CAMA"},
+    {"numero": "14", "significado": "BORRACHO"},
+    {"numero": "94", "significado": "CEMENTERIO"}
   ]
 }
