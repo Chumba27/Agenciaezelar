@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-18",
   "chances_invertidas": [
-    {"numero": "717", "significado": "DESGRACIA"},
-    {"numero": "177", "significado": "PIERNAS"},
-    {"numero": "771", "significado": "EXCREMENTO"}
+    {"numero": "118", "significado": "LA SANGRE"},
+    {"numero": "181", "significado": "LAS FLORES"},
+    {"numero": "811", "significado": "EL MINERO"}
   ],
   "elegidos": [
-    {"numero": "18", "significado": "LA SANGRE"},
-    {"numero": "63", "significado": "CASAMIENTO"},
+    {"numero": "19", "significado": "EL PESCADO"},
+    {"numero": "79", "significado": "LADRONES"},
     {"numero": "84", "significado": "LA IGLESIA"}
   ],
-  "rescate": {"numero": "3209", "significado": "EL ARROYO"},
-  "fija": {"numero": "0932", "significado": "EL DINERO"},
+  "rescate": {"numero": "8271", "significado": "EXCREMENTO"},
+  "fija": {"numero": "2817", "significado": "DESGRACIA"},
   "consejos": [
-    {"numero": "16", "significado": "EL ANILLO"},
-    {"numero": "24", "significado": "EL CABALLO"},
-    {"numero": "44", "significado": "LA CÁRCEL"}
+    {"numero": "39", "significado": "LA LLUVIA"},
+    {"numero": "69", "significado": "LOS VICIOS"},
+    {"numero": "99", "significado": "HERMANOS"}
   ],
-  "unidad": "4",
+  "unidad": "9",
   "extra": [
-    {"numero": "04", "significado": "LA CAMA"},
-    {"numero": "14", "significado": "BORRACHO"},
-    {"numero": "94", "significado": "CEMENTERIO"}
+    {"numero": "09", "significado": "EL ARROYO"},
+    {"numero": "29", "significado": "EL ESPEJO"},
+    {"numero": "89", "significado": "RATONES"}
   ]
 }
