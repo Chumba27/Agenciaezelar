@@ -251,12 +251,53 @@ function formatMillones(rawAmount) {
   return `$${num.toLocaleString('es-AR')}`;
 }
 
+const DIAS_CORTOS_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+function calcularProximoSorteoTexto(diasSemana, horaCorte, minCorte, horaLabel, fechaAR, horaNum, minNum) {
+  const m = String(fechaAR || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return null;
+  const baseDay = Number(m[1]);
+  const baseMonth = Number(m[2]);
+  const baseYear = Number(m[3]);
+  const minsActual = horaNum * 60 + minNum;
+  const minsCorte = horaCorte * 60 + minCorte;
+
+  for (let offset = 0; offset <= 7; offset += 1) {
+    const cand = new Date(Date.UTC(baseYear, baseMonth - 1, baseDay + offset, 12, 0, 0));
+    const dow = cand.getUTCDay();
+    if (!diasSemana.includes(dow)) continue;
+    if (offset === 0 && minsActual >= minsCorte) continue;
+
+    const dd = String(cand.getUTCDate()).padStart(2, '0');
+    const mm = String(cand.getUTCMonth() + 1).padStart(2, '0');
+    return `Próx. sorteo: ${DIAS_CORTOS_ES[dow]} ${dd}/${mm} · ${horaLabel}`;
+  }
+  return null;
+}
+
 async function actualizarPozos() {
   const raw = await readFile(POZOS_PATH, 'utf8');
   const data = JSON.parse(raw);
-  const { fecha } = fechaArgentina();
+  const { fecha, horaNum, minNum } = fechaArgentina();
   const pozosAntes = JSON.stringify(data.pozos);
   let updated = false;
+
+  // Actualizar automáticamente las fechas de próximo sorteo (Quini 6, Brinco, Loto 5)
+  const proxQuini = calcularProximoSorteoTexto([0, 3], 21, 15, '21:15 hs', fecha, horaNum, minNum);
+  if (proxQuini && data.pozos?.quini6 && data.pozos.quini6.detalle !== proxQuini) {
+    data.pozos.quini6.detalle = proxQuini;
+    updated = true;
+  }
+  const proxBrinco = calcularProximoSorteoTexto([0], 21, 0, '21:00 hs', fecha, horaNum, minNum);
+  if (proxBrinco && data.pozos?.brinco && data.pozos.brinco.detalle !== proxBrinco) {
+    data.pozos.brinco.detalle = proxBrinco;
+    updated = true;
+  }
+  const proxLoto5 = calcularProximoSorteoTexto([6], 22, 30, '22:30 hs', fecha, horaNum, minNum);
+  if (proxLoto5 && data.pozos?.loto5 && data.pozos.loto5.detalle !== proxLoto5) {
+    data.pozos.loto5.detalle = proxLoto5;
+    updated = true;
+  }
 
   // 1. Quini 6 (QuinielasYa)
   const htmlQuini = await fetchHtml('https://www.quinielasya.com.ar/quini6.asp');
