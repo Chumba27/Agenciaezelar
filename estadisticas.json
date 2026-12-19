@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "19/12/2026 · 15:06 hs",
+  "actualizado": "19/12/2026 · 15:07 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -548,7 +548,8 @@
       },
       "Entre Ríos": {
         "previa": "4635",
-        "primera": "8621"
+        "primera": "8621",
+        "matutina": "4253"
       }
     }
   }
