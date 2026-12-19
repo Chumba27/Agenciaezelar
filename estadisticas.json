@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "19/12/2026 · 15:12 hs",
+  "actualizado": "19/12/2026 · 18:06 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -542,7 +542,8 @@
       "Córdoba": {
         "previa": "3414",
         "primera": "1800",
-        "matutina": "7238"
+        "matutina": "7238",
+        "vespertina": "8940"
       },
       "Provincia": {
         "previa": "3069",
