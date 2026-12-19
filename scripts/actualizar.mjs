@@ -354,7 +354,11 @@ async function actualizarPozos() {
     }
   }
 
-  if (updated && JSON.stringify(data.pozos) !== pozosAntes) {
+  const verificadoHoy = Boolean(htmlQuini || htmlLoto);
+  const cambiaronPozos = updated && JSON.stringify(data.pozos) !== pozosAntes;
+  const cambioFechaVerificacion = verificadoHoy && data.actualizado !== fecha;
+
+  if (cambiaronPozos || cambioFechaVerificacion) {
     data.actualizado = fecha;
     await writeFile(POZOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
     console.log('pozos.json actualizado:', data.actualizado);
