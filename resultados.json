@@ -1,74 +1,74 @@
 {
-  "actualizado": "20/12/2026 · 10:00 hs",
+  "actualizado": "20/12/2026 · 21:33 hs",
   "quini6": {
-    "sorteo": "Sorteo N° 3435 · 16/12/2026",
+    "sorteo": "Sorteo N° 3436 · 20/12/2026",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
-          "01",
-          "08",
-          "13",
-          "25",
+          "09",
           "28",
-          "44"
+          "31",
+          "34",
+          "35",
+          "45"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "La Segunda",
         "numeros": [
-          "02",
-          "07",
-          "19",
-          "26",
-          "31",
-          "45"
+          "09",
+          "12",
+          "14",
+          "17",
+          "41",
+          "43"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Revancha",
         "numeros": [
-          "07",
-          "10",
-          "12",
-          "25",
-          "38",
-          "40"
+          "00",
+          "08",
+          "20",
+          "24",
+          "33",
+          "35"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Siempre Sale",
         "numeros": [
-          "00",
-          "02",
-          "03",
-          "15",
-          "19",
-          "44"
+          "06",
+          "18",
+          "21",
+          "41",
+          "42",
+          "43"
         ],
         "estado": "Con ganadores (5 aciertos)"
       },
       {
         "nombre": "Premio Extra",
         "numeros": [
-          "01",
-          "02",
-          "07",
+          "00",
           "08",
-          "10",
+          "09",
           "12",
-          "13",
-          "19",
-          "25",
-          "26",
+          "14",
+          "17",
+          "20",
+          "24",
           "28",
           "31",
-          "38",
-          "40",
-          "44",
+          "33",
+          "34",
+          "35",
+          "41",
+          "43",
           "45"
         ],
         "estado": "6 aciertos (Tradicional + La Segunda + Revancha)"
