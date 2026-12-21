@@ -1,5 +1,5 @@
 {
-  "actualizado": "20/12/2026 · 21:33 hs",
+  "actualizado": "21/12/2026 · 10:00 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3436 · 20/12/2026",
     "modalidades": [
@@ -130,7 +130,7 @@
     ]
   },
   "quinielaTabla": {
-    "fecha": "20/12/2026",
+    "fecha": "21/12/2026",
     "fuente": "Lotería de la Ciudad / Lotería de la Provincia (oficial)",
     "filas": [
       {
@@ -8529,6 +8529,59 @@
           "3886"
         ]
       }
+    },
+    "21/12/2026": {
+      "filas": [
+        {
+          "loteria": "Ciudad",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Provincia",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Santa Fe",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Córdoba",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Entre Ríos",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Montevideo",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        }
+      ],
+      "extractos": {}
     }
   }
 }

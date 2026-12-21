@@ -1,113 +1,113 @@
 {
-  "semanaLunes": "14/12/2026",
+  "semanaLunes": "21/12/2026",
   "fuente": "Generación semanal automática EZE-LAR",
   "signos": [
     {
       "signo": "Aries",
       "simbolo": "♈",
       "numeros": [
-        "03",
-        "16",
-        "46"
+        "26",
+        "87",
+        "33"
       ]
     },
     {
       "signo": "Tauro",
       "simbolo": "♉",
       "numeros": [
-        "67",
-        "31",
-        "71"
+        "34",
+        "96",
+        "27"
       ]
     },
     {
       "signo": "Géminis",
       "simbolo": "♊",
       "numeros": [
-        "00",
         "53",
-        "48"
+        "38",
+        "32"
       ]
     },
     {
       "signo": "Cáncer",
       "simbolo": "♋",
       "numeros": [
-        "74",
-        "66",
-        "52"
+        "23",
+        "48",
+        "50"
       ]
     },
     {
       "signo": "Leo",
       "simbolo": "♌",
       "numeros": [
-        "14",
-        "34",
-        "11"
+        "04",
+        "37",
+        "14"
       ]
     },
     {
       "signo": "Virgo",
       "simbolo": "♍",
       "numeros": [
-        "55",
-        "06",
-        "96"
+        "69",
+        "93",
+        "13"
       ]
     },
     {
       "signo": "Libra",
       "simbolo": "♎",
       "numeros": [
-        "95",
-        "87",
-        "29"
+        "16",
+        "30",
+        "20"
       ]
     },
     {
       "signo": "Escorpio",
       "simbolo": "♏",
       "numeros": [
-        "12",
-        "64",
-        "35"
+        "88",
+        "06",
+        "29"
       ]
     },
     {
       "signo": "Sagitario",
       "simbolo": "♐",
       "numeros": [
-        "08",
-        "68",
-        "24"
+        "00",
+        "98",
+        "54"
       ]
     },
     {
       "signo": "Capricornio",
       "simbolo": "♑",
       "numeros": [
-        "78",
-        "84",
-        "32"
+        "55",
+        "05",
+        "83"
       ]
     },
     {
       "signo": "Acuario",
       "simbolo": "♒",
       "numeros": [
-        "37",
-        "26",
-        "54"
+        "01",
+        "58",
+        "07"
       ]
     },
     {
       "signo": "Piscis",
       "simbolo": "♓",
       "numeros": [
-        "81",
         "17",
-        "75"
+        "68",
+        "62"
       ]
     }
   ]
