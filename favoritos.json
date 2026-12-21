@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-19",
+  "fecha": "2026-12-21",
   "chances_invertidas": [
-    {"numero": "119", "significado": "EL PESCADO"},
-    {"numero": "191", "significado": "LA LETRINA"},
-    {"numero": "911", "significado": "EL MINERO"}
+    { "numero": "221", "significado": "LA MUJER" },
+    { "numero": "212", "significado": "EL SOLDADO" },
+    { "numero": "122", "significado": "EL LOCO" }
   ],
   "elegidos": [
-    {"numero": "20", "significado": "LA FIESTA"},
-    {"numero": "84", "significado": "LA IGLESIA"},
-    {"numero": "83", "significado": "MAL TIEMPO"}
+    { "numero": "23", "significado": "COCINERO" },
+    { "numero": "83", "significado": "MAL TIEMPO" },
+    { "numero": "79", "significado": "LADRONES" }
   ],
-  "rescate": {"numero": "7945", "significado": "EL VINO"},
-  "fija": {"numero": "4579", "significado": "LADRONES"},
+  "rescate": { "numero": "1752", "significado": "MADRE E HIJO" },
+  "fija": { "numero": "1725", "significado": "GALLINAS" },
   "consejos": [
-    {"numero": "18", "significado": "LA SANGRE"},
-    {"numero": "33", "significado": "EL CRISTO"},
-    {"numero": "63", "significado": "CASAMIENTO"}
+    { "numero": "20", "significado": "LA FIESTA" },
+    { "numero": "82", "significado": "LA PELEA" },
+    { "numero": "32", "significado": "EL DINERO" }
   ],
-  "unidad": "3",
+  "unidad": "2",
   "extra": [
-    {"numero": "03", "significado": "SAN CONO"},
-    {"numero": "13", "significado": "LA YETA"},
-    {"numero": "93", "significado": "ENAMORADOS"}
+    { "numero": "02", "significado": "EL NIÑO" },
+    { "numero": "12", "significado": "EL SOLDADO" },
+    { "numero": "92", "significado": "EL MÉDICO" }
   ]
 }
