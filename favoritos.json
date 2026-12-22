@@ -1,26 +1,68 @@
 {
-  "fecha": "2026-12-21",
-  "chances_invertidas": [
-    { "numero": "221", "significado": "LA MUJER" },
-    { "numero": "212", "significado": "EL SOLDADO" },
-    { "numero": "122", "significado": "EL LOCO" }
-  ],
-  "elegidos": [
-    { "numero": "23", "significado": "COCINERO" },
-    { "numero": "83", "significado": "MAL TIEMPO" },
-    { "numero": "79", "significado": "LADRONES" }
-  ],
-  "rescate": { "numero": "1752", "significado": "MADRE E HIJO" },
-  "fija": { "numero": "1725", "significado": "GALLINAS" },
-  "consejos": [
-    { "numero": "20", "significado": "LA FIESTA" },
-    { "numero": "82", "significado": "LA PELEA" },
-    { "numero": "32", "significado": "EL DINERO" }
-  ],
-  "unidad": "2",
-  "extra": [
-    { "numero": "02", "significado": "EL NIÑO" },
-    { "numero": "12", "significado": "EL SOLDADO" },
-    { "numero": "92", "significado": "EL MÉDICO" }
-  ]
+    "fecha":  "2026-12-22",
+    "chances_invertidas":  [
+                               {
+                                   "numero":  "322",
+                                   "significado":  "EL LOCO"
+                               },
+                               {
+                                   "numero":  "223",
+                                   "significado":  "COCINERO"
+                               },
+                               {
+                                   "numero":  "232",
+                                   "significado":  "EL DINERO"
+                               }
+                           ],
+    "elegidos":  [
+                     {
+                         "numero":  "84",
+                         "significado":  "LA IGLESIA"
+                     },
+                     {
+                         "numero":  "83",
+                         "significado":  "MAL TIEMPO"
+                     },
+                     {
+                         "numero":  "79",
+                         "significado":  "LADRONES"
+                     }
+                 ],
+    "rescate":  {
+                    "numero":  "3151",
+                    "significado":  "SERRUCHO"
+                },
+    "fija":  {
+                 "numero":  "5311",
+                 "significado":  "EL MINERO"
+             },
+    "consejos":  [
+                     {
+                         "numero":  "21",
+                         "significado":  "LA MUJER"
+                     },
+                     {
+                         "numero":  "33",
+                         "significado":  "EL CRISTO"
+                     },
+                     {
+                         "numero":  "63",
+                         "significado":  "CASAMIENTO"
+                     }
+                 ],
+    "unidad":  "3",
+    "extra":  [
+                  {
+                      "numero":  "13",
+                      "significado":  "LA YETA"
+                  },
+                  {
+                      "numero":  "33",
+                      "significado":  "EL CRISTO"
+                  },
+                  {
+                      "numero":  "93",
+                      "significado":  "ENAMORADOS"
+                  }
+              ]
 }
