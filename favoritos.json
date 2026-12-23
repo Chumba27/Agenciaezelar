@@ -1,10 +1,6 @@
 {
-    "fecha":  "2026-12-22",
+    "fecha":  "2026-12-23",
     "chances_invertidas":  [
-                               {
-                                   "numero":  "322",
-                                   "significado":  "EL LOCO"
-                               },
                                {
                                    "numero":  "223",
                                    "significado":  "COCINERO"
@@ -12,57 +8,61 @@
                                {
                                    "numero":  "232",
                                    "significado":  "EL DINERO"
+                               },
+                               {
+                                   "numero":  "322",
+                                   "significado":  "EL LOCO"
                                }
                            ],
     "elegidos":  [
                      {
-                         "numero":  "84",
-                         "significado":  "LA IGLESIA"
+                         "numero":  "24",
+                         "significado":  "EL CABALLO"
                      },
                      {
-                         "numero":  "83",
-                         "significado":  "MAL TIEMPO"
+                         "numero":  "76",
+                         "significado":  "LAS LLAMAS"
                      },
                      {
-                         "numero":  "79",
-                         "significado":  "LADRONES"
+                         "numero":  "18",
+                         "significado":  "LA SANGRE"
                      }
                  ],
     "rescate":  {
-                    "numero":  "3151",
-                    "significado":  "SERRUCHO"
+                    "numero":  "5574",
+                    "significado":  "EL NEGRO"
                 },
     "fija":  {
-                 "numero":  "5311",
-                 "significado":  "EL MINERO"
+                 "numero":  "7455",
+                 "significado":  "LA MÚSICA"
              },
     "consejos":  [
                      {
-                         "numero":  "21",
-                         "significado":  "LA MUJER"
+                         "numero":  "37",
+                         "significado":  "DENTISTA"
                      },
                      {
-                         "numero":  "33",
-                         "significado":  "EL CRISTO"
+                         "numero":  "47",
+                         "significado":  "EL MUERTO"
                      },
                      {
-                         "numero":  "63",
-                         "significado":  "CASAMIENTO"
+                         "numero":  "97",
+                         "significado":  "LA MESA"
                      }
                  ],
-    "unidad":  "3",
+    "unidad":  "7",
     "extra":  [
                   {
-                      "numero":  "13",
-                      "significado":  "LA YETA"
+                      "numero":  "07",
+                      "significado":  "REVÓLVER"
                   },
                   {
-                      "numero":  "33",
-                      "significado":  "EL CRISTO"
+                      "numero":  "17",
+                      "significado":  "DESGRACIA"
                   },
                   {
-                      "numero":  "93",
-                      "significado":  "ENAMORADOS"
+                      "numero":  "87",
+                      "significado":  "LOS PIOJOS"
                   }
               ]
 }
