@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "23/12/2026 · 10:30 hs",
+  "actualizado": "23/12/2026 · 12:06 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -652,10 +652,12 @@
     },
     "23/12/2026": {
       "Provincia": {
-        "previa": "5347"
+        "previa": "5347",
+        "primera": "7765"
       },
       "Córdoba": {
-        "previa": "4124"
+        "previa": "4124",
+        "primera": "8569"
       },
       "Ciudad": {
         "previa": "0406"
