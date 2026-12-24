@@ -1,5 +1,5 @@
 {
-  "actualizado": "23/12/2026 · 21:18 hs",
+  "actualizado": "23/12/2026 · 21:24 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3436 · 20/12/2026",
     "modalidades": [
@@ -139,7 +139,7 @@
         "primera": "6807",
         "matutina": "2220",
         "vespertina": "4195",
-        "nocturna": "—"
+        "nocturna": "9924"
       },
       {
         "loteria": "Provincia",
@@ -147,7 +147,7 @@
         "primera": "7765",
         "matutina": "5748",
         "vespertina": "7340",
-        "nocturna": "—"
+        "nocturna": "5552"
       },
       {
         "loteria": "Santa Fe",
@@ -10341,7 +10341,7 @@
           "primera": "6807",
           "matutina": "2220",
           "vespertina": "4195",
-          "nocturna": "—"
+          "nocturna": "9924"
         },
         {
           "loteria": "Provincia",
@@ -10349,7 +10349,7 @@
           "primera": "7765",
           "matutina": "5748",
           "vespertina": "7340",
-          "nocturna": "—"
+          "nocturna": "5552"
         },
         {
           "loteria": "Santa Fe",
