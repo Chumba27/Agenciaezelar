@@ -1,6 +1,6 @@
 {
   "desde": "03/12/2026",
-  "actualizado": "23/12/2026 · 23:50 hs",
+  "actualizado": "24/12/2026 · 10:21 hs",
   "jornadas": {
     "03/12/2026": {
       "Ciudad": {
@@ -689,6 +689,14 @@
       "Montevideo": {
         "matutina": "2496",
         "nocturna": "9686"
+      }
+    },
+    "24/12/2026": {
+      "Provincia": {
+        "previa": "3050"
+      },
+      "Córdoba": {
+        "previa": "2378"
       }
     }
   }
