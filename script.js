@@ -1134,36 +1134,6 @@ async function initResultados() {
   }, pollMs);
 }
 
-function initNavidadCountdown() {
-  const el = document.getElementById('navidadCountdown');
-  const section = document.getElementById('gordo-navidad');
-  const juegosSection = document.getElementById('juegos');
-
-  const target = new Date('2026-12-23T21:00:00-03:00');
-  const now = new Date();
-  const diffMs = target.getTime() - now.getTime();
-
-  // Después del sorteo (23/12 21:00 hs AR), devuelve automáticamente la sección a su posición habitual
-  if (diffMs <= 0) {
-    if (el) el.textContent = 'Sorteo realizado: 23 de diciembre';
-    if (section && juegosSection && juegosSection.parentNode) {
-      section.classList.remove('promo-navidad--top');
-      juegosSection.parentNode.insertBefore(section, juegosSection);
-    }
-    return;
-  }
-
-  if (!el) return;
-  const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  if (days <= 0) {
-    el.textContent = '¡Hoy sortea · 23/12 a las 21 hs!';
-  } else if (days === 1) {
-    el.textContent = '¡Sorteo mañana 23/12!';
-  } else {
-    el.textContent = `Faltan ${days} días · Sorteo 23/12`;
-  }
-}
-
 // Placa de Favoritos interactiva servida directo desde el repositorio (sin exponer Google Drive)
 const FAVORITOS_HOTSPOT_SLOTS = [
   // Fila 1: 3 Chances Invertidas
@@ -3390,6 +3360,425 @@ function initBackToTop() {
   toggle();
 }
 
+function initPushNotifications() {
+  const TEST_MODE_KEY = 'ezelar_push_test_mode';
+  const LOCAL_OPTIN_KEY = 'ezelar_push_pozos_optin';
+  const DEFAULT_WA_URL =
+    'https://wa.me/5491139551160?text=Hola%2C%20quiero%20hacer%20mi%20jugada%20para%20el%20sorteo%20de%20hoy';
+
+  const openAlertsBtns = Array.from(document.querySelectorAll('[data-open-alerts]'));
+  const testBanner = document.getElementById('pushTestBanner');
+  const exitTestBtn = document.getElementById('pushExitTestBtn');
+  const masterToggle = document.getElementById('pushPozosToggle');
+  const statusBadge = document.getElementById('pushStatusBadge');
+  const inlineFeedback = document.getElementById('pushPozosFeedback');
+  const localTestBtn = document.getElementById('pushLocalTestBtn');
+  const iphoneNote = document.getElementById('alertsIphoneNote');
+
+  const isIosDevice = () =>
+    /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  const isStandalonePwa = () =>
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+
+  const setFeedback = (text, tone = '') => {
+    if (!inlineFeedback) return;
+    if (!text) {
+      inlineFeedback.hidden = true;
+      inlineFeedback.textContent = '';
+      inlineFeedback.className = 'push-inline-feedback';
+      return;
+    }
+    inlineFeedback.textContent = text;
+    inlineFeedback.className = `push-inline-feedback${tone ? ` is-${tone}` : ''}`;
+    inlineFeedback.hidden = false;
+  };
+
+  const setStatusBadge = (text, tone = '') => {
+    if (!statusBadge) return;
+    statusBadge.textContent = text;
+    statusBadge.className = `push-status-pill${tone ? ` is-${tone}` : ''}`;
+    openAlertsBtns.forEach((btn) => {
+      btn.classList.toggle('has-alerts', tone === 'active');
+    });
+  };
+
+  // Detectar flag de pruebas en URL (?pushTest=1 / ?pushTest=0) y persistir en localStorage
+  const params = new URLSearchParams(window.location.search);
+  const urlFlag = params.get('pushTest');
+  let isTestMode = false;
+  try {
+    if (urlFlag === '1') {
+      window.localStorage.setItem(TEST_MODE_KEY, '1');
+    } else if (urlFlag === '0') {
+      window.localStorage.removeItem(TEST_MODE_KEY);
+    }
+    isTestMode = window.localStorage.getItem(TEST_MODE_KEY) === '1';
+  } catch {
+    isTestMode = urlFlag === '1';
+  }
+
+  let pushConfig = {
+    publicEnabled: false,
+    oneSignalAppId: '',
+    whatsappUrl: DEFAULT_WA_URL,
+    tituloDefault: '¡No te quedes afuera del sorteo de hoy!',
+  };
+
+  let oneSignalInstance = null;
+  let oneSignalReady = false;
+  let busy = false;
+
+  const loadOneSignalSdk = (appId) =>
+    new Promise((resolve, reject) => {
+      if (!appId) {
+        resolve(null);
+        return;
+      }
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          await OneSignal.init({
+            appId,
+            serviceWorkerPath: 'OneSignalSDKWorker.js',
+            serviceWorkerParam: { scope: '/' },
+            allowLocalhostAsSecureOrigin: true,
+            notifyButton: { enable: false },
+          });
+          oneSignalInstance = OneSignal;
+          oneSignalReady = true;
+          resolve(OneSignal);
+        } catch (err) {
+          reject(err);
+        }
+      });
+
+      if (!document.querySelector('script[data-onesignal-sdk="v16"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        script.defer = true;
+        script.dataset.onesignalSdk = 'v16';
+        script.onerror = () => reject(new Error('No se pudo cargar OneSignal SDK.'));
+        document.head.appendChild(script);
+      }
+    });
+
+  const syncSubscriptionUI = () => {
+    if (!masterToggle) return;
+
+    if (isIosDevice() && !isStandalonePwa()) {
+      masterToggle.checked = false;
+      setStatusBadge('Requiere instalar app', 'pending');
+      if (iphoneNote) iphoneNote.hidden = false;
+      return;
+    }
+
+    if (oneSignalReady && oneSignalInstance) {
+      const optedIn = Boolean(
+        oneSignalInstance.User &&
+          oneSignalInstance.User.PushSubscription &&
+          oneSignalInstance.User.PushSubscription.optedIn
+      );
+      const permission =
+        typeof Notification !== 'undefined' ? Notification.permission : 'default';
+      masterToggle.checked = optedIn;
+      if (optedIn) {
+        setStatusBadge('Activado ✓', 'active');
+      } else if (permission === 'denied') {
+        setStatusBadge('Bloqueado en navegador', 'denied');
+      } else {
+        setStatusBadge('Desactivado', '');
+      }
+      return;
+    }
+
+    let localOptIn = false;
+    try {
+      localOptIn = window.localStorage.getItem(LOCAL_OPTIN_KEY) === '1';
+    } catch {
+      localOptIn = false;
+    }
+    const nativePerm =
+      typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+    if (nativePerm === 'denied') {
+      masterToggle.checked = false;
+      setStatusBadge('Bloqueado en navegador', 'denied');
+    } else if (localOptIn && nativePerm === 'granted') {
+      masterToggle.checked = true;
+      setStatusBadge(
+        pushConfig.oneSignalAppId ? 'Activado ✓' : 'Permiso OK (falta App ID)',
+        pushConfig.oneSignalAppId ? 'active' : 'pending'
+      );
+    } else {
+      masterToggle.checked = false;
+      setStatusBadge('Desactivado', '');
+    }
+  };
+
+  const buildLocalTestMessage = async () => {
+    const cleanMonto = (raw) => {
+      const t = String(raw || '').trim();
+      if (!t) return 'a confirmar';
+      return t.startsWith('$') ? t : `$${t}`;
+    };
+
+    const getDateShortAr = () => {
+      try {
+        const parts = new Intl.DateTimeFormat('es-AR', {
+          timeZone: 'America/Argentina/Buenos_Aires',
+          day: '2-digit',
+          month: '2-digit',
+        }).formatToParts(new Date());
+        const d = parts.find((p) => p.type === 'day')?.value || '00';
+        const m = parts.find((p) => p.type === 'month')?.value || '00';
+        return `${d}/${m}`;
+      } catch {
+        const now = new Date();
+        return `${String(now.getDate()).padStart(2, '0')}/${String(
+          now.getMonth() + 1
+        ).padStart(2, '0')}`;
+      }
+    };
+
+    let quiniMonto = 'a confirmar';
+    let lotoMonto = 'a confirmar';
+    try {
+      const res = await fetch(`pozos.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        const juegos = data && data.juegos ? data.juegos : {};
+        if (juegos.quini6 && juegos.quini6.monto) quiniMonto = cleanMonto(juegos.quini6.monto);
+        if (juegos.lotoplus && juegos.lotoplus.monto)
+          lotoMonto = cleanMonto(juegos.lotoplus.monto);
+      }
+    } catch {
+      // Usa valores fallback
+    }
+
+    return {
+      title: pushConfig.tituloDefault || '¡No te quedes afuera del sorteo de hoy!',
+      body: `Sorteo ${getDateShortAr()}: Quini 6 pozo de ${quiniMonto} y Loto Plus ${lotoMonto}. Hacé tu jugada antes del cierre.`,
+    };
+  };
+
+  if (masterToggle) {
+    masterToggle.addEventListener('change', async () => {
+      if (busy) return;
+      const wantsOn = masterToggle.checked;
+      setFeedback('');
+
+      if (wantsOn && isIosDevice() && !isStandalonePwa()) {
+        masterToggle.checked = false;
+        setStatusBadge('Requiere instalar app', 'pending');
+        setFeedback(
+          'En iPhone (Safari) primero tenés que tocar "Ver cómo instalarla" y agregar la web a tu pantalla de inicio.',
+          'error'
+        );
+        return;
+      }
+
+      if (typeof Notification === 'undefined') {
+        masterToggle.checked = false;
+        setFeedback(
+          'Este navegador no soporta notificaciones Push. Probá desde Chrome en Android o Safari instalado en iOS.',
+          'error'
+        );
+        return;
+      }
+
+      busy = true;
+      masterToggle.disabled = true;
+
+      try {
+        if (wantsOn) {
+          if (oneSignalReady && oneSignalInstance) {
+            await oneSignalInstance.Notifications.requestPermission();
+            if (Notification.permission !== 'granted') {
+              masterToggle.checked = false;
+              setStatusBadge('Bloqueado en navegador', 'denied');
+              setFeedback(
+                'No se otorgó permiso de notificaciones. Podés habilitarlo desde la configuración del navegador.',
+                'error'
+              );
+            } else {
+              await oneSignalInstance.User.PushSubscription.optIn();
+              const tags = { recordatorio_pozos: 'true' };
+              if (isTestMode) tags.test_device = 'true';
+              await oneSignalInstance.User.addTags(tags);
+              try {
+                window.localStorage.setItem(LOCAL_OPTIN_KEY, '1');
+              } catch {}
+              setStatusBadge('Activado ✓', 'active');
+              setFeedback(
+                isTestMode
+                  ? '✓ Suscripción activa en modo pruebas (etiquetado como test_device).'
+                  : '✓ ¡Listo! Te avisaremos los miércoles 18:00 hs y sábados 19:00 hs.',
+                'success'
+              );
+            }
+          } else {
+            const perm = await Notification.requestPermission();
+            if (perm !== 'granted') {
+              masterToggle.checked = false;
+              setStatusBadge('Bloqueado en navegador', 'denied');
+              setFeedback(
+                'Permiso denegado. Habilitá las notificaciones en la configuración del navegador para activarlas.',
+                'error'
+              );
+            } else {
+              try {
+                window.localStorage.setItem(LOCAL_OPTIN_KEY, '1');
+              } catch {}
+              setStatusBadge(
+                pushConfig.oneSignalAppId ? 'Activado ✓' : 'Permiso OK (falta App ID)',
+                pushConfig.oneSignalAppId ? 'active' : 'pending'
+              );
+              setFeedback(
+                pushConfig.oneSignalAppId
+                  ? '✓ Permiso concedido.'
+                  : '✓ Permiso concedido en este navegador. Cargá tu oneSignalAppId en push-config.json para recibir envíos remotos.',
+                'success'
+              );
+            }
+          }
+        } else {
+          if (oneSignalReady && oneSignalInstance) {
+            await oneSignalInstance.User.addTags({ recordatorio_pozos: 'false' });
+            await oneSignalInstance.User.PushSubscription.optOut();
+          }
+          try {
+            window.localStorage.removeItem(LOCAL_OPTIN_KEY);
+          } catch {}
+          setStatusBadge('Desactivado', '');
+          setFeedback('Desactivaste los recordatorios de pozos. Podés volver a activarlos cuando quieras.');
+        }
+      } catch {
+        syncSubscriptionUI();
+        setFeedback('No se pudo actualizar la suscripción en este momento. Intentá nuevamente.', 'error');
+      } finally {
+        busy = false;
+        masterToggle.disabled = false;
+      }
+    });
+  }
+
+  if (localTestBtn) {
+    localTestBtn.addEventListener('click', async () => {
+      if (isIosDevice() && !isStandalonePwa()) {
+        setFeedback(
+          'En iPhone tenés que abrir la app desde la pantalla de inicio para probar notificaciones.',
+          'error'
+        );
+        return;
+      }
+      if (typeof Notification === 'undefined') {
+        setFeedback('Este navegador no soporta notificaciones.', 'error');
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm === 'default') {
+        perm = await Notification.requestPermission();
+      }
+      if (perm !== 'granted') {
+        setFeedback('Permiso de notificaciones bloqueado en el navegador.', 'error');
+        return;
+      }
+
+      const { title, body } = await buildLocalTestMessage();
+      const targetUrl = pushConfig.whatsappUrl || DEFAULT_WA_URL;
+      const options = {
+        body,
+        icon: 'assets/icon-192.png',
+        badge: 'assets/icon-192.png',
+        tag: 'ezelar-push-test',
+        renotify: true,
+        data: { url: targetUrl },
+      };
+
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, options);
+            setFeedback('✓ Notificación de prueba enviada. Tocala para verificar la redirección a WhatsApp.', 'success');
+            return;
+          }
+        }
+        const n = new Notification(title, options);
+        n.onclick = () => {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          n.close();
+        };
+        setFeedback('✓ Notificación local disparada.', 'success');
+      } catch {
+        setFeedback('No se pudo mostrar la notificación local en este navegador.', 'error');
+      }
+    });
+  }
+
+  if (exitTestBtn) {
+    exitTestBtn.addEventListener('click', () => {
+      try {
+        window.localStorage.removeItem(TEST_MODE_KEY);
+      } catch {}
+      isTestMode = false;
+      closePwaModal('alertsModal');
+      if (!pushConfig.publicEnabled) {
+        openAlertsBtns.forEach((btn) => {
+          btn.hidden = true;
+        });
+      }
+      if (testBanner) testBanner.hidden = true;
+      if (localTestBtn) localTestBtn.hidden = true;
+      if (params.has('pushTest')) {
+        params.delete('pushTest');
+        const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
+      }
+      showPwaToast('Saliste del modo pruebas de notificaciones.');
+    });
+  }
+
+  // Cargar configuración del feature flag desde push-config.json (sin bloquear el render)
+  fetch(`push-config.json?t=${Date.now()}`, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cfg) => {
+      if (cfg && typeof cfg === 'object') {
+        pushConfig = { ...pushConfig, ...cfg };
+      }
+    })
+    .catch(() => null)
+    .finally(() => {
+      const featureEnabled = Boolean(pushConfig.publicEnabled) || isTestMode;
+      if (!featureEnabled) {
+        openAlertsBtns.forEach((btn) => {
+          btn.hidden = true;
+        });
+        return;
+      }
+
+      openAlertsBtns.forEach((btn) => {
+        btn.hidden = false;
+      });
+      if (testBanner) testBanner.hidden = !isTestMode;
+      if (localTestBtn) localTestBtn.hidden = !isTestMode;
+
+      syncSubscriptionUI();
+
+      if (pushConfig.oneSignalAppId) {
+        loadOneSignalSdk(pushConfig.oneSignalAppId)
+          .then(() => {
+            syncSubscriptionUI();
+          })
+          .catch(() => {
+            syncSubscriptionUI();
+          });
+      }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAppSplash();
   initBadgeFitCheck();
@@ -3405,12 +3794,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initBuscadorSuenos();
   initGeneradorAzar();
   initSalidoresYAtrasados();
-  initNavidadCountdown();
   initFavoritos();
   initHoroscopo();
   initModalDismissHandlers();
   initServiceWorker();
   initPwaInstall();
   initAlertsModal();
+  initPushNotifications();
   initBackToTop();
 });

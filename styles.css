@@ -49,7 +49,6 @@ body {
 .favoritos-pair > *,
 .tools-grid > *,
 .location-grid > *,
-.promo-navidad__card > *,
 .quiniela-table-card {
   min-width: 0;
 }
@@ -389,7 +388,7 @@ a {
   flex-shrink: 0;
 }
 
-/* Contenedor unificado para continuidad visual de bg-hero.jpg detrás de Navidad + Hero */
+/* Contenedor de fondo principal del Hero */
 .hero-stage {
   position: relative;
   overflow: hidden;
@@ -413,7 +412,6 @@ a {
 
 .hero-stage .hero {
   background: transparent;
-  padding-top: 2rem;
 }
 
 .hero__grid {
@@ -553,171 +551,6 @@ a {
 .quick-wa-form select:focus {
   outline: none;
   border-color: var(--azul-loteria);
-}
-
-/* Promo Gordo de Navidad */
-.promo-navidad {
-  background: linear-gradient(180deg, #EEF3FA 0%, #F6F9FF 100%);
-  padding: 2.25rem 0 0;
-}
-
-.promo-navidad--top {
-  background: transparent;
-  padding: 1.45rem 0 0.75rem;
-  border-bottom: 0;
-}
-
-.promo-navidad__card {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, rgba(4, 18, 56, 0.56) 0%, rgba(4, 18, 56, 0.28) 65%, rgba(4, 18, 56, 0.46) 100%),
-    url('assets/bg-navidad.jpg') center / cover no-repeat,
-    radial-gradient(circle at top left, #08307a 0%, #04184E 60%, #031036 100%);
-  color: var(--blanco);
-  border-radius: var(--radius-lg);
-  padding: 1.85rem 2rem;
-  border: 2px solid rgba(255, 208, 0, 0.78);
-  box-shadow:
-    0 18px 44px rgba(4, 20, 68, 0.38),
-    0 0 26px rgba(255, 208, 0, 0.18);
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.promo-navidad__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  max-width: 640px;
-}
-
-.promo-navidad__badges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.55rem;
-  margin-bottom: 0.85rem;
-}
-
-.promo-badge {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(250, 204, 21, 0.18);
-  border: 1px solid rgba(250, 204, 21, 0.55);
-  color: var(--amarillo);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-}
-
-.promo-countdown {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(120, 190, 32, 0.22);
-  border: 1px solid rgba(120, 190, 32, 0.6);
-  color: #d9f99d;
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-}
-
-.promo-navidad__content h2 {
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  font-style: italic;
-  margin-bottom: 0.65rem;
-}
-
-.promo-navidad__content p {
-  margin: 0 0 1.25rem;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 54ch;
-}
-
-.promo-navidad__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.65rem;
-}
-
-.promo-navidad__actions .btn {
-  padding: 0.74rem 1.2rem;
-  font-size: 0.92rem;
-}
-
-.promo-navidad__side {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.promo-navidad__logo {
-  width: 122px;
-  height: 122px;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
-}
-
-.promo-navidad__prices {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
-}
-
-.price-box {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  text-align: center;
-}
-
-.price-box--highlight {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-  color: var(--azul-oscuro);
-  border-color: var(--amarillo);
-  box-shadow: 0 8px 22px rgba(255, 208, 0, 0.24);
-}
-
-.price-box__label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.9;
-}
-
-.price-box--highlight .price-box__label {
-  color: var(--azul-loteria);
-}
-
-.price-box__value {
-  font-family: 'Montserrat', 'Inter', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 900;
-  color: var(--amarillo);
-  line-height: 1.15;
-}
-
-.price-box--highlight .price-box__value {
-  color: var(--azul-oscuro);
-}
-
-.price-box__sub {
-  font-size: 0.78rem;
-  opacity: 0.85;
 }
 
 /* Sections */
@@ -4775,7 +4608,6 @@ a {
   .hero__grid,
   .location-grid,
   .results-grid,
-  .promo-navidad__card,
   .favoritos-grid,
   .favoritos-pair,
   .tools-grid,
@@ -4787,17 +4619,6 @@ a {
 
   .checker-empty {
     min-height: 0;
-  }
-
-  .promo-navidad__content {
-    align-items: center;
-    text-align: center;
-    margin-inline: auto;
-  }
-
-  .promo-navidad__badges,
-  .promo-navidad__actions {
-    justify-content: center;
   }
 
   .hero__card {
@@ -4866,41 +4687,6 @@ a {
 
   .logo-frame {
     display: none;
-  }
-
-  .promo-navidad {
-    padding: 1.35rem 0 0;
-  }
-
-  .promo-navidad--top {
-    padding: 0.95rem 0 0.5rem;
-  }
-
-  .hero-stage .hero {
-    padding-top: 1.15rem;
-  }
-
-  .promo-navidad__card {
-    padding: 1.35rem;
-    gap: 1.25rem;
-  }
-
-  .promo-navidad__logo {
-    width: 96px;
-    height: 96px;
-  }
-
-  .promo-navidad__prices {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.65rem;
-  }
-
-  .price-box {
-    padding: 0.9rem 0.65rem;
-  }
-
-  .price-box__value {
-    font-size: 1.35rem;
   }
 
   .section {
@@ -6369,7 +6155,6 @@ html.splash-active .app-splash.is-leaving {
 .container,
 .hero__content,
 .hero__card,
-.promo-navidad__card,
 .quiniela-table-card,
 .result-card,
 .boleta-checker-card,
@@ -6499,7 +6284,6 @@ html.splash-active .app-splash.is-leaving {
 
   /* Grids de 1 columna en tablet/móvil para máxima legibilidad */
   .hero__grid,
-  .promo-navidad__card,
   .results-grid,
   .boleta-checker__body,
   .calc-grid,
@@ -6512,17 +6296,6 @@ html.splash-active .app-splash.is-leaving {
 
   .calc-monto-chips {
     grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
-  }
-
-  .promo-navidad__content {
-    align-items: center;
-    text-align: center;
-    margin-inline: auto;
-  }
-
-  .promo-navidad__badges,
-  .promo-navidad__actions {
-    justify-content: center;
   }
 
   .checker-empty {
@@ -6598,15 +6371,6 @@ html.splash-active .app-splash.is-leaving {
   .checker-save-status {
     grid-column: 1 / -1;
   }
-
-  .promo-navidad__actions {
-    width: 100%;
-    flex-direction: column;
-  }
-
-  .promo-navidad__actions .btn {
-    width: 100%;
-  }
 }
 
 @media (max-width: 390px) {
@@ -6618,4 +6382,175 @@ html.splash-active .app-splash.is-leaving {
     min-height: 38px;
     padding: 0.38rem 0.68rem;
   }
+}
+
+/* ==========================================================================
+   ETAPA 3 — NOTIFICACIONES PUSH (RECORDATORIOS DE POZOS · STAGING / OPT-IN)
+   ========================================================================== */
+
+.nav__alerts-btn {
+  appearance: none;
+  border: 1.5px solid rgba(0, 0, 150, 0.22);
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  color: var(--azul-loteria);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.42rem 0.82rem;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.nav__alerts-btn:hover {
+  background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+  box-shadow: 0 3px 10px rgba(0, 0, 150, 0.14);
+}
+
+.nav__alerts-btn.has-alerts {
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+  border-color: rgba(21, 128, 61, 0.38);
+  color: #14532d;
+}
+
+.nav__alerts-btn[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  .nav__alerts-btn {
+    min-height: 44px;
+    padding: 0.48rem 0.9rem;
+    font-size: 0.88rem;
+  }
+}
+
+.push-test-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.85rem;
+  border-radius: 12px;
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.push-test-banner[hidden] {
+  display: none !important;
+}
+
+.push-test-banner__exit {
+  appearance: none;
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #92400e;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.35rem 0.72rem;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.alerts-push-master {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.alerts-push-master__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.alerts-push-master__head .alerts-section__title {
+  margin: 0;
+}
+
+.push-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.push-status-pill.is-active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.push-status-pill.is-denied {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.push-status-pill.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.alert-switch-card--push {
+  background: #ffffff;
+  border-color: #bbf7d0;
+}
+
+.push-inline-feedback {
+  margin: 0.6rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+}
+
+.push-inline-feedback.is-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.push-inline-feedback.is-success {
+  color: #166534;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.push-local-test-btn {
+  margin-top: 0.75rem;
+  min-height: 44px;
+  font-size: 0.88rem;
+}
+
+.push-local-test-btn[hidden] {
+  display: none !important;
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ezelar-pwa-v45';
+const CACHE_NAME = 'ezelar-pwa-v47';
 
 const PRECACHE_URLS = [
   './',
@@ -21,7 +21,6 @@ const PRECACHE_URLS = [
   './assets/bg-quini6.jpg',
   './assets/bg-lotoplus.jpg',
   './assets/bg-hero.jpg',
-  './assets/bg-navidad.jpg',
   './assets/horoscopo-bg.jpg',
   './assets/btn-quini6.png',
   './assets/btn-lotoplus.png',
@@ -38,6 +37,7 @@ const NETWORK_FIRST_FILES = [
   '/feriados.json',
   '/horoscopo.json',
   '/estadisticas.json',
+  '/push-config.json',
   '/manifest.webmanifest',
   '/assets/favoritos-hoy.jpg',
   '/assets/horoscopo-bg.jpg',
@@ -137,6 +137,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/OneSignalSDKWorker.js')) return;
 
   const isNavigate = request.mode === 'navigate';
   if (isNavigate || isNetworkFirstPath(url.pathname)) {
@@ -145,4 +146,25 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(staleWhileRevalidate(request));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl =
+    (event.notification && event.notification.data && event.notification.data.url) ||
+    'https://wa.me/5491139551160?text=Hola%2C%20quiero%20hacer%20mi%20jugada%20para%20el%20sorteo%20de%20hoy';
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url === targetUrl && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+      return null;
+    })
+  );
 });

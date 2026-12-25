@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=43" />
   <script>
     (function () {
       try {
@@ -141,8 +141,17 @@
         <a href="#herramientas">Herramientas</a>
         <a href="#favoritos">Favoritos</a>
         <a href="#juegos">Juegos</a>
-        <a href="#gordo-navidad">Gordo de Navidad</a>
         <a href="#ubicacion">Ubicación</a>
+        <button
+          type="button"
+          class="nav__alerts-btn"
+          data-open-alerts
+          aria-haspopup="dialog"
+          aria-controls="alertsModal"
+          hidden
+        >
+          🔔 Alertas de Pozos
+        </button>
       </nav>
 
       <div class="header__actions">
@@ -185,64 +194,6 @@
 
   <main id="inicio">
     <div class="hero-stage">
-      <!-- Promo Gordo de Navidad (destacada arriba de todo hasta el sorteo del 23/12) -->
-      <section id="gordo-navidad" class="promo-navidad promo-navidad--top">
-      <div class="container">
-        <div class="promo-navidad__card">
-          <div class="promo-navidad__content">
-            <div class="promo-navidad__badges">
-              <span class="promo-badge">🎄 Especial Fiestas · Lotería de la Provincia</span>
-              <span class="promo-countdown" id="navidadCountdown">Sorteo: 23 de diciembre</span>
-            </div>
-            <h2>¡Consultá por tu billete del Gordo de Navidad!</h2>
-            <p>
-              No te quedes sin tu terminación favorita para el gran sorteo del
-              <strong>23 de diciembre</strong>. Consultá disponibilidad por WhatsApp
-              o pasá por <strong>Alvear 1395, Ituzaingó</strong>.
-            </p>
-            <div class="promo-navidad__actions">
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20d%C3%A9cimo%20del%20Gordo%20de%20Navidad%20(%248.000)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--whatsapp btn--lg"
-              >
-                Consultar Décimo ($8.000) →
-              </a>
-              <a
-                href="https://wa.me/541139551160?text=Hola%20EZE-LAR%2C%20quiero%20consultar%20disponibilidad%20de%20un%20entero%20del%20Gordo%20de%20Navidad%20(%2480.000)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--outline-light btn--lg"
-              >
-                Consultar Entero ($80.000)
-              </a>
-            </div>
-          </div>
-
-          <div class="promo-navidad__side">
-            <img
-              src="assets/gordo-navidad.webp"
-              alt="Logo oficial Gordo de Navidad - Lotería de la Provincia"
-              class="promo-navidad__logo"
-            />
-            <div class="promo-navidad__prices">
-              <div class="price-box">
-                <span class="price-box__label">Décimo (1 fracción)</span>
-                <strong class="price-box__value">$8.000</strong>
-                <span class="price-box__sub">Ideal para regalar o compartir</span>
-              </div>
-              <div class="price-box price-box--highlight">
-                <span class="price-box__label">Billete Entero</span>
-                <strong class="price-box__value">$80.000</strong>
-                <span class="price-box__sub">10 décimos · Premio completo</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Hero -->
     <section class="hero">
       <div class="container hero__grid">
@@ -308,7 +259,6 @@
               <label for="quickGameSelect" class="sr-only">Seleccionar juego</label>
               <select id="quickGameSelect">
                 <option value="Quiniela">Quiniela</option>
-                <option value="Gordo de Navidad">Gordo de Navidad</option>
                 <option value="Quini 6">Quini 6</option>
                 <option value="Loto Plus">Loto Plus</option>
                 <option value="Brinco">Brinco</option>
@@ -1907,9 +1857,16 @@
       </div>
 
       <div class="pwa-modal__body">
+        <div class="push-test-banner" id="pushTestBanner" hidden>
+          <span>🧪 <strong>Modo pruebas activo</strong> (oculto al público general)</span>
+          <button type="button" class="push-test-banner__exit" id="pushExitTestBtn">
+            Salir
+          </button>
+        </div>
+
         <div class="alerts-iphone-note" id="alertsIphoneNote">
           <div class="alerts-iphone-note__text">
-            <strong>📱 ¿Usás iPhone?</strong> Para recibir notificaciones en iPhone, primero tenés que instalar la app en tu pantalla de inicio.
+            <strong>📱 ¿Usás iPhone (Safari)?</strong> Para recibir alertas en iOS, primero tenés que agregar la web a tu <strong>pantalla de inicio</strong> y abrirla desde ese ícono.
           </div>
           <button
             type="button"
@@ -1917,6 +1874,27 @@
             id="alertsOpenInstallBtn"
           >
             Ver cómo instalarla →
+          </button>
+        </div>
+
+        <div class="alerts-section alerts-push-master" id="pushMasterSection">
+          <div class="alerts-push-master__head">
+            <h3 class="alerts-section__title">🔔 Recordatorios de Pozos</h3>
+            <span class="push-status-pill" id="pushStatusBadge">Desactivado</span>
+          </div>
+          <label class="alert-switch-card alert-switch-card--push" for="pushPozosToggle">
+            <div class="alert-switch-card__info">
+              <strong>Quini 6 y Loto Plus antes del cierre</strong>
+              <span>Aviso automático los <strong>miércoles 18:00 hs</strong> y <strong>sábados 19:00 hs</strong> con los pozos actualizados. Al tocar, abrís WhatsApp directo.</span>
+            </div>
+            <span class="big-switch">
+              <input type="checkbox" id="pushPozosToggle" />
+              <span class="big-switch__slider" aria-hidden="true"></span>
+            </span>
+          </label>
+          <p class="push-inline-feedback" id="pushPozosFeedback" role="status" aria-live="polite" hidden></p>
+          <button type="button" class="btn btn--outline btn--full push-local-test-btn" id="pushLocalTestBtn" hidden>
+            🧪 Probar notificación en este dispositivo
           </button>
         </div>
 
@@ -2039,7 +2017,7 @@
   <!-- Aviso flotante breve (toast) -->
   <div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=38"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6453a5a669e4147bbd5d023ac1b121b"}'></script>
   <!-- End Cloudflare Web Analytics -->
