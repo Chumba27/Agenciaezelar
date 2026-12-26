@@ -1,68 +1,68 @@
 {
-    "fecha":  "2026-12-24",
+    "fecha":  "2026-12-26",
     "chances_invertidas":  [
                                {
-                                   "numero":  "424",
-                                   "significado":  "EL CABALLO"
+                                   "numero":  "226",
+                                   "significado":  "LA MISA"
                                },
                                {
-                                   "numero":  "244",
-                                   "significado":  "LA CÁRCEL"
+                                   "numero":  "262",
+                                   "significado":  "INUNDACION"
                                },
                                {
-                                   "numero":  "442",
-                                   "significado":  "LAS JOYAS"
+                                   "numero":  "622",
+                                   "significado":  "EL LOCO"
                                }
                            ],
     "elegidos":  [
+                     {
+                         "numero":  "27",
+                         "significado":  "EL PEINE"
+                     },
+                     {
+                         "numero":  "18",
+                         "significado":  "LA SANGRE"
+                     },
+                     {
+                         "numero":  "68",
+                         "significado":  "SOBRINOS"
+                     }
+                 ],
+    "rescate":  {
+                    "numero":  "9579",
+                    "significado":  "LADRONES"
+                },
+    "fija":  {
+                 "numero":  "7595",
+                 "significado":  "ANTEOJOS"
+             },
+    "consejos":  [
                      {
                          "numero":  "25",
                          "significado":  "GALLINAS"
                      },
                      {
-                         "numero":  "22",
-                         "significado":  "EL LOCO"
+                         "numero":  "35",
+                         "significado":  "CANTANTE"
                      },
                      {
-                         "numero":  "99",
-                         "significado":  "HERMANOS"
+                         "numero":  "75",
+                         "significado":  "LOS BESOS"
                      }
                  ],
-    "rescate":  {
-                    "numero":  "0233",
-                    "significado":  "EL CRISTO"
-                },
-    "fija":  {
-                 "numero":  "3302",
-                 "significado":  "EL NIÑO"
-             },
-    "consejos":  [
-                     {
-                         "numero":  "23",
-                         "significado":  "COCINERO"
-                     },
-                     {
-                         "numero":  "39",
-                         "significado":  "LA LLUVIA"
-                     },
-                     {
-                         "numero":  "69",
-                         "significado":  "LOS VICIOS"
-                     }
-                 ],
-    "unidad":  "9",
+    "unidad":  "5",
     "extra":  [
                   {
-                      "numero":  "09",
-                      "significado":  "EL ARROYO"
+                      "numero":  "05",
+                      "significado":  "EL GATO"
                   },
                   {
-                      "numero":  "29",
-                      "significado":  "EL ESPEJO"
+                      "numero":  "15",
+                      "significado":  "LA NIÑA"
                   },
                   {
-                      "numero":  "89",
-                      "significado":  "RATONES"
+                      "numero":  "85",
+                      "significado":  "LINTERNA"
                   }
               ]
 }
