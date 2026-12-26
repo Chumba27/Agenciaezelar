@@ -1,5 +1,5 @@
 {
-  "actualizado": "25/12/2026 · 10:00 hs",
+  "actualizado": "26/12/2026 · 10:00 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3437 · 23/12/2026",
     "modalidades": [
@@ -130,7 +130,7 @@
     ]
   },
   "quinielaTabla": {
-    "fecha": "25/12/2026",
+    "fecha": "26/12/2026",
     "fuente": "Lotería de la Ciudad / Lotería de la Provincia (oficial)",
     "filas": [
       {
@@ -10879,6 +10879,59 @@
           "0666"
         ]
       }
+    },
+    "26/12/2026": {
+      "filas": [
+        {
+          "loteria": "Ciudad",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Provincia",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Santa Fe",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Córdoba",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Entre Ríos",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Montevideo",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        }
+      ],
+      "extractos": {}
     }
   }
 }
