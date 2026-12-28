@@ -1,5 +1,5 @@
 {
-  "actualizado": "27/12/2026 · 23:16 hs",
+  "actualizado": "28/12/2026 · 07:03 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3438 · 27/12/2026",
     "modalidades": [
@@ -131,7 +131,7 @@
     ]
   },
   "quinielaTabla": {
-    "fecha": "27/12/2026",
+    "fecha": "28/12/2026",
     "fuente": "Lotería de la Ciudad / Lotería de la Provincia (oficial)",
     "filas": [
       {
@@ -11506,6 +11506,59 @@
           "7953"
         ]
       }
+    },
+    "28/12/2026": {
+      "filas": [
+        {
+          "loteria": "Ciudad",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Provincia",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Santa Fe",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Córdoba",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Entre Ríos",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        },
+        {
+          "loteria": "Montevideo",
+          "previa": "—",
+          "primera": "—",
+          "matutina": "—",
+          "vespertina": "—",
+          "nocturna": "—"
+        }
+      ],
+      "extractos": {}
     }
   }
 }
