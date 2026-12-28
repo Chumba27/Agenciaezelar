@@ -1,75 +1,76 @@
 {
-  "actualizado": "27/12/2026 · 10:00 hs",
+  "actualizado": "27/12/2026 · 23:16 hs",
   "quini6": {
-    "sorteo": "Sorteo N° 3437 · 23/12/2026",
+    "sorteo": "Sorteo N° 3438 · 27/12/2026",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
           "02",
-          "06",
-          "14",
-          "23",
-          "36",
-          "40"
+          "20",
+          "24",
+          "28",
+          "32",
+          "39"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "La Segunda",
         "numeros": [
-          "07",
+          "01",
           "09",
-          "18",
-          "25",
-          "29",
-          "44"
+          "17",
+          "31",
+          "32",
+          "37"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Revancha",
         "numeros": [
-          "02",
-          "04",
-          "09",
-          "10",
-          "20",
-          "38"
+          "11",
+          "14",
+          "15",
+          "16",
+          "34",
+          "45"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Siempre Sale",
         "numeros": [
-          "00",
-          "02",
+          "03",
           "09",
-          "15",
-          "37",
-          "40"
+          "18",
+          "26",
+          "36",
+          "44"
         ],
         "estado": "Con ganadores (5 aciertos)"
       },
       {
         "nombre": "Premio Extra",
         "numeros": [
+          "01",
           "02",
-          "04",
-          "06",
-          "07",
           "09",
-          "10",
+          "11",
           "14",
-          "18",
+          "15",
+          "16",
+          "17",
           "20",
-          "23",
-          "25",
-          "29",
-          "36",
-          "38",
-          "40",
-          "44"
+          "24",
+          "28",
+          "31",
+          "32",
+          "34",
+          "37",
+          "39",
+          "45"
         ],
         "estado": "6 aciertos (Tradicional + La Segunda + Revancha)"
       }
