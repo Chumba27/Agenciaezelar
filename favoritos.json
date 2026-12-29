@@ -1,68 +1,68 @@
 {
-    "fecha":  "2026-12-28",
+    "fecha":  "2026-12-29",
     "chances_invertidas":  [
                                {
-                                   "numero":  "228",
-                                   "significado":  "EL CERRO"
+                                   "numero":  "929",
+                                   "significado":  "EL ESPEJO"
                                },
                                {
-                                   "numero":  "282",
-                                   "significado":  "LA PELEA"
+                                   "numero":  "299",
+                                   "significado":  "HERMANOS"
                                },
                                {
-                                   "numero":  "822",
-                                   "significado":  "EL LOCO"
+                                   "numero":  "992",
+                                   "significado":  "EL MÉDICO"
                                }
                            ],
     "elegidos":  [
                      {
-                         "numero":  "29",
-                         "significado":  "EL ESPEJO"
+                         "numero":  "30",
+                         "significado":  "SANTA ROSA"
                      },
                      {
-                         "numero":  "23",
-                         "significado":  "COCINERO"
+                         "numero":  "43",
+                         "significado":  "EL BALCÓN"
                      },
                      {
-                         "numero":  "79",
-                         "significado":  "LADRONES"
+                         "numero":  "22",
+                         "significado":  "EL LOCO"
                      }
                  ],
     "rescate":  {
-                    "numero":  "2527",
-                    "significado":  "EL PEINE"
+                    "numero":  "7911",
+                    "significado":  "EL MINERO"
                 },
     "fija":  {
-                 "numero":  "2752",
-                 "significado":  "MADRE-HIJO"
+                 "numero":  "1179",
+                 "significado":  "LADRONES"
              },
     "consejos":  [
                      {
-                         "numero":  "32",
-                         "significado":  "EL DINERO"
+                         "numero":  "28",
+                         "significado":  "EL CERRO"
                      },
                      {
-                         "numero":  "62",
-                         "significado":  "INUNDACION"
+                         "numero":  "39",
+                         "significado":  "LA LLUVIA"
                      },
                      {
-                         "numero":  "05",
-                         "significado":  "EL GATO"
+                         "numero":  "69",
+                         "significado":  "LOS VICIOS"
                      }
                  ],
-    "unidad":  "2",
+    "unidad":  "9",
     "extra":  [
                   {
-                      "numero":  "01",
-                      "significado":  "EL AGUA"
+                      "numero":  "09",
+                      "significado":  "EL ARROYO"
                   },
                   {
-                      "numero":  "12",
-                      "significado":  "EL SOLDADO"
+                      "numero":  "19",
+                      "significado":  "EL PESCADO"
                   },
                   {
-                      "numero":  "92",
-                      "significado":  "EL MÉDICO"
+                      "numero":  "89",
+                      "significado":  "RATONES"
                   }
               ]
 }
