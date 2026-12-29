@@ -1,5 +1,5 @@
 {
-  "actualizado": "29/12/2026 · 10:00 hs",
+  "actualizado": "29/12/2026 · 10:27 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3438 · 27/12/2026",
     "modalidades": [
@@ -136,7 +136,7 @@
     "filas": [
       {
         "loteria": "Ciudad",
-        "previa": "—",
+        "previa": "1670",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -144,7 +144,7 @@
       },
       {
         "loteria": "Provincia",
-        "previa": "—",
+        "previa": "5880",
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
@@ -183,7 +183,30 @@
         "nocturna": "—"
       }
     ],
-    "extractos": {}
+    "extractos": {
+      "Ciudad_previa": [
+        "1670",
+        "0335",
+        "0223",
+        "7856",
+        "2284",
+        "5689",
+        "4878",
+        "6332",
+        "9563",
+        "4104",
+        "3341",
+        "3104",
+        "1347",
+        "7500",
+        "2124",
+        "4946",
+        "8075",
+        "7425",
+        "2275",
+        "6949"
+      ]
+    }
   },
   "historial": {
     "04/12/2026": {
@@ -12159,7 +12182,7 @@
       "filas": [
         {
           "loteria": "Ciudad",
-          "previa": "—",
+          "previa": "1670",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -12167,7 +12190,7 @@
         },
         {
           "loteria": "Provincia",
-          "previa": "—",
+          "previa": "5880",
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
@@ -12206,7 +12229,30 @@
           "nocturna": "—"
         }
       ],
-      "extractos": {}
+      "extractos": {
+        "Ciudad_previa": [
+          "1670",
+          "0335",
+          "0223",
+          "7856",
+          "2284",
+          "5689",
+          "4878",
+          "6332",
+          "9563",
+          "4104",
+          "3341",
+          "3104",
+          "1347",
+          "7500",
+          "2124",
+          "4946",
+          "8075",
+          "7425",
+          "2275",
+          "6949"
+        ]
+      }
     }
   }
 }
