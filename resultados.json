@@ -1,5 +1,5 @@
 {
-  "actualizado": "30/12/2026 · 21:39 hs",
+  "actualizado": "30/12/2026 · 22:29 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3439 · 30/12/2026",
     "modalidades": [
@@ -76,30 +76,30 @@
     ]
   },
   "lotoplus": {
-    "sorteo": "Sorteo N° 3947 · 26/12/2026",
-    "numeroPlus": "04",
+    "sorteo": "Sorteo N° 3948 · 30/12/2026",
+    "numeroPlus": "05",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
-          "14",
-          "19",
-          "25",
-          "33",
-          "37",
-          "40"
+          "02",
+          "06",
+          "15",
+          "31",
+          "35",
+          "42"
         ],
         "estado": "Resultados oficiales"
       },
       {
         "nombre": "Match",
         "numeros": [
-          "00",
-          "14",
-          "15",
-          "31",
-          "37",
-          "45"
+          "11",
+          "25",
+          "27",
+          "29",
+          "39",
+          "43"
         ],
         "estado": "Resultados oficiales"
       },
@@ -107,23 +107,23 @@
         "nombre": "Desquite",
         "numeros": [
           "00",
+          "08",
           "20",
-          "22",
-          "33",
-          "42",
-          "44"
+          "38",
+          "40",
+          "45"
         ],
         "estado": "Resultados oficiales"
       },
       {
         "nombre": "Sale o Sale",
         "numeros": [
-          "03",
-          "07",
-          "14",
-          "16",
-          "18",
-          "23"
+          "15",
+          "19",
+          "21",
+          "23",
+          "24",
+          "27"
         ],
         "estado": "Resultados oficiales"
       }
