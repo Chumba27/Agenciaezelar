@@ -1,76 +1,75 @@
 {
-  "actualizado": "30/12/2026 · 21:24 hs",
+  "actualizado": "30/12/2026 · 21:30 hs",
   "quini6": {
-    "sorteo": "Sorteo N° 3438 · 27/12/2026",
+    "sorteo": "Sorteo N° 3439 · 30/12/2026",
     "modalidades": [
       {
         "nombre": "Tradicional",
         "numeros": [
-          "02",
+          "09",
+          "11",
           "20",
-          "24",
-          "28",
-          "32",
-          "39"
+          "26",
+          "33",
+          "38"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "La Segunda",
         "numeros": [
-          "01",
-          "09",
-          "17",
-          "31",
-          "32",
-          "37"
+          "03",
+          "05",
+          "10",
+          "14",
+          "16",
+          "41"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Revancha",
         "numeros": [
-          "11",
-          "14",
-          "15",
-          "16",
-          "34",
-          "45"
+          "08",
+          "10",
+          "23",
+          "31",
+          "33",
+          "40"
         ],
         "estado": "Vacante"
       },
       {
         "nombre": "Siempre Sale",
         "numeros": [
-          "03",
-          "09",
-          "18",
-          "26",
+          "04",
+          "22",
+          "25",
           "36",
-          "44"
+          "38",
+          "42"
         ],
         "estado": "Con ganadores (5 aciertos)"
       },
       {
         "nombre": "Premio Extra",
         "numeros": [
-          "01",
-          "02",
+          "03",
+          "05",
+          "08",
           "09",
+          "10",
           "11",
           "14",
-          "15",
           "16",
-          "17",
           "20",
-          "24",
-          "28",
+          "23",
+          "26",
           "31",
-          "32",
-          "34",
-          "37",
-          "39",
-          "45"
+          "33",
+          "38",
+          "40",
+          "41"
         ],
         "estado": "6 aciertos (Tradicional + La Segunda + Revancha)"
       }
