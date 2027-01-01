@@ -1,5 +1,5 @@
 {
-  "actualizado": "31/12/2026 · 15:33 hs",
+  "actualizado": "31/12/2026 · 21:00 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3439 · 30/12/2026",
     "modalidades": [
@@ -139,7 +139,7 @@
         "primera": "4556",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "3895"
       },
       {
         "loteria": "Provincia",
@@ -147,7 +147,7 @@
         "primera": "9468",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "8118"
       },
       {
         "loteria": "Santa Fe",
@@ -155,7 +155,7 @@
         "primera": "7261",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "0393"
       },
       {
         "loteria": "Córdoba",
@@ -163,7 +163,7 @@
         "primera": "0690",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "6765"
       },
       {
         "loteria": "Entre Ríos",
@@ -171,7 +171,7 @@
         "primera": "2892",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "7407"
       },
       {
         "loteria": "Montevideo",
@@ -179,7 +179,7 @@
         "primera": "—",
         "matutina": "—",
         "vespertina": "—",
-        "nocturna": "—"
+        "nocturna": "3508"
       }
     ],
     "extractos": {
@@ -512,6 +512,28 @@
         "6925",
         "0950",
         "2227"
+      ],
+      "Montevideo_nocturna": [
+        "3508",
+        "3607",
+        "3362",
+        "9588",
+        "0962",
+        "3257",
+        "9742",
+        "7791",
+        "5682",
+        "3665",
+        "0994",
+        "7877",
+        "5409",
+        "9589",
+        "7889",
+        "1145",
+        "5122",
+        "9074",
+        "9724",
+        "9630"
       ]
     }
   },
@@ -13745,7 +13767,7 @@
           "primera": "4556",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "3895"
         },
         {
           "loteria": "Provincia",
@@ -13753,7 +13775,7 @@
           "primera": "9468",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "8118"
         },
         {
           "loteria": "Santa Fe",
@@ -13761,7 +13783,7 @@
           "primera": "7261",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "0393"
         },
         {
           "loteria": "Córdoba",
@@ -13769,7 +13791,7 @@
           "primera": "0690",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "6765"
         },
         {
           "loteria": "Entre Ríos",
@@ -13777,7 +13799,7 @@
           "primera": "2892",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "7407"
         },
         {
           "loteria": "Montevideo",
@@ -13785,7 +13807,7 @@
           "primera": "—",
           "matutina": "—",
           "vespertina": "—",
-          "nocturna": "—"
+          "nocturna": "3508"
         }
       ],
       "extractos": {
@@ -14118,6 +14140,28 @@
           "6925",
           "0950",
           "2227"
+        ],
+        "Montevideo_nocturna": [
+          "3508",
+          "3607",
+          "3362",
+          "9588",
+          "0962",
+          "3257",
+          "9742",
+          "7791",
+          "5682",
+          "3665",
+          "0994",
+          "7877",
+          "5409",
+          "9589",
+          "7889",
+          "1145",
+          "5122",
+          "9074",
+          "9724",
+          "9630"
         ]
       }
     }
