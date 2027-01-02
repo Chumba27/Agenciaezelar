@@ -1,5 +1,5 @@
 {
-  "actualizado": "02/01/2027 · 12:15 hs",
+  "actualizado": "02/01/2027 · 15:06 hs",
   "quini6": {
     "sorteo": "Sorteo N° 3439 · 30/12/2026",
     "modalidades": [
@@ -145,7 +145,7 @@
         "loteria": "Provincia",
         "previa": "8688",
         "primera": "4805",
-        "matutina": "—",
+        "matutina": "4099",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -153,7 +153,7 @@
         "loteria": "Santa Fe",
         "previa": "4275",
         "primera": "5633",
-        "matutina": "—",
+        "matutina": "2621",
         "vespertina": "—",
         "nocturna": "—"
       },
@@ -14047,7 +14047,7 @@
           "loteria": "Provincia",
           "previa": "8688",
           "primera": "4805",
-          "matutina": "—",
+          "matutina": "4099",
           "vespertina": "—",
           "nocturna": "—"
         },
@@ -14055,7 +14055,7 @@
           "loteria": "Santa Fe",
           "previa": "4275",
           "primera": "5633",
-          "matutina": "—",
+          "matutina": "2621",
           "vespertina": "—",
           "nocturna": "—"
         },
