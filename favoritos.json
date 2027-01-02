@@ -1,68 +1,68 @@
 {
-    "fecha":  "2026-12-31",
+    "fecha":  "2027-01-02",
     "chances_invertidas":  [
                                {
-                                   "numero":  "331",
-                                   "significado":  "LA LUZ"
+                                   "numero":  "202",
+                                   "significado":  "EL NIÑO"
                                },
                                {
-                                   "numero":  "313",
-                                   "significado":  "LA YETA"
+                                   "numero":  "022",
+                                   "significado":  "EL LOCO"
                                },
                                {
-                                   "numero":  "133",
-                                   "significado":  "EL CRISTO"
+                                   "numero":  "220",
+                                   "significado":  "LA FIESTA"
                                }
                            ],
     "elegidos":  [
+                     {
+                         "numero":  "03",
+                         "significado":  "SAN CONO"
+                     },
+                     {
+                         "numero":  "13",
+                         "significado":  "LA YETA"
+                     },
+                     {
+                         "numero":  "66",
+                         "significado":  "LOMBRICES"
+                     }
+                 ],
+    "rescate":  {
+                    "numero":  "1676",
+                    "significado":  "LAS LLAMAS"
+                },
+    "fija":  {
+                 "numero":  "8766",
+                 "significado":  "LOMBRICES"
+             },
+    "consejos":  [
                      {
                          "numero":  "01",
                          "significado":  "EL AGUA"
                      },
                      {
-                         "numero":  "55",
-                         "significado":  "LA MÚSICA"
+                         "numero":  "64",
+                         "significado":  "EL LLANTO"
                      },
                      {
-                         "numero":  "43",
-                         "significado":  "EL BALCÓN"
+                         "numero":  "84",
+                         "significado":  "LA IGLESIA"
                      }
                  ],
-    "rescate":  {
-                    "numero":  "2726",
-                    "significado":  "LA MISA"
-                },
-    "fija":  {
-                 "numero":  "2627",
-                 "significado":  "EL PEINE"
-             },
-    "consejos":  [
-                     {
-                         "numero":  "30",
-                         "significado":  "SANTA ROSA"
-                     },
-                     {
-                         "numero":  "81",
-                         "significado":  "LAS FLORES"
-                     },
-                     {
-                         "numero":  "16",
-                         "significado":  "EL ANILLO"
-                     }
-                 ],
-    "unidad":  "1",
+    "unidad":  "4",
     "extra":  [
                   {
-                      "numero":  "11",
-                      "significado":  "EL MINERO"
+                      "numero":  "04",
+                      "significado":  "LA CAMA"
                   },
                   {
-                      "numero":  "21",
-                      "significado":  "LA MUJER"
+                      "numero":  "14",
+                      "significado":  "BORRACHO"
                   },
                   {
-                      "numero":  "91",
-                      "significado":  "LA LETRINA"
+                      "numero":  "94",
+                      "significado":  "CEMENTERIO"
                   }
               ]
 }
